@@ -39,7 +39,7 @@ Each lab is available in **Portuguese** (`labs/notebooks/pt/`) and **English** (
 
 ## Quick Start
 
-### Option 1: Using `uv` (Recommended - Fastest)
+### Using `uv` (Recommended - Fastest)
 
 ```bash
 # Install uv if not already installed
@@ -63,24 +63,7 @@ uv run python -m ipykernel install --name vlf-lab --user
 uv run jupyter lab
 ```
 
-### Option 2: Using Conda (Traditional)
-
-```bash
-git clone https://github.com/ricgama/VLF-LAB
-cd VLF-LAB
-
-# Create environment from environment.yml
-conda env create -f environment.yml
-conda activate vlf_lab
-
-# Install Jupyter kernel
-python -m ipykernel install --name vlf_lab --user
-
-# Launch Jupyter
-jupyter lab
-```
-
-### Option 3: Using pip
+### Using pip
 
 ```bash
 git clone https://github.com/ricgama/VLF-LAB
@@ -110,8 +93,6 @@ VLF-LAB/
 ├── AGENTS.md                 # Agent/project guidelines
 ├── README.md                 # This file
 ├── pyproject.toml            # uv/pip project configuration
-├── environment.yml           # Conda environment
-├── postBuild                 # Binder post-build script
 ├── .gitignore
 ├── docs/
 │   ├── vlf-lab-vision.md     # STEAM educational potential

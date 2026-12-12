@@ -8,17 +8,19 @@ VLF-LAB is a collection of Jupyter notebooks for Very Low Frequency (VLF) signal
 VLF-LAB/
 ├── AGENTS.md           # This file
 ├── README.md           # Project documentation
-├── environment.yml     # Conda environment configuration
-├── postBuild           # Post-build script
+├── pyproject.toml      # uv/pip project configuration
+├── .gitignore
+├── docs/
+│   ├── vlf-lab-vision.md     # STEAM educational potential
+│   ├── vlf-resources.md      # Curated VLF references & links
+│   ├── notebook-improvements.md  # Technical/pedagogical analysis
+│   └── future-development.md # Roadmap & equivalent projects
 ├── labs/
 │   ├── utils.py        # Utility functions for notebooks
 │   ├── media/          # Media assets (images, audio, etc.)
 │   └── notebooks/      # Jupyter notebooks
-│       ├── Lab01 - Análise de Sinal.ipynb
-│       ├── Lab02 - Intro. VLF.ipynb
-│       ├── Lab03 - Morse & SAQ.ipynb
-│       ├── Lab04 - Time Stations.ipynb
-│       └── Lab05 - ALPHA.ipynb
+│       ├── en/         # English notebooks (5 labs)
+│       └── pt/         # Portuguese notebooks (5 labs)
 ```
 
 ## Agent Guidelines
@@ -41,12 +43,12 @@ VLF-LAB/
 - Media assets referenced from `labs/media/`
 
 ### Development Workflow
-1. Activate conda environment: `conda env create -f environment.yml`
-2. Run notebooks in `labs/notebooks/`
-3. Shared utilities go in `labs/utils.py`
-4. Media assets go in `labs/media/`
+1. Install dependencies: `uv sync --all-extras`
+2. Activate environment: `source .venv/bin/activate`
+3. Run notebooks in `labs/notebooks/`
+4. Shared utilities go in `labs/utils.py`
+5. Media assets go in `labs/media/`
 
 ## Key Files
 - `labs/utils.py` - Common utility functions for signal processing, plotting, etc.
-- `environment.yml` - Python dependencies (numpy, scipy, matplotlib, jupyter, etc.)
-- `postBuild` - Runs after environment creation (installs additional packages)
+- `pyproject.toml` - Project configuration and dependencies
