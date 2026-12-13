@@ -35,6 +35,7 @@ dependencies = [
     "tqdm>=4.66",
     "jupyter>=1.0",
     "nbconvert>=7.0",
+    "pyyaml>=6.0",
 ]
 
 [project.optional-dependencies]
@@ -66,6 +67,10 @@ dev-dependencies = [
     "lychee>=0.2.2",
 ]
 
+# Notebooks project: nothing is packaged (labs/utils.py is imported by path).
+[tool.setuptools]
+packages = []
+
 [tool.ruff]
 line-length = 100
 target-version = "py39"
@@ -73,7 +78,7 @@ target-version = "py39"
 [tool.ruff.lint]
 select = ["E", "F", "I", "W", "UP", "B", "C4", "PTH", "T20"]
 ignore = ["E501", "B008"]
-per-file-ignores = { "labs/notebooks/**/*.ipynb" = ["ALL"], "docs/*.md" = ["ALL"] }
+per-file-ignores = { "labs/notebooks/**/*.ipynb" = ["ALL"], "docs/*.md" = ["ALL"], "scripts/*.py" = ["T20"], "figures/*.py" = ["T20"] }
 
 [tool.ruff.format]
 quote-style = "double"

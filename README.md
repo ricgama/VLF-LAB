@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
 
-![VLF-LAB](labs/media/saq.png)
+![VLF-LAB](labs/media/shared/saq.png)
 
 **VLF-LAB** is a collection of Jupyter notebooks for **Very Low Frequency (VLF)** signal analysis and research, designed as an open educational resource introducing **mathematics, physics, and telecommunications** through hands-on radio signal analysis.
 
@@ -97,11 +97,11 @@ VLF-LAB/
 ├── docs/
 │   ├── vlf-lab-vision.md     # STEAM educational potential
 │   ├── vlf-resources.md      # Curated VLF references & links
-│   ├── notebook-improvements.md  # Technical/pedagogical analysis
-│   └── future-development.md # Roadmap & equivalent projects
+│   ├── roadmap.md            # Improvement checklist (EN)
+│   └── roadmap-pt.md         # Improvement checklist (PT)
 ├── labs/
 │   ├── utils.py              # Shared utilities (signal processing, mapping, viz)
-│   ├── media/                # Audio recordings & images
+│   ├── media/                # Audio and images, one folder per lab (see its README)
 │   └── notebooks/
 │       ├── en/               # English notebooks (5 labs)
 │       └── pt/               # Portuguese notebooks (5 labs)
@@ -134,8 +134,11 @@ uv run ruff check .
 # Type check
 uv run mypy labs/utils.py
 
-# Run tests (when available)
+# Run tests
 uv run pytest
+
+# Repository consistency (notebooks, media, wiki, translations, palettes)
+uv run python scripts/check.py --execute --online
 ```
 
 ### Notebook Quality
@@ -154,8 +157,7 @@ uv run lychee docs/*.md README.md
 
 - **[STEAM Vision](docs/vlf-lab-vision.md)** - Educational philosophy & activity ideas
 - **[VLF Resources](docs/vlf-resources.md)** - Comprehensive reference links
-- **[Notebook Improvements](docs/notebook-improvements.md)** - Analysis & suggestions
-- **[Future Development](docs/future-development.md)** - Roadmap & project survey
+- **[Roadmap](docs/roadmap.md)** ([PT](docs/roadmap-pt.md)) - Improvement checklist
 
 ---
 
@@ -193,7 +195,7 @@ The `labs/media/` directory contains real VLF recordings:
 6. Push (`git push origin feature/amazing-feature`)
 7. Open a Pull Request
 
-See [Notebook Improvements](docs/notebook-improvements.md) for prioritized enhancement ideas.
+See the [Roadmap](docs/roadmap.md) for what to do next.
 
 ---
 

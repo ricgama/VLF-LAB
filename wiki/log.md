@@ -1,0 +1,108 @@
+---
+type: Log
+title: VLF-LAB Wiki Change Log
+description: Chronological history of changes to the OKF bundle
+okf_version: "0.3"
+generated:
+  by: human:vlf-lab-team
+  at: "2026-12-12T14:00:00Z"
+verified:
+  - by: human:vlf-lab-team
+    at: "2026-12-12T14:00:00Z"
+status: stable
+---
+
+# Change Log
+
+## 2026-12-12 - Bundle Initialization
+
+### Added
+- Root `index.md` with bundle metadata and structure
+- Root `log.md` for change tracking
+- Subdirectory structure per OKF §3:
+  - `01-fundamentals/` - Signal theory fundamentals
+  - `02-vlf-physics/` - VLF propagation physics
+  - `03-telecommunications/` - Telecommunications systems
+  - `04-signal-processing/` - Practical DSP techniques
+  - `05-hardware/` - Receiver hardware and antennas
+  - `06-education/` - STEAM pedagogical resources
+  - `assets/` - Diagrams, spectra, code snippets
+
+### Source
+- OKF v0.3 Specification [^okf-spec]
+
+[^okf-spec]: https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md
+
+---
+
+## 2026-12-12 - Russian Beta (RJH) Time Signal System Added
+
+### Added
+- `03-beta-time-signals.md` — Complete technical reference for Russian Beta VLF time signal system (6 stations, 5 frequencies, 2 sequence types, Morse ID, 10 pps time code, FSK)
+- `03-beta-time-signals-pt.md` — Portuguese translation with identical structure, `x-translation-of` linking
+- `03-time-signal-observations.md` updated — Added Beta band coverage (distances to RJH stations, Beta-specific spectrograms)
+- `03-time-signal-observations-pt.md` — Portuguese translation with identical structure
+- `03-time-signal-decoding-exercises.md` updated — Added Exercises 5 & 6 for Beta spectrogram analysis and Morse/sequence detection
+- `03-time-signal-decoding-exercises-pt.md` — Portuguese translation with identical structure
+- Updated `03-telecommunications/index.md` — Added Beta concept entry, 6 stations to major stations table, new source `vlf-it-beta`
+- Updated `wiki-agent.md` — Enforced bilingual consistency rule (mandatory PT mirror for all EN concepts)
+
+### Generated Assets
+- `assets/time-signals/avelinha_beta_full.png` — Avelinha 20–26 kHz full band (first 5 min)
+- `assets/time-signals/avelinha_beta_25khz.png` — Avelinha 25.0 kHz zoom
+- `assets/time-signals/avelinha_beta_20_5khz.png` — Avelinha 20.5 kHz zoom (RJH63 FSK)
+- `assets/time-signals/logfile1_beta_full.png` — logfile1 20–26 kHz full band (first 5 min)
+- `assets/time-signals/logfile1_beta_25khz.png` — logfile1 25.0 kHz zoom
+- `assets/time-signals/logfile1_beta_20_5khz.png` — logfile1 20.5 kHz zoom
+
+### Sources
+- [^vlf-it-beta] Trond Jacobsen, ALFLAB: "The Russian VLF time-signal stations, Beta" (http://www.vlf.it/russianvlf/russianvlf.htm)
+- [^air-radiorama-beta] air-radiorama.blogspot.com: "Checking Russian Beta VLF frequency and time signals"
+- [^imvpfri] VNIIFTRI Institute of Metrology for Time and Space
+- [^wun-club] Worldwide Utility News Club
+- VLF-LAB archive recordings: Avelinha (2017-05-05), logfile1 (2011-02-02)
+
+[^vlf-it-beta]: http://www.vlf.it/russianvlf/russianvlf.htm
+[^air-radiorama-beta]: https://air-radiorama.blogspot.com/2017/07/checking-russian-beta-vlf-frequency-and.html
+[^imvpfri]: https://www.vniiiftri.ru/
+[^wun-club]: https://www.wunclub.com/
+
+---
+
+## 2026-12-13 - Russian Alpha (RSDN-20) Navigation System Added
+
+### Added
+- `03-alpha-rsdn20.md` — Complete technical reference for Russian Alpha/RSDN-20 VLF hyperbolic navigation system (5 stations, 8 frequencies, 3.6 s epoch, phase measurement)
+- `03-alpha-rsdn20-pt.md` — Portuguese translation with identical structure, `x-translation-of` linking
+- `03-time-signal-observations.md` updated — Added Alpha band recording (g6.wav), 10 spectrograms, legacy analysis products
+- `03-time-signal-observations-pt.md` — Portuguese translation with identical structure
+- Updated `03-telecommunications/index.md` — Added Alpha concept entry, 5 stations to major stations table, new source `vlf-it-alpha`
+- `labs/notebooks/en/Lab05 - ALPHA.ipynb` — Comprehensive Alpha navigation analysis notebook (6 exercises)
+- `labs/notebooks/pt/Lab05 - ALPHA.ipynb` — Portuguese translation with identical structure
+
+### Generated Assets
+- `assets/time-signals/g6_alpha_full.png` — g6 10–16 kHz full Alpha band
+- `assets/time-signals/g6_alpha_F1_11_905.png` through `g6_alpha_F8_15_625.png` — 9 frequency zooms
+- `assets/time-signals/g6_alpha_epoch_detail.png` — 3.6 s epoch structure (first 20 s)
+
+### Sources
+- [^vlf-it-alpha] Trond Jacobsen, ALFLAB: "The Russian VLF Navaid System, Alpha, RSDN-20" (http://www.vlf.it/alphatrond/alpha.htm)
+- [^wikipedia-alpha] Wikipedia: "Alpha (navigation system)"
+- [^russian-alpha-ieee] IEEE: "Russian Alpha Navigation System" (DOI: 10.1109/LAWP.2019.2920000)
+- VLF-LAB legacy archive: g6.wav (2011-02-02, Avelinha observatory)
+
+[^vlf-it-alpha]: http://www.vlf.it/alphatrond/alpha.htm
+[^wikipedia-alpha]: https://en.wikipedia.org/wiki/Alpha_(navigation)
+[^russian-alpha-ieee]: https://doi.org/10.1109/LAWP.2019.2920000
+
+---
+
+## 2026-12-13 - Time-signal figures rebuilt
+
+- All figures in `assets/time-signals/` are now built by the scripts in `figures/`, in
+  English and Portuguese. The earlier Beta and Alpha spectrograms listed above were blank
+  and were removed, together with duplicate and superseded figures.
+- The exercise and observation pages were rewritten from the recordings themselves:
+  earlier expected outputs, sample rates, durations and distances were wrong. Their
+  `verified` entries were removed, so both pages are `draft` again.
+

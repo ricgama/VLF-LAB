@@ -33,6 +33,7 @@ import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.gridspec import GridSpec
 from matplotlib.transforms import offset_copy
+from scipy.signal import butter, sosfiltfilt
 
 # Suppress specific warnings
 warnings.filterwarnings("ignore", category=UserWarning, module="matplotlib")
@@ -730,19 +731,327 @@ def plot_spectrogram_highres(
 
 
 # ==============================================================================
-# DEMONSTRATION / TEST
+# TIME SIGNAL DECODING
 # ==============================================================================
 
-if __name__ == "__main__":
-    # Quick self-test
 
-    # Test geographic functions
-    viseu = (40.6582338, -7.9123233)
-    saq = (57.113, 12.397)
+def decode_msf_bitstream(bit_a, bit_b):
+    """
+    Decode MSF 60 kHz time code bitstream.
 
-    dist = great_circle_distance(saq, viseu)
-    az = calculate_azimuth(saq, viseu)
+    MSF uses on-off carrier modulation with two bits per second (A and B slots).
+    Logic: carrier ON = 0, carrier OFF = 1.
 
-    # Test colormaps
-    cmap1 = colormap_vlf_standard()
-    cmap2 = colormap_vlf_high_res()
+    Parameters
+    ----------
+    bit_a : array-like of int
+        60 bits for A slot (seconds 00-59). bit_a[0] and bit_a[59] are minute markers.
+    bit_b : array-like of int
+        60 bits for B slot (seconds 00-59).
+
+    Returns
+    -------
+    dict
+        Decoded time information with keys:
+        - 'datetime': (year, month, day, hour, minute) in UK civil time
+        - 'weekday': 0=Sunday .. 6=Saturday
+        - 'dut1_ms': DUT1 in milliseconds (UT1 - UTC)
+        - 'parity': dict with odd parity check results
+        - 'dst_warning': bool, DST change imminent
+        - 'dst_active': bool, summer time in effect
+        - 'minute_id_ok': bool, minute identifier (01111110) verified
+
+    Notes
+    -----
+    The time code refers to the minute *following* the transmission minute.
+    Source: NPL CTM001 MSF 60 kHz Time and Date Code (2019) [^npl-msf-spec].
+
+    References
+    ----------
+    [^npl-msf-spec]: https://www.npl.co.uk/getattachment/2afd4c3b-fc8d-486c-b2b9-fc9a5a66394c/msf-time-date-code-2019.pdf
+    """
+    bit_a = np.asarray(bit_a, dtype=int)
+    bit_b = np.asarray(bit_b, dtype=int)
+
+    if len(bit_a) != 60 or len(bit_b) != 60:
+        raise ValueError("MSF bitstreams must be 60 bits each (seconds 00-59)")
+
+    # Verify minute marker (second 00): bit_a[0]=1, bit_b[0]=1
+    minute_marker_ok = bit_a[0] == 1 and bit_b[0] == 1
+
+    # Verify minute identifier in A bits 52-59: 01111110
+    minute_id = bit_a[52:60]
+    minute_id_ok = np.array_equal(minute_id, [0, 1, 1, 1, 1, 1, 1, 0])
+
+    # DUT1 from B bits 1-16 (seconds 01-16)
+    # Positive DUT1: bits 1-8 set consecutively from bit 1
+    # Negative DUT1: bits 9-16 set consecutively from bit 9
+    dut1_b = bit_b[1:17]
+    dut1_ms = 0
+    # Positive
+    pos_count = 0
+    for i in range(8):
+        if dut1_b[i] == 1:
+            pos_count += 1
+        else:
+            break
+    # Negative
+    neg_count = 0
+    for i in range(8, 16):
+        if dut1_b[i] == 1:
+            neg_count += 1
+        else:
+            break
+
+    if pos_count > 0:
+        dut1_ms = pos_count * 100
+    elif neg_count > 0:
+        dut1_ms = -neg_count * 100
+
+    # BCD decode helper
+    def bcd_decode(bits, weights):
+        return sum(b * w for b, w in zip(bits, weights))
+
+    # Time/date from A bits 17-51 (seconds 17-51)
+    year = bcd_decode(bit_a[17:25], [80, 40, 20, 10, 8, 4, 2, 1])
+    month = bcd_decode(bit_a[25:30], [10, 8, 4, 2, 1])
+    day = bcd_decode(bit_a[30:36], [20, 10, 8, 4, 2, 1])
+    weekday = bcd_decode(bit_a[36:39], [4, 2, 1])  # 0=Sun..6=Sat
+    hour = bcd_decode(bit_a[39:45], [20, 10, 8, 4, 2, 1])
+    minute = bcd_decode(bit_a[45:52], [40, 20, 10, 8, 4, 2, 1])
+
+    # Parity checks (odd parity)
+    parity = {
+        "year": (sum(bit_a[17:25]) + bit_b[54]) % 2 == 1,
+        "date": (sum(bit_a[25:36]) + bit_b[55]) % 2 == 1,
+        "weekday": (sum(bit_a[36:39]) + bit_b[56]) % 2 == 1,
+        "time": (sum(bit_a[39:52]) + bit_b[57]) % 2 == 1,
+    }
+
+    dst_warning = bool(bit_b[53])
+    dst_active = bool(bit_b[58])
+
+    return {
+        "datetime": (year, month, day, hour, minute),
+        "weekday": int(weekday),
+        "dut1_ms": dut1_ms,
+        "parity": parity,
+        "dst_warning": dst_warning,
+        "dst_active": dst_active,
+        "minute_marker_ok": minute_marker_ok,
+        "minute_id_ok": minute_id_ok,
+    }
+
+
+def decode_dcf77_bitstream(bits):
+    """
+    Decode DCF77 77.5 kHz time code bitstream.
+
+    DCF77 uses AM with carrier reduced to ~15% for 0.1s (logic 0) or 0.2s (logic 1).
+    One bit per second. Second 59 has no pulse (sync marker).
+
+    Parameters
+    ----------
+    bits : array-like of int or None
+        60 elements for seconds 00-59. bits[59] should be None (no pulse).
+        Values: 0 or 1 for seconds 0-58.
+
+    Returns
+    -------
+    dict
+        Decoded time information with keys:
+        - 'datetime': (year, month, day, hour, minute) in CET/CEST
+        - 'weekday': 1=Monday .. 7=Sunday (ISO 8601)
+        - 'utc_offset_hours': 1 (CET) or 2 (CEST)
+        - 'dst_announce': bool, DST change announced
+        - 'leap_announce': bool, leap second announced
+        - 'reserve_antenna': bool
+        - 'parity': dict with even parity check results
+        - 'sync_received': bool
+
+    Notes
+    -----
+    The time code refers to the minute *following* the transmission minute.
+    Year is two digits (2000+). Source: PTB DCF77 specification [^ptb-dcf77-code].
+
+    References
+    ----------
+    [^ptb-dcf77-code]: https://www.ptb.de/cms/en/ptb/fachabteilungen/abt4/fb-44/ag-442/dissemination-of-legal-time/dcf77/dcf77-time-code/
+    """
+    bits = np.asarray([b if b is not None else -1 for b in bits], dtype=int)
+
+    if len(bits) != 60:
+        raise ValueError("DCF77 bitstream must have 60 elements (seconds 00-59)")
+
+    # Verify minute start (bit 0 = M = always 0)
+    minute_start_ok = bits[0] == 0
+
+    # Control bits
+    reserve_antenna = bool(bits[15]) if bits[15] >= 0 else False
+    dst_announce = bool(bits[16]) if bits[16] >= 0 else False
+    z1 = bits[17] if bits[17] >= 0 else 0
+    z2 = bits[18] if bits[18] >= 0 else 0
+    leap_announce = bool(bits[19]) if bits[19] >= 0 else False
+    s_bit_ok = bits[20] == 1
+
+    # Time zone (PTB): CET is Z1=0, Z2=1 (UTC+1); CEST is Z1=1, Z2=0 (UTC+2)
+    utc_offset = 2 if z1 else 1
+    zone_ok = z1 != z2  # exactly one of Z1 (CEST) and Z2 (CET) is set
+
+    # BCD decode helper
+    def bcd(b, w):
+        return sum(bi * wi for bi, wi in zip(b, w))
+
+    # Minutes (21-27), parity P1 (28)
+    minute = bcd(bits[21:28], [1, 2, 4, 8, 10, 20, 40])
+    p1_ok = (sum(bits[21:28]) + bits[28]) % 2 == 0
+
+    # Hours (29-34), parity P2 (35)
+    hour = bcd(bits[29:35], [1, 2, 4, 8, 10, 20])
+    p2_ok = (sum(bits[29:35]) + bits[35]) % 2 == 0
+
+    # Date (36-41)
+    day = bcd(bits[36:42], [1, 2, 4, 8, 10, 20])
+
+    # Weekday (42-44): Mon=1, Sun=7
+    weekday = bcd(bits[42:45], [1, 2, 4])
+
+    # Month (45-49)
+    month = bcd(bits[45:50], [1, 2, 4, 8, 10])
+
+    # Year (50-57), parity P3 (58)
+    year = bcd(bits[50:58], [1, 2, 4, 8, 10, 20, 40, 80])
+    p3_ok = (sum(bits[36:58]) + bits[58]) % 2 == 0
+
+    # Sync at second 59 (no pulse)
+    sync_received = bits[59] == -1
+
+    return {
+        "datetime": (2000 + year, month, day, hour, minute),
+        "weekday": int(weekday),
+        "utc_offset_hours": utc_offset,
+        "zone_ok": zone_ok,
+        "dst_announce": dst_announce,
+        "leap_announce": leap_announce,
+        "reserve_antenna": reserve_antenna,
+        "parity": {"P1": p1_ok, "P2": p2_ok, "P3": p3_ok},
+        "sync_received": sync_received,
+        "minute_start_ok": minute_start_ok,
+        "s_bit_ok": s_bit_ok,
+    }
+
+
+def carrier_envelope(signal, sample_rate, carrier, bandwidth=40.0, rate=1000):
+    """
+    Amplitude of one carrier over time.
+
+    The signal is multiplied by a complex wave at the carrier frequency, which
+    moves the carrier to 0 Hz, and then low-pass filtered.
+
+    Parameters
+    ----------
+    signal : array-like
+        Recording samples.
+    sample_rate : int
+        Sampling rate in Hz.
+    carrier : float
+        Carrier frequency in Hz.
+    bandwidth : float, optional
+        Low-pass cut-off in Hz.
+    rate : int, optional
+        Sampling rate of the returned envelope in Hz.
+
+    Returns
+    -------
+    numpy.ndarray
+        Envelope sampled at ``rate``.
+    """
+    signal = np.asarray(signal, dtype=float)
+    mixed = signal * np.exp(-2j * np.pi * carrier * np.arange(len(signal)) / sample_rate)
+    sos = butter(4, bandwidth, fs=sample_rate, output="sos")
+    filtered = sosfiltfilt(sos, mixed.real) + 1j * sosfiltfilt(sos, mixed.imag)
+    return np.abs(filtered)[:: int(sample_rate) // rate]
+
+
+def _carrier_low(envelope, threshold):
+    """Boolean array: True while the carrier is off (or reduced)."""
+    if threshold is None:
+        threshold = (np.percentile(envelope, 95) + np.percentile(envelope, 2)) / 2
+    return envelope < threshold
+
+
+def _low_runs(low):
+    """Start and length of every stretch where the carrier is low."""
+    edges = np.flatnonzero(np.diff(low.astype(int))) + 1
+    starts = [e for e in edges if low[e]]
+    ends = [e for e in edges if not low[e]]
+    return [(s, next(e for e in ends if e > s) - s) for s in starts if ends and s < ends[-1]]
+
+
+def _slot(low, start, begin_ms, end_ms, rate):
+    """1 if the carrier is mostly low in the given slot of a second."""
+    part = low[start + begin_ms * rate // 1000 : start + end_ms * rate // 1000]
+    return int(part.mean() > 0.5)
+
+
+def extract_msf_bits_from_envelope(envelope, sample_rate=1000, threshold=None):
+    """
+    Extract the MSF A and B bits of every complete minute.
+
+    Parameters
+    ----------
+    envelope : array-like
+        Carrier envelope, for example from ``carrier_envelope``.
+    sample_rate : int, optional
+        Sampling rate of the envelope in Hz.
+    threshold : float, optional
+        Carrier detection threshold. Estimated from the data if None.
+
+    Returns
+    -------
+    list of tuple
+        One ``(start_seconds, bit_a, bit_b)`` per minute, in order.
+    """
+    low = _carrier_low(np.asarray(envelope), threshold)
+    minutes = []
+    for start, length in _low_runs(low):
+        # The minute marker is the only 500 ms gap
+        if length < 0.42 * sample_rate or start + 59.5 * sample_rate > len(low):
+            continue
+        bit_a, bit_b = [1], [1]
+        for second in range(1, 60):
+            t = start + second * sample_rate
+            bit_a.append(_slot(low, t, 110, 190, sample_rate))
+            bit_b.append(_slot(low, t, 210, 290, sample_rate))
+        minutes.append((float(start / sample_rate), bit_a, bit_b))
+    return minutes
+
+
+def extract_dcf77_bits_from_envelope(envelope, sample_rate=1000, threshold=None):
+    """
+    Extract the DCF77 bits of every complete minute.
+
+    Parameters
+    ----------
+    envelope : array-like
+        Carrier envelope, for example from ``carrier_envelope``.
+    sample_rate : int, optional
+        Sampling rate of the envelope in Hz.
+    threshold : float, optional
+        Carrier detection threshold. Estimated from the data if None.
+
+    Returns
+    -------
+    list of tuple
+        One ``(start_seconds, bits)`` per minute, where ``bits[59]`` is None.
+    """
+    low = _carrier_low(np.asarray(envelope), threshold)
+    starts = [s for s, length in _low_runs(low) if length > 0.05 * sample_rate]
+    minutes = []
+    for before, start in zip(starts, starts[1:]):
+        # Second 59 has no pulse, so a minute starts after a 2 s gap
+        if start - before < 1.6 * sample_rate or start + 59 * sample_rate > len(low):
+            continue
+        bits = [_slot(low, start + k * sample_rate, 120, 180, sample_rate) for k in range(59)]
+        minutes.append((float(start / sample_rate), [*bits, None]))
+    return minutes
