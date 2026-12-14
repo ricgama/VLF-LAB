@@ -100,8 +100,12 @@ Figure palettes stay as they are.
 
 Ideas kept from the earlier survey.
 
-- [ ] Lab06: solar flares and sudden ionospheric disturbances (simulated day, then real data)
-- [ ] Lab07: natural radio (sferics, tweeks, whistlers)
+- [x] Lab06: radio direction finding with crossed loops (Watson-Watt), using the three-channel
+      Todmorden recording of 20 February 2012 by the late Paul Nicholson, G8LMD
+- [ ] Lab07: solar flares and sudden ionospheric disturbances, with our SuperSID records of
+      January–April 2012, GOES X-ray flux and the SID event reports of
+      [Lionel Loudet](https://sidstation.loudet.org/data-en.xhtml) (CC BY-NC-SA 3.0)
+- [ ] Lab08: natural radio (sferics, tweeks, whistlers)
 - [ ] Browser-only version (JupyterLite)
 - [ ] Use of public data archives (DIAS, Stanford SID, NOAA GOES)
 - [ ] Lab02: loop antenna directivity with the E-W and N-S recordings of 2 February 2011
@@ -112,6 +116,7 @@ Ideas kept from the earlier survey.
   posts of [Poul-Henning Kamp](https://phk.freebsd.dk/Leap/20051231_HBG/) and
   [PA3FWM](https://pa3fwm.nl/signals/leapsecond-2005/). Neither page publishes the WAV
   files, only figures: ask the authors for the recordings and for permission to use them
+- [ ] Analyse [klubnl.pl](https://klubnl.pl/wpr/en/) as a possible source
 
 ## 9. Web app (frontend)
 

@@ -30,7 +30,7 @@ import cartopy.crs as ccrs
 import cartopy.feature as cfeature
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.colors import LinearSegmentedColormap, hsv_to_rgb
 from matplotlib.gridspec import GridSpec
 from matplotlib.transforms import offset_copy
 from scipy.signal import butter, sosfiltfilt
@@ -51,6 +51,8 @@ RECEIVING_SITES = {
     "São Cristóvão": (41.051944, -7.928333),
     # example town used in Lab02 and Lab03
     "Viseu": (40.6582338, -7.9123233),
+    # Paul Nicholson's receiver, three-channel recording of 20 February 2012 (Lab06)
+    "Todmorden": (53.703, -2.072),
 }
 
 #: VLF and LF transmitters used in the labs.
@@ -1654,3 +1656,185 @@ def morse_audio(text, wpm=15, pitch=600.0, sample_rate=8000):
     ramp = np.ones(max(1, int(0.005 * sample_rate))) / max(1, int(0.005 * sample_rate))
     envelope = np.convolve(keyed.astype(float), ramp, mode="same")
     return envelope * np.sin(2 * np.pi * pitch * t)
+
+
+# ==============================================================================
+# RADIO DIRECTION FINDING (Lab06)
+# ==============================================================================
+
+
+def loops_to_north_east(h_a, h_b, azimuth_a, azimuth_b):
+    """
+    Turn the signals of two loops with any axes into north and east loop signals.
+
+    A small loop whose axis points to azimuth ``u`` receives a wave arriving from
+    azimuth ``A`` with strength ``cos(A - u) = cos(A) cos(u) + sin(A) sin(u)``.
+    Two loops give two such equations, solved here for the signals of an exact
+    north-south loop and an exact east-west loop.
+
+    Parameters
+    ----------
+    h_a, h_b : complex or array of complex
+        Signals (for example FFT bins) of the two loops.
+    azimuth_a, azimuth_b : float
+        Effective azimuth of each loop axis, in degrees.
+
+    Returns
+    -------
+    tuple
+        ``(h_ns, h_ew)``, the north-south and east-west loop signals.
+    """
+    a, b = np.radians(azimuth_a), np.radians(azimuth_b)
+    matrix = np.array([[np.cos(a), np.sin(a)], [np.cos(b), np.sin(b)]])
+    inverse = np.linalg.inv(matrix)
+    h_ns = inverse[0, 0] * h_a + inverse[0, 1] * h_b
+    h_ew = inverse[1, 0] * h_a + inverse[1, 1] * h_b
+    return h_ns, h_ew
+
+
+def watson_watt_bearing(h_ns, h_ew, e_field=None):
+    """
+    Bearing of a signal received on crossed loops, by the Watson-Watt formula.
+
+    ``tan(2B) = 2 |Hew| |Hns| cos(delta) / (|Hns|^2 - |Hew|^2)``, where ``delta``
+    is the phase between the two loop signals (P. Nicholson, personal
+    communication, 2012). The loops alone give the bearing modulo 180 degrees.
+    With the vertical electric field the ambiguity is removed: the loop signal
+    synthesised on bearing ``B`` must be in phase with it, otherwise add 180.
+
+    Parameters
+    ----------
+    h_ns, h_ew : complex or array of complex
+        North-south and east-west loop signals (for example FFT bins).
+    e_field : complex or array of complex, optional
+        Vertical electric field signal at the same frequency.
+
+    Returns
+    -------
+    numpy.ndarray or float
+        Bearing in degrees: 0-180 without ``e_field``, 0-360 with it.
+    """
+    h_ns, h_ew = np.asarray(h_ns), np.asarray(h_ew)
+    delta = np.angle(h_ns * np.conj(h_ew))
+    bearing = 0.5 * np.arctan2(
+        2 * np.abs(h_ew) * np.abs(h_ns) * np.cos(delta), np.abs(h_ns) ** 2 - np.abs(h_ew) ** 2
+    )
+    if e_field is None:
+        return np.degrees(bearing) % 180
+    synthesised = h_ns * np.cos(bearing) + h_ew * np.sin(bearing)
+    opposite = np.abs(np.angle(synthesised * np.conj(e_field))) > np.pi / 2
+    return (np.degrees(bearing) + 180 * opposite) % 360
+
+
+def mean_bearing(bearings):
+    """
+    Average of bearings in degrees (0-360), taking care of the jump at 360.
+
+    The mean of 350 and 10 degrees is 0, not 180: each bearing is turned into a
+    unit arrow, the arrows are added, and the direction of the sum is returned.
+    """
+    angles = np.radians(np.asarray(bearings))
+    return np.degrees(np.arctan2(np.sin(angles).sum(), np.cos(angles).sum())) % 360
+
+
+def destination_point(origin, bearing, distance, radius=6371.0):
+    """
+    Point reached by travelling from ``origin`` along a great circle.
+
+    Parameters
+    ----------
+    origin : tuple of (float, float)
+        (latitude, longitude) in decimal degrees.
+    bearing : float
+        Initial azimuth in degrees, clockwise from north.
+    distance : float or array
+        Distance travelled in kilometres.
+    radius : float, optional
+        Earth radius in kilometres.
+
+    Returns
+    -------
+    tuple
+        ``(latitude, longitude)`` in decimal degrees.
+    """
+    lat1, lon1 = np.radians(origin[0]), np.radians(origin[1])
+    theta = np.radians(bearing)
+    d = np.asarray(distance) / radius
+    lat2 = np.arcsin(np.sin(lat1) * np.cos(d) + np.cos(lat1) * np.sin(d) * np.cos(theta))
+    lon2 = lon1 + np.arctan2(
+        np.sin(theta) * np.sin(d) * np.cos(lat1), np.cos(d) - np.sin(lat1) * np.sin(lat2)
+    )
+    return np.degrees(lat2), (np.degrees(lon2) + 540) % 360 - 180
+
+
+def colormap_direction():
+    """
+    Circular palette for directions of arrival (Lab06).
+
+    A bearing is an angle: 359 degrees is next to 0 degrees, so the palette must
+    end with the colour it starts with. This is matplotlib's ``hsv`` colour
+    wheel, as in the Colour Direction Finder of Spectrum Lab (DL4YHF, DF6NM):
+    red is north, yellow-green east, cyan south and blue-violet west.
+    """
+    return plt.get_cmap("hsv")
+
+
+def plot_direction_spectrogram(
+    bearing, level, duration, fmin, fmax, title="", lang="en", figsize=(14, 6)
+):
+    """
+    Spectrogram coloured by direction of arrival, with a compass colour wheel.
+
+    The colour of each point is its bearing and its brightness is its level,
+    so signals from different directions have different colours.
+
+    Parameters
+    ----------
+    bearing : 2-D array
+        Bearing in degrees (0-360), one row per time piece, one column per bin.
+    level : 2-D array
+        Level in dB, same shape as ``bearing``.
+    duration : float
+        Time covered by the rows, in seconds.
+    fmin, fmax : float
+        Frequency of the first and last column, in Hz.
+    title : str, optional
+        Figure title.
+    lang : str, optional
+        ``"en"`` or ``"pt"`` for the axis labels.
+    figsize : tuple, optional
+        Figure size in inches.
+
+    Returns
+    -------
+    matplotlib.figure.Figure
+    """
+    lo, hi = np.percentile(level, 40), np.percentile(level, 99.7)
+    brightness = np.clip((level - lo) / (hi - lo), 0, 1)
+    hue = np.asarray(bearing) / 360
+    rgb = hsv_to_rgb(np.dstack([hue, np.ones_like(brightness), brightness]))
+
+    text = PLOT_TEXT[lang]
+    fig = plt.figure(figsize=figsize)
+    ax = fig.add_axes((0.06, 0.1, 0.72, 0.82))
+    ax.imshow(
+        np.transpose(rgb, (1, 0, 2)),
+        origin="lower",
+        aspect="auto",
+        extent=(0, duration, fmin / 1000, fmax / 1000),
+    )
+    ax.set_xlabel(text["time"])
+    ax.set_ylabel(text["frequency"].replace("(Hz)", "(kHz)"))
+    ax.set_title(title)
+
+    wheel = fig.add_axes((0.8, 0.35, 0.18, 0.4), projection="polar")
+    wheel.set_theta_zero_location("N")
+    wheel.set_theta_direction(-1)
+    theta, radius = np.meshgrid(np.radians(np.arange(361)), np.linspace(0.6, 1, 10))
+    wheel.pcolormesh(
+        theta, radius, theta, cmap=colormap_direction(), vmin=0, vmax=2 * np.pi, shading="auto"
+    )
+    wheel.set_yticks([])
+    wheel.set_xticks(np.radians([0, 90, 180, 270]))
+    wheel.set_xticklabels(["N", "E", "S", "W"] if lang == "en" else ["N", "E", "S", "O"])
+    return fig

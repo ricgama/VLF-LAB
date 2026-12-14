@@ -101,8 +101,12 @@ As paletas de cores das figuras mantêm-se.
 
 Ideias mantidas do levantamento anterior.
 
-- [ ] Lab06: erupções solares e perturbações ionosféricas súbitas (dia simulado, depois dados reais)
-- [ ] Lab07: rádio natural (sferics, tweeks, whistlers)
+- [x] Lab06: radiogoniometria com antenas de quadro cruzadas (Watson-Watt), com a gravação de
+      três canais de Todmorden de 20 de fevereiro de 2012, do falecido Paul Nicholson, G8LMD
+- [ ] Lab07: erupções solares e perturbações ionosféricas súbitas, com os nossos registos
+      SuperSID de janeiro a abril de 2012, o fluxo de raios X do GOES e os relatórios de
+      eventos SID de [Lionel Loudet](https://sidstation.loudet.org/data-en.xhtml) (CC BY-NC-SA 3.0)
+- [ ] Lab08: rádio natural (sferics, tweeks, whistlers)
 - [ ] Versão que corre só no navegador (JupyterLite)
 - [ ] Uso de arquivos públicos de dados (DIAS, Stanford SID, NOAA GOES)
 - [ ] Lab02: diretividade da antena de quadro com as gravações E-O e N-S de 2 de fevereiro de 2011
@@ -113,6 +117,7 @@ Ideias mantidas do levantamento anterior.
   semelhança dos textos de [Poul-Henning Kamp](https://phk.freebsd.dk/Leap/20051231_HBG/) e
   [PA3FWM](https://pa3fwm.nl/signals/leapsecond-2005/). Nenhuma das páginas publica os ficheiros
   WAV, só figuras: pedir as gravações aos autores e autorização para as usar
+- [ ] Analisar [klubnl.pl](https://klubnl.pl/wpr/en/) como possível fonte
 
 ## 9. Aplicação web (frontend)
 

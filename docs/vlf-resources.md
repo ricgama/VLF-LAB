@@ -205,6 +205,52 @@
 
 ---
 
+## Sources Opened and Checked for VLF-LAB
+
+Every entry below was opened while writing the labs and the wiki. The other sections of this
+file are an older, unchecked list.
+
+### Papers and reports
+| Source | What we use it for |
+|--------|--------------------|
+| N. R. Thomson, M. A. Clilverd, C. J. Rodger, "Ionospheric D Region: Characteristics Near Dawn and Dusk", *JGR Space Physics* 130 (2025), e2024JA033610, https://doi.org/10.1029/2024JA033610 | D region near 70 km by day and 85 km by night; dawn and dusk behaviour |
+| N. R. Thomson, M. A. Clilverd, W. M. McRae, "Nighttime ionospheric D-region parameters from VLF phase and amplitude", *JGR* 112 (2007), A07304, https://doi.org/10.1029/2007JA012271 | Night D region: 85.1 km, 0.63 /km |
+| C. E. Shannon, "Communication in the Presence of Noise", *Proc. IRE* 37 (1949), https://doi.org/10.1109/JRPROC.1949.232969 | Sampling theorem (Theorem 1) |
+| S. W. Smith, *The Scientist and Engineer's Guide to DSP*, ch. 3.2 and 9.1, https://www.dspguide.com/ch3/2.htm | Aliasing, spectral analysis |
+| BIPM, Annual Report on Time Activities, "Time signals", 2025, https://webtai.bipm.org/ftp/pub/tai/annual-reports/bipm-annual-report/TIMESIGNALS/timesignals_2025.pdf | DCF77, MSF, WWVB, JJY, BPC, Beta stations |
+| ITU-R M.1677-1, "International Morse code", https://www.itu.int/rec/R-REC-M.1677-1-200910-I/ | Morse timing: dash = 3 dots, gaps of 1, 3 and 7 dots |
+| W. Gu et al., "Alpha Transmitter Signal Reflection and Triggered Emissions", *GRL* 47 (2020), https://doi.org/10.1029/2020GL090165 | Alpha transmitters (Lab05) |
+| A. Aibéo, N. André, R. Gama, "Construção de recetores rádio como introdução à Física das Telecomunicações", parts I and II, *Gazeta de Física* 37(1) and 37(2), SPF, https://www.spf.pt/magazines/GFIS/113/913 and https://www.spf.pt/magazines/GFIS/114/931 | Our receivers, military transmitters heard in Portugal |
+
+### Community sources
+| Source | What we use it for |
+|--------|--------------------|
+| IK1QFK, "Station setup and receiving techniques 1", vlf.it, http://www.vlf.it/receptiontec1/receptiontec1.htm | Receiving station setup |
+| C. Parmigiani IZ2FER, "VLF@home", vlf.it, http://www.vlf.it/vlfathome/vlfathome.htm | Recording at home |
+| T. Jacobsen, "The Russian VLF Navaid System, Alpha, RSDN-20", vlf.it, http://www.vlf.it/alphatrond/alpha.htm | Alpha pattern and frequencies |
+| T. Jacobsen, "The Russian VLF time-signal stations, Beta", vlf.it, http://www.vlf.it/russianvlf/russianvlf.htm | Beta stations |
+| P.-H. Kamp, page on the leap second of 2005-12-31 (DCF77, HBG and Rugby), https://phk.freebsd.dk/Leap/20051231_HBG/ | Planned leap-second section; figures only, recordings requested from the author |
+| P. Nicholson, emails to R. Gama on radio direction finding, 16 February 2012 (personal communication) | Watson-Watt formula, Poynting vector method, Tsuruda–Hayashi NPE method, polarisation and multipath errors (Lab06) |
+| W. Büscher DL4YHF, "VLF loop antennas for Radio Direction Finding", https://www.qsl.net/dl4yhf/vlf_rdf/vlf_rdf_loop.html | Crossed ferrite loops, 180° ambiguity, alignment with DHO38 (Lab06) |
+| DL4YHF, "Colour Direction Finder (in Spectrum Lab)", https://www.qsl.net/dl4yhf/speclab/colourdf.htm | Crossed loops plus E-field antenna, calibration against known transmitters (Lab06) |
+| R. Romero IK1QFK, "RDF software using a fixed loop", vlf.it, http://www.vlf.it/rdfsoftware/rdf.html (read from a 2012 copy; the server did not answer on 2026-12-14) | Two fixed orthogonal loops and a sound card (Lab06) |
+| Wikipedia, "Direction finding", https://en.wikipedia.org/wiki/Direction_finding | Loop nulls, sense antenna, Watson-Watt and lightning location (Lab06) |
+| A. O. Bauer, "HF/DF An Allied Weapon against German U-Boats 1939-1945", 2004, http://jproc.ca/rrp/hfdf1998.pdf | History: Bellini-Tosi goniometer (1907), Watson-Watt and Herd twin-channel receiver for thunderstorms (1926), shipborne HF/DF and its calibration (Lab06) |
+| P. Nicholson, "Some notes on the averaging of bearings", abelian.org/vlf/bearings.html (copy of 14 February 2012) | Averaging bearings with direction cosines; Mitsuta method; Yamartino standard deviation (Lab06) |
+| P. Nicholson, "Todmorden VLF", mirror of abelian.org kept by klubnl.pl, https://klubnl.pl/abelian.org/todmorden-vlf.html | The Todmorden receiver (2005 to June 2024): 20 m² loops, vertical E-field antenna, 192 kHz, GPS timing, calibration (Lab06) |
+| klubnl.pl, https://klubnl.pl/wpr/en/ | To analyse: possible further source; keeps the abelian.org mirror |
+| J. Rizzo KC3EEY, "Remembering and Honoring Paul Nicholson G8LMD", HamSCI Workshop 2026, https://hamsci.org/sites/default/files/article/Workshop_2026/Remembering%20and%20Honoring%20Paul%20Nicholson%20G8LMD%20Passionate%20VLF%20Enthusiast%20and%20Master%20HamSCI%202026%20Jonathan%20Rizzo%20KC3EEY%204.pdf | Paul Nicholson's VLF work (Todmorden receiver, vlfrx-tools, abelian.org) |
+| PA3FWM, page on the 2005 leap second (longwave time signals), https://pa3fwm.nl/signals/leapsecond-2005/ | Planned leap-second section; figures only, recordings requested from the author |
+
+### Data
+| Source | Licence | What we use it for |
+|--------|---------|--------------------|
+| L. Loudet, SID monitoring station (AAVSO observer A118), https://sidstation.loudet.org/data-en.xhtml | CC BY-NC-SA 3.0 Unported, as stated on the site | Monthly AAVSO SID event reports (`A118<station>.dat`, 2006 onwards) to compare with our own SID records (Lab07). The site was unreachable on 2026-12-14; the files are kept in the Internet Archive (https://web.archive.org/). The NC term is not compatible with CC BY-SA 4.0, so these files stay in their own folder under their own licence. |
+| P. Nicholson (G8LMD, †), three-channel VLF recording, Todmorden (UK), 2012-02-20 12:30 UT, 192 kHz: E/W loop (effective azimuth 82°), N/S loop (10°), vertical E-field | Given to VLF-LAB by the author, 2012 | Radio direction finding with the Watson-Watt method (Lab06) |
+| NOAA SWPC, GOES-15 X-ray flux, 2012 | US government data, public domain | Solar flares compared with SID records (Lab07) |
+
+---
+
 ## Data Repositories & Archives
 
 | Repository | Data Type | Access |
@@ -237,5 +283,5 @@ This resource compilation is provided for **educational purposes** under **CC-BY
 When using specific data, software, or content from the listed sources, please respect their individual licenses and attribution requirements.
 
 **Maintained by**: VLF-LAB Project  
-**Last Updated**: 2026-12-11  
+**Last Updated**: 2026-12-14  
 **Contributions Welcome**: Submit PRs with new resources or corrections

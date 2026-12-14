@@ -41,6 +41,7 @@ As gravações são excertos sem perdas (mesma taxa de amostragem e mesmas amost
 | `lab04/beta_20170828_time.wav` | 04 | `28_08_2017_Avelinha.WAV` | 17:08–17:13 | Impulsos de tempo Beta, 25 kHz |
 | `lab04/beta_20170828_schedule.npz` | 04 | `28_08_2017_Avelinha.WAV` | tudo (53 min), médias de 2 s | Dados reduzidos, 16–28 kHz |
 | `lab05/alpha_20110202.wav` | 05 | `g6.wav` | 0:00–1:00 | Banda Alpha, 2 de fevereiro de 2011 |
+| `lab06/rdf_todmorden_20120220.wav` | 06 | `rdf_Todmorden.wav` | 0:00–0:10 | Três canais (quadro 82°, quadro 10°, campo elétrico vertical), 20 de fevereiro de 2012 12:30 UT |
 
 
 As figuras que usam estes ficheiros são geradas pelos scripts em [`figures/`](../../figures/).
@@ -54,8 +55,18 @@ As figuras que usam estes ficheiros são geradas pelos scripts em [`figures/`](.
 | `lab04/beta_20170828_*`, `lab04/rjh69_20170828.wav` | RJH69 e outras estações Beta | 28 de agosto de 2017 | Avelinha, Portugal | antena de quadro e placa de som | CC BY-SA 4.0 |
 | `lab03/rdl_20110630.wav` | RDL | 30 de junho de 2011 | Miradouro de São Cristóvão, Serra do Montemuro, Portugal | antena de quadro e placa de som | CC BY-SA 4.0 |
 | `lab05/alpha_20110202.wav` | Alpha (RSDN-20) | 2 de fevereiro de 2011 | Miradouro de São Cristóvão, Serra do Montemuro, Portugal (antena este–oeste) | antena de quadro e placa de som | CC BY-SA 4.0 |
+| `lab06/rdf_todmorden_20120220.wav` | Banda VLF, 3–96 kHz | 20 de fevereiro de 2012 | Todmorden (Lumbutts), Inglaterra, 53,703° N 2,072° O | Recetor de Paul Nicholson: dois quadros de 20 m² e uma antena vertical de campo elétrico, 192 kHz ([Todmorden VLF](https://klubnl.pl/abelian.org/todmorden-vlf.html)) | Gravada pelo falecido Paul Nicholson, G8LMD, e cedida por ele ao VLF-LAB em 2012 para ensino; não está abrangida pela licença do repositório |
 | `lab02/vlf_band_01.wav`, `shared/vlf_sample.wav` | banda VLF | não registada | Portugal | antena de quadro e placa de som | CC BY-SA 4.0 |
 | `lab03/saq_*`, `lab03/rdl_20100630.wav` | SAQ (Grimeton), RDL | ver nome do ficheiro | Portugal | antena de quadro e placa de som | CC BY-SA 4.0 |
 | `lab03/morse_*.wav` | gerados | não se aplica | não se aplica | não se aplica | CC BY-SA 4.0 |
 | `lab01/dtmf_sequence.wav`, `lab01/hidden_image.wav` | gerados por `scripts/make_lab01_sounds.py` | não se aplica | não se aplica | não se aplica | CC BY-SA 4.0 |
 | `lab01/cow.wav`, `lab01/crickets.wav`, `lab01/housefly.wav`, `shared/saq.png` | não se aplica | desconhecida | desconhecido | desconhecido | **por confirmar** |
+
+## Imagens de outros autores
+
+| Ficheiro | Conteúdo | Autor | Fonte | Licença |
+|---|---|---|---|---|
+| `lab06/goniometer_s25.jpg` | Radiogoniómetro S 25 da Royal Navy | HM Signal School, Portsmouth | [Commons](https://commons.wikimedia.org/wiki/File:Radiogoniometer_RN_S25_internal_workings.jpg) | Domínio público |
+| `lab06/df_truck_1927.jpg` | Camião de radiogoniometria dos correios britânicos, 1927 | Radio News, julho de 1927 | [Commons](https://commons.wikimedia.org/wiki/File:British_Post_Office_interference_finding_truck_1927.jpg) | Domínio público |
+| `lab06/huffduff_antenna_1951.png` | Antena huff-duff, fragata Shamsher, 1951 | Allan C. Green; pormenor de Althiphika | [Commons](https://commons.wikimedia.org/wiki/File:Shamsher_Pakistan_SLV_Green_1951_detail.png) | Domínio público |
+| `lab06/huffduff_hms_belfast.jpg` | Recetor huff-duff, HMS Belfast | Rémi Kaupp, 2007 | [Commons](https://commons.wikimedia.org/wiki/File:HMS_Belfast_-_Huff_Duff.jpg) | CC BY-SA 3.0 |
