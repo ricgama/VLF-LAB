@@ -115,6 +115,16 @@ segment 4 F2 and F3. This is exactly Novosibirsk (F1, F2, F3, F3p) plus Krasnoda
 –, F1, F2). No pulse of Khabarovsk, Revda or Seyda is present. Lab 5 does this
 comparison step by step.
 
+## Where are we?
+
+Novosibirsk is 2770 km farther from our receiver than Krasnodar. The red line joins all the
+places where that difference is the same: our line of position. Hearing a third station would
+give a second line, and the receiver is where they cross. The lines from Portugal cross at a
+small angle, because all the stations lie towards the east, so a small error along one line
+moves the crossing a long way.
+
+![Lines of position for the Alpha stations](../assets/alpha/alpha_lines_en.png)
+
 ## Daily phase jumps
 
 Every day at 2100 UTC all stations shift their phase at the same moment: 51.4° for F2,

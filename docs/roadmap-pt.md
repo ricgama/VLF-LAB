@@ -40,21 +40,21 @@ Marcar cada caixa nos dois ficheiros. Estado das verificações automáticas:
 
 As paletas de cores das figuras mantêm-se.
 
-- [ ] Definir um modelo de laboratório: pergunta, figura, gravação real, matemática, experimenta, para saber mais
-- [ ] Indicar no início os objetivos, os pré-requisitos e o tempo estimado
+- [x] Definir um modelo de laboratório: pergunta, figura, gravação real, matemática, experimenta, para saber mais ([lab-template-pt.md](lab-template-pt.md))
+- [x] Indicar no início os objetivos, os pré-requisitos e o tempo estimado
 - [ ] Uma ideia por célula de código; passar a preparação para `utils.py`
-- [ ] Remover as funções duplicadas no Lab02 e usar as de `utils.py`
-- [ ] Juntar num só local as coordenadas do observatório e dos emissores
-- [ ] Explicar a análise de Fourier como "multiplicar por um seno de teste e somar" antes de usar a FFT
-- [ ] Acrescentar controlos deslizantes: taxa de amostragem e aliasing, tamanho da janela nos espetrogramas
-- [ ] Acrescentar perguntas de "verifica o que aprendeste", com respostas
+- [x] Remover as funções duplicadas no Lab02 e usar as de `utils.py`
+- [x] Juntar num só local as coordenadas do observatório e dos emissores
+- [x] Explicar a análise de Fourier como "multiplicar por um seno de teste e somar" antes de usar a FFT
+- [x] Acrescentar controlos deslizantes: taxa de amostragem e aliasing, tamanho da janela nos espetrogramas
+- [x] Acrescentar perguntas de "verifica o que aprendeste", com respostas
 - [ ] Dar um exemplo resolvido antes de cada exploração
-- [ ] Acrescentar texto alternativo às imagens
+- [x] Acrescentar texto alternativo às imagens
 - [ ] Lab01
 - [ ] Lab02
 - [ ] Lab03 (incluir um treinador de velocidade e tom de Morse)
-- [ ] Lab04: terminar DCF77, MSF e Beta, com extração da envolvente e testes dos descodificadores
-- [ ] Lab05: terminar o Alpha; mostrar no mapa as linhas de posição hiperbólicas
+- [x] Lab04: terminar DCF77, MSF e Beta, com extração da envolvente e testes dos descodificadores
+- [x] Lab05: terminar o Alpha; mostrar no mapa as linhas de posição hiperbólicas
 
 ## 3. Wiki com fontes fiáveis
 

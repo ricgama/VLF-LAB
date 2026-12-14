@@ -39,21 +39,21 @@ Tick a box in both files. Progress on the automatic checks:
 
 Figure palettes stay as they are.
 
-- [ ] Define one lab template: question, figure, real recording, maths, try it, going further
-- [ ] State learning goals, prerequisites and estimated time at the top
+- [x] Define one lab template: question, figure, real recording, maths, try it, going further ([lab-template.md](lab-template.md))
+- [x] State learning goals, prerequisites and estimated time at the top
 - [ ] One idea per code cell; move setup code into `utils.py`
-- [ ] Remove functions duplicated in Lab02 and use those in `utils.py`
-- [ ] Put observatory and transmitter coordinates in one place
-- [ ] Explain Fourier analysis as "multiply by a test sine and add" before using the FFT
-- [ ] Add sliders: sampling rate and aliasing, window size in spectrograms
-- [ ] Add "check your understanding" questions with answers
+- [x] Remove functions duplicated in Lab02 and use those in `utils.py`
+- [x] Put observatory and transmitter coordinates in one place
+- [x] Explain Fourier analysis as "multiply by a test sine and add" before using the FFT
+- [x] Add sliders: sampling rate and aliasing, window size in spectrograms
+- [x] Add "check your understanding" questions with answers
 - [ ] Give one worked example before each exploration
-- [ ] Add alternative text to images
+- [x] Add alternative text to images
 - [ ] Lab01
 - [ ] Lab02
 - [ ] Lab03 (include a Morse speed and pitch trainer)
-- [ ] Lab04: finish DCF77, MSF and Beta, with envelope extraction and tests for the decoders
-- [ ] Lab05: finish Alpha; show hyperbolic lines of position on a map
+- [x] Lab04: finish DCF77, MSF and Beta, with envelope extraction and tests for the decoders
+- [x] Lab05: finish Alpha; show hyperbolic lines of position on a map
 
 ## 3. Wiki with reliable sources
 

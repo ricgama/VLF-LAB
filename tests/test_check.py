@@ -54,3 +54,12 @@ def test_palettes_are_unchanged():
     report = check.Report()
     check.check_palettes(report)
     assert not report.errors
+
+
+def test_image_urls_are_found_in_markdown_and_notebook_json():
+    text = (
+        "![A map](https://example.org/map.png) and [a page](https://example.org/page)\n"
+        '"<img src=\\"https://example.org/photo.jpg\\" alt=\\"Masts\\"/>"'
+    )
+    found = {url for pair in check.IMAGE_URL_RE.findall(text) for url in pair if url}
+    assert found == {"https://example.org/map.png", "https://example.org/photo.jpg"}

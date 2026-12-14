@@ -123,3 +123,9 @@ status: stable
 - `index`: invented DOI source removed, Beta call signs from BIPM, planned pages marked planned.
 - `03-time-signal-observations` (EN/PT): the 2011 recordings were made at Miradouro de São
   Cristóvão, Serra do Montemuro, not at Avelinha.
+
+## 2026-12-14 - Lines of position
+
+### Added
+- `03-alpha-rsdn20` (EN/PT): section on lines of position, with `assets/alpha/alpha_lines_{en,pt}.png`
+  built by `figures/alpha.py` from the coordinates in `labs/utils.py`.

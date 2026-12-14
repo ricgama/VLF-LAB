@@ -12,7 +12,7 @@ uv run python figures/make_all.py
 | `diagrams.py` | diagramas dos códigos e sinais MSF e DCF77 (SVG) | nenhum |
 | `recordings.py` | exercícios e soluções de um minuto, visão geral da banda, figuras Beta | `labs/media/lab04/` |
 | `station_map.py` | mapa do local de receção e dos emissores | Natural Earth (descarregado pelo cartopy) |
-| `alpha.py` | espetro da banda Alpha, dois ciclos de impulsos, ciclo médio de 3,6 s | `labs/media/lab05/` |
+| `alpha.py` | espetro da banda Alpha, dois ciclos de impulsos, ciclo médio de 3,6 s, linhas de posição | `labs/media/lab05/` |
 | `style.py` | paleta de cores das figuras originais, espetrograma, gravação | |
 
 As figuras com texto existem em dois ficheiros, `_en` e `_pt`. Altere os dicionários

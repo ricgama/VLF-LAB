@@ -446,8 +446,13 @@ def check_doi(doi: str, cited_title: str, path: Path, report: Report) -> None:
             report.error(path, f"DOI {doi} is '{real[:60]}', cited as '{cited_title[:60]}'")
 
 
+# an image in Markdown, ![alt](url), or in HTML, <img src="url">, as in the notebook JSON
+IMAGE_URL_RE = re.compile(r'!\[[^\]]*\]\((https?://[^)\s]+)\)|<img[^>]+src=\\?"(https?://[^"\\]+)')
+
+
 def check_online(report: Report) -> None:
     found: dict[str, tuple[Path, str]] = {}
+    images: set[str] = set()
     files = [*ROOT.glob("wiki/**/*.md"), *ROOT.glob("docs/*.md"), ROOT / "README.md"]
     files += ROOT.glob("labs/notebooks/*/*.ipynb")
     for path in files:
@@ -460,6 +465,7 @@ def check_online(report: Report) -> None:
                     titles[entry.get("resource")] = entry.get("title", "")
             except (yaml.YAMLError, AttributeError):
                 pass
+        images.update(url for pair in IMAGE_URL_RE.findall(text) for url in pair if url)
         for url in re.findall(r"https?://[^\s\"'<>\]`\\]+", text):
             url = url.rstrip(".,;:")
             while url.endswith(")") and url.count("(") < url.count(")"):
@@ -474,6 +480,8 @@ def check_online(report: Report) -> None:
         status = fetch(url)[0]
         if status in (404, 410):
             report.error(path, f"dead link ({status}): {url}")
+        elif url in images and status == 400:  # e.g. a thumbnail size Wikimedia no longer serves
+            report.error(path, f"image does not load ({status}): {url}")
         elif status != 200:
             report.warn(path, f"could not check ({status}): {url}")
 

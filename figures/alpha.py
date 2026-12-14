@@ -4,9 +4,16 @@ They follow the figures of T. Jacobsen, "The Russian VLF Navaid System, Alpha,
 RSDN-20" (vlf.it, 2000), made here from ``labs/media/lab05/alpha_20110202.wav``.
 """
 
+import sys
+
+import cartopy.crs as ccrs
+import cartopy.feature as cfeature
 import numpy as np
 import soundfile as sf
 from style import LANGUAGES, NAVY, RED, ROOT, TIME_SIGNAL_CMAP, plt, save, spectrogram
+
+sys.path.insert(0, str(ROOT / "labs"))
+from utils import ALPHA_STATIONS, RECEIVING_SITES, distance_map  # noqa: E402
 
 RECORDING = ROOT / "labs" / "media" / "lab05" / "alpha_20110202.wav"
 
@@ -41,6 +48,10 @@ TEXT = {
         "segment": "segment",
         "recorded": "Recorded on 2 February 2011, Serra do Montemuro, Portugal",
         "average": "Average of {n} cycles of 3.6 s",
+        "lines": "Lines of equal difference of distance, Novosibirsk minus Krasnodar",
+        "ours": "our line of position",
+        "other": "Novosibirsk minus Khabarovsk, if Khabarovsk were heard",
+        "receiver": "receiver",
     },
     "pt": {
         "time": "Tempo (s)",
@@ -51,6 +62,10 @@ TEXT = {
         "segment": "segmento",
         "recorded": "Gravado a 2 de fevereiro de 2011, Serra do Montemuro, Portugal",
         "average": "Média de {n} ciclos de 3,6 s",
+        "lines": "Linhas de igual diferença de distâncias, Novosibirsk menos Krasnodar",
+        "ours": "a nossa linha de posição",
+        "other": "Novosibirsk menos Khabarovsk, se ouvíssemos Khabarovsk",
+        "receiver": "recetor",
     },
 }
 
@@ -205,6 +220,56 @@ def band(lang):
     save(fig, "alpha_band", lang, folder="alpha")
 
 
+def lines_of_position(lang):
+    """Hyperbolic lines of position for the two stations heard, and one more pair."""
+    text = TEXT[lang]
+    receiver = RECEIVING_SITES["São Cristóvão"]
+    lon, lat = np.meshgrid(np.linspace(-20, 145, 900), np.linspace(20, 75, 400))
+    dist = {name: distance_map(place, lat, lon) for name, place in ALPHA_STATIONS.items()}
+    here = {
+        name: distance_map(place, *map(np.array, receiver))
+        for name, place in ALPHA_STATIONS.items()
+    }
+    fig = plt.figure(figsize=(12, 6))
+    ax = plt.axes(projection=ccrs.PlateCarree())
+    ax.set_extent([-20, 145, 20, 75], ccrs.PlateCarree())
+    ax.add_feature(cfeature.COASTLINE.with_scale("110m"), edgecolor="0.5", linewidth=0.5)
+    difference = dist["Novosibirsk"] - dist["Krasnodar"]
+    ax.contour(
+        lon,
+        lat,
+        difference,
+        levels=np.arange(-8000, 8001, 500),
+        colors="0.75",
+        linewidths=0.6,
+        linestyles="solid",
+    )
+    ours = here["Novosibirsk"] - here["Krasnodar"]
+    ax.contour(lon, lat, difference, levels=[ours], colors=RED, linewidths=2.2)
+    other = here["Novosibirsk"] - here["Khabarovsk"]
+    ax.contour(
+        lon,
+        lat,
+        dist["Novosibirsk"] - dist["Khabarovsk"],
+        levels=[other],
+        colors=NAVY,
+        linewidths=1.6,
+        linestyles="--",
+    )
+    ax.plot([], [], color=RED, linewidth=2.2, label=text["ours"])
+    ax.plot([], [], color=NAVY, linewidth=1.6, linestyle="--", label=text["other"])
+    for name in ("Novosibirsk", "Krasnodar", "Khabarovsk"):
+        plat, plon = ALPHA_STATIONS[name]
+        ax.plot(plon, plat, "^", color=NAVY, markersize=9)
+        ax.text(plon + 1.5, plat + 1, name, fontsize=11)
+    ax.plot(receiver[1], receiver[0], "o", color=RED, markersize=8)
+    ax.text(receiver[1] + 1.5, receiver[0] - 3, text["receiver"], fontsize=11)
+    ax.gridlines(draw_labels=["left", "bottom"], color="black", linewidth=0.2, linestyle=":")
+    ax.legend(loc="lower right")
+    ax.set_title(text["lines"])
+    save(fig, "alpha_lines", lang, folder="alpha")
+
+
 if __name__ == "__main__":
     times, freqs, power, folded, cycles, start, step = analyse()
     print(f"{cycles} cycles, segment 1 starts {start:.2f} s into each cycle")
@@ -212,3 +277,4 @@ if __name__ == "__main__":
         band(language)
         pulses(start, language)
         epoch(freqs, folded, cycles, step, language)
+        lines_of_position(language)

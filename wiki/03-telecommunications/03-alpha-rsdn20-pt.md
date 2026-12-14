@@ -22,7 +22,7 @@ sources:
     last_modified: "2020-11-01"
     classification: source:official-publication
 x-translation-of: 03-alpha-rsdn20
-x-source-hash: "467a3136f12e"
+x-source-hash: "818690370988"
 ---
 
 # Sistema Russo de Navegação Alpha (RSDN-20)
@@ -116,6 +116,16 @@ Comparando com a tabela: o segmento 1 tem F1 e F3, o segmento 2 F2, o segmento 3
 o segmento 4 F2 e F3. É exatamente Novosibirsk (F1, F2, F3, F3p) mais Krasnodar (F3, –,
 F1, F2). Não há nenhum impulso de Khabarovsk, Revda ou Seyda. O Lab 5 faz esta comparação
 passo a passo.
+
+## Onde estamos?
+
+Novosibirsk está 2770 km mais longe do nosso recetor do que Krasnodar. A linha vermelha une
+todos os locais onde essa diferença é a mesma: a nossa linha de posição. Ouvir uma terceira
+estação daria uma segunda linha, e o recetor está onde as duas se cruzam. Vistas de Portugal,
+as linhas cruzam-se com um ângulo pequeno, porque todas as estações ficam para leste, e por
+isso um pequeno erro numa linha desloca muito o ponto de cruzamento.
+
+![Linhas de posição das estações Alpha](../assets/alpha/alpha_lines_pt.png)
 
 ## Saltos de fase diários
 

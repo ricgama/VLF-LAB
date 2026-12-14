@@ -39,6 +39,54 @@ from scipy.signal import butter, sosfiltfilt
 warnings.filterwarnings("ignore", category=UserWarning, module="matplotlib")
 
 # ==============================================================================
+# PLACES: receiving sites and transmitters, (latitude, longitude) in degrees
+# ==============================================================================
+
+#: Where the recordings of the labs were made, and the example town of Lab02.
+RECEIVING_SITES = {
+    # 2017 recordings (Lab04: msf_20170505, beta_20170828)
+    "Avelinha": (40.883333, -8.112222),
+    # 2 February 2011 recordings (Lab04: timesignals_20110202, Lab05: alpha_20110202),
+    # Miradouro de São Cristóvão, Serra do Montemuro, 1130 m
+    "São Cristóvão": (41.051944, -7.928333),
+    # example town used in Lab02 and Lab03
+    "Viseu": (40.6582338, -7.9123233),
+}
+
+#: VLF and LF transmitters used in the labs.
+TRANSMITTERS = {
+    # Lab02 table (each name links to its source in the notebook)
+    "JXN": (66.967, 13.883),
+    "GBZ": (54.900, -3.278),
+    "ICV": (40.917, 9.733),
+    "FTA": (48.550, 2.567),
+    "HWU": (46.717, 1.250),
+    "DHO38": (53.083, 7.617),
+    "NAA": (44.650, -67.283),
+    "NML": (46.367, -98.333),
+    "TBB": (37.417, 27.317),
+    "TFK": (63.850, -22.467),
+    "NAU": (18.400, -67.183),
+    "NSY": (37.126, 14.436),
+    # Lab03
+    "SAQ": (57.113, 12.397),
+    # Lab04; NPL gives 54°55'N 3°15'W for MSF, the BIPM 50°1'N 9°0'E for DCF77
+    "MSF": (54.911195, -3.279302),
+    "DCF77": (50.015411, 9.008307),
+    # BIPM annual report on time signals (2025): 54°28'N 26°47'E
+    "RJH69": (54.463611, 26.778889),
+}
+
+#: Alpha (RSDN-20) transmitters, from Jacobsen (2000), http://www.vlf.it/alphatrond/alpha.htm
+ALPHA_STATIONS = {
+    "Novosibirsk": (55.756111, 84.447889),
+    "Krasnodar": (45.404972, 38.158056),
+    "Khabarovsk": (50.073306, 136.606694),
+    "Revda": (68.035500, 34.683333),
+    "Seyda": (39.471111, 62.718694),
+}
+
+# ==============================================================================
 # GEOGRAPHIC CALCULATIONS
 # ==============================================================================
 
@@ -149,6 +197,30 @@ def calculate_azimuth(origin, destination):
     azimuth = (azimuth + 360) % 360
 
     return azimuth
+
+
+def distance_map(point, lat, lon, radius=6371.0):
+    """
+    Great-circle distance from one point to every point of a grid.
+
+    Parameters
+    ----------
+    point : tuple of (float, float)
+        (latitude, longitude) in decimal degrees.
+    lat, lon : numpy.ndarray
+        Latitudes and longitudes of the grid in decimal degrees, same shape.
+    radius : float, optional
+        Earth radius in kilometers. Default is 6371 km.
+
+    Returns
+    -------
+    numpy.ndarray
+        Distances in kilometers, with the shape of ``lat``.
+    """
+    lat1, lon1 = np.radians(point)
+    lat2, lon2 = np.radians(lat), np.radians(lon)
+    cos_angle = np.sin(lat1) * np.sin(lat2) + np.cos(lat1) * np.cos(lat2) * np.cos(lon2 - lon1)
+    return radius * np.arccos(np.clip(cos_angle, -1.0, 1.0))
 
 
 def plot_transmitter_map(transmitter_dict, extent=None, figsize=(12, 8)):
@@ -344,6 +416,84 @@ def setup_plot(title="", xlabel="", ylabel="", ylim=None, figsize=None):
         ax.set_ylim(-ylim, ylim)
     ax.grid(True, alpha=0.3)
     return ax
+
+
+def alias_frequency(freq, sample_rate):
+    """
+    Frequency that a sampled sine wave appears to have.
+
+    A wave of frequency ``freq`` sampled ``sample_rate`` times per second gives the
+    same samples as a wave whose frequency is ``freq`` minus the nearest multiple of
+    ``sample_rate``. The result is between 0 and half of ``sample_rate``.
+
+    Examples
+    --------
+    >>> alias_frequency(8, 6)
+    2
+    >>> alias_frequency(3, 8)
+    3
+    """
+    return abs(freq - sample_rate * round(freq / sample_rate))
+
+
+SAMPLING_TEXT = {
+    "en": {
+        "wave": "wave of {f} Hz",
+        "samples": "{fs} samples per second",
+        "alias": "what the samples show: {a} Hz",
+        "time": "time (seconds)",
+    },
+    "pt": {
+        "wave": "onda de {f} Hz",
+        "samples": "{fs} amostras por segundo",
+        "alias": "o que as amostras mostram: {a} Hz",
+        "time": "tempo (segundos)",
+    },
+}
+
+
+def plot_sampling(freq=3, sample_rate=8, amplitude=2.0, lang="en"):
+    """
+    Draw one second of a sine wave, its samples, and the wave the samples suggest.
+
+    Meant for an ``ipywidgets.interactive`` slider: when ``freq`` goes above half of
+    ``sample_rate`` the dashed line no longer follows the original wave (aliasing).
+
+    Parameters
+    ----------
+    freq : float
+        Frequency of the wave in hertz.
+    sample_rate : int
+        Samples per second.
+    amplitude : float, optional
+        Amplitude of the wave.
+    lang : {"en", "pt"}, optional
+        Language of the labels.
+    """
+    text = SAMPLING_TEXT[lang]
+    t = np.linspace(0, 1, 2000, endpoint=False)
+    ts = np.arange(sample_rate) / sample_rate
+    alias = alias_frequency(freq, sample_rate)
+    # the samples of freq and of its alias have the same values, up to the sign
+    sign = 1 if (freq - sample_rate * round(freq / sample_rate)) >= 0 else -1
+    ax = setup_plot(xlabel=text["time"], ylabel="amplitude", figsize=(12, 5))
+    ax.plot(t, amplitude * np.sin(2 * np.pi * freq * t), label=text["wave"].format(f=freq))
+    ax.plot(
+        ts,
+        amplitude * np.sin(2 * np.pi * freq * ts),
+        "o",
+        c="r",
+        label=text["samples"].format(fs=sample_rate),
+    )
+    ax.plot(
+        t,
+        sign * amplitude * np.sin(2 * np.pi * alias * t),
+        "--",
+        c="k",
+        label=text["alias"].format(a=alias),
+    )
+    ax.legend(loc="upper right")
+    plt.show()
 
 
 def colormap_vlf_standard():
