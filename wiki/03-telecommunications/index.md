@@ -75,6 +75,7 @@ Overview of VLF communication systems, time signals, and navigation beacons.
 | [03-msf-time-code.md](03-msf-time-code.md) | Reference | draft | MSF 60 kHz time/date code: bit allocation, BCD, DUT1, parity |
 | [03-dcf77-time-code.md](03-dcf77-time-code.md) | Reference | draft | DCF77 77.5 kHz time/date code: AM coding, BCD, zone bits, parity |
 | [03-beta-time-signals.md](03-beta-time-signals.md) | Reference | draft | Russian Beta VLF time signals: BIPM stations and schedules, sequence, pulses, local recording |
+| [03-rdl-fsk.md](03-rdl-fsk.md) | Reference | draft | RDL, Russian Navy Morse by frequency shift keying, with a message decoded from our recording |
 | [03-alpha-rsdn20.md](03-alpha-rsdn20.md) | Reference | draft | Russian Alpha (RSDN-20) hyperbolic navigation, with our recording and figures |
 | [03-time-signal-decoding-exercises.md](03-time-signal-decoding-exercises.md) | Tutorial | draft | Hands-on decoding exercises with real VLF recordings |
 | [03-time-signal-observations.md](03-time-signal-observations.md) | Reference | draft | Catalog of VLF time signal recordings with metadata |
@@ -94,6 +95,7 @@ Overview of VLF communication systems, time signals, and navigation beacons.
 | JJY | 40.0/60.0 kHz | Japan | Time signal | [^itu-rr] |
 | BPC | 68.5 kHz | Shangqiu, CN | Time signal | [^itu-rr] |
 | Alpha (RSDN-20) | 11.9–14.9 kHz | Russia | Navigation | [^vlf-it-alpha] [^gu-2020] |
+| RDL | 18.1/21.1 kHz | Krasnodar, RU (reported) | Navy messages, FSK Morse | [RDL page](03-rdl-fsk.md) |
 | RJH-63 | 25.0/25.1/25.5/23.0/20.5 kHz | Krasnodar, RU | Time signal (Beta) | [^bipm-2025] |
 | RJH-69 | 25.0/25.1/25.5/23.0/20.5 kHz | Molodechno, BY | Time signal (Beta) | [^bipm-2025] |
 | RJH-77 | 25.0/25.1/25.5/23.0/20.5 kHz | Arkhangelsk, RU | Time signal (Beta) | [^bipm-2025] |

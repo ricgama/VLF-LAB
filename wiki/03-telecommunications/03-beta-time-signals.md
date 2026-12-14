@@ -119,6 +119,7 @@ from 07:06 to 07:47 UTC [^bipm-2017], so the recording probably started at about
 - [Time signal observations](03-time-signal-observations.md)
 - [Decoding exercises](03-time-signal-decoding-exercises.md)
 - [Alpha navigation system](03-alpha-rsdn20.md)
+- [RDL and Morse by frequency shift keying](03-rdl-fsk.md): navy messages sent by the same network
 
 [^bipm-2025]: BIPM, Annual Report on Time Activities, "Time signals", information received February–March 2026, https://webtai.bipm.org/ftp/pub/tai/annual-reports/bipm-annual-report/TIMESIGNALS/timesignals_2025.pdf
 [^bipm-2017]: BIPM, Annual Report on Time Activities, "Time signals", 2017, https://webtai.bipm.org/ftp/pub/tai/annual-reports/bipm-annual-report/TIMESIGNALS/timesignals_2017.pdf

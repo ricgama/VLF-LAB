@@ -129,3 +129,12 @@ status: stable
 ### Added
 - `03-alpha-rsdn20` (EN/PT): section on lines of position, with `assets/alpha/alpha_lines_{en,pt}.png`
   built by `figures/alpha.py` from the coordinates in `labs/utils.py`.
+
+## 2026-12-14 - RDL and frequency shift keying
+
+### Added
+- `03-rdl-fsk` (EN/PT): the Russian Navy signal RDL, Morse by frequency shift keying and the
+  message decoded from the recording of 30 June 2011, with figures in `assets/rdl/` built by
+  `figures/rdl.py`. No official or academic source was found; the page uses community
+  sources (UDXF, Signal Identification Wiki, Wikipedia list, vlf.it, G4CNN).
+- `index`: RDL row and page entry. `03-beta-time-signals` (EN/PT): link to the RDL page.

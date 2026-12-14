@@ -13,6 +13,7 @@ uv run python figures/make_all.py
 | `recordings.py` | one-minute exercises and solutions, band overview, Beta figures | `labs/media/lab04/` |
 | `station_map.py` | map of the receiving site and transmitters | Natural Earth (downloaded by cartopy) |
 | `alpha.py` | Alpha band spectrum, two cycles of pulses, average 3.6 s cycle, lines of position | `labs/media/lab05/` |
+| `rdl.py` | Morse key and FSK diagram (SVG), the two RDL tones, the message in rows, decoding | `labs/media/lab03/` |
 | `style.py` | colour palette of the original figures, spectrogram, saving | |
 
 Figures with text exist in two files, `_en` and `_pt`. Edit the `TEXT` dictionaries and

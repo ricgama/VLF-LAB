@@ -33,6 +33,7 @@ As gravações são excertos sem perdas (mesma taxa de amostragem e mesmas amost
 | `lab03/saq_20151024.wav` | 03 | `SAQ24102015.wav` | 0:24–0:39 | SAQ e RDL, 24 de outubro de 2015 |
 | `lab03/saq_20190630.wav` | 03 | `SAQ30062019.wav` | 1:09–2:01 | SAQ, 30 de junho de 2019 |
 | `lab03/rdl_20100630.wav` | 03 | `RDL30062010.wav` | 2:00–2:51 | RDL, 30 de junho de 2010 |
+| `lab03/rdl_20110630.wav` | 03 | `RDL.wav` | 1:58–2:58 | RDL, Morse FSK em 21,1 kHz, 30 de junho de 2011 |
 | `lab04/timesignals_20110202.wav` | 04 | `logfile1_02_02_2011.wav` | 2:23–4:28 | MSF, DCF77 e Beta, 2 de fevereiro de 2011 |
 | `lab04/msf_20170505.wav` | 04 | `Avelinha-5-5-2017-I.wav` | 0:00–1:41 | MSF e DCF77, Avelinha, 5 de maio de 2017 |
 | `lab04/rjh69_20170828.wav` | 04 | `RJH6928082017_sample_I.wav` | 0:30–1:30 | RJH69 (Beta), 28 de agosto de 2017 |
@@ -51,6 +52,7 @@ As figuras que usam estes ficheiros são geradas pelos scripts em [`figures/`](.
 | `lab04/timesignals_20110202.wav` | MSF, DCF77 | 2 de fevereiro de 2011 | Miradouro de São Cristóvão, Serra do Montemuro, Portugal | antena de quadro e placa de som | CC BY-SA 4.0 |
 | `lab04/msf_20170505.wav` | MSF, DCF77 | 5 de maio de 2017 | Avelinha, Portugal | antena de quadro e placa de som | CC BY-SA 4.0 |
 | `lab04/beta_20170828_*`, `lab04/rjh69_20170828.wav` | RJH69 e outras estações Beta | 28 de agosto de 2017 | Avelinha, Portugal | antena de quadro e placa de som | CC BY-SA 4.0 |
+| `lab03/rdl_20110630.wav` | RDL | 30 de junho de 2011 | Miradouro de São Cristóvão, Serra do Montemuro, Portugal | antena de quadro e placa de som | CC BY-SA 4.0 |
 | `lab05/alpha_20110202.wav` | Alpha (RSDN-20) | 2 de fevereiro de 2011 | Miradouro de São Cristóvão, Serra do Montemuro, Portugal (antena este–oeste) | antena de quadro e placa de som | CC BY-SA 4.0 |
 | `lab02/vlf_band_01.wav`, `shared/vlf_sample.wav` | banda VLF | não registada | Portugal | antena de quadro e placa de som | CC BY-SA 4.0 |
 | `lab03/saq_*`, `lab03/rdl_20100630.wav` | SAQ (Grimeton), RDL | ver nome do ficheiro | Portugal | antena de quadro e placa de som | CC BY-SA 4.0 |

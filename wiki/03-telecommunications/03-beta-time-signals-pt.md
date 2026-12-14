@@ -28,7 +28,7 @@ sources:
     last_modified: "2001-12-29"
     classification: source:community
 x-translation-of: 03-beta-time-signals
-x-source-hash: "474563604086"
+x-source-hash: "cc827c8585ef"
 ---
 
 # Sinais Horários Russos Beta em VLF
@@ -120,6 +120,7 @@ de 7 minutos mais tarde, como a sequência prevê (minutos 6 e 13). Em 2017 a RJ
 - [Observações de sinais horários](03-time-signal-observations-pt.md)
 - [Exercícios de descodificação](03-time-signal-decoding-exercises-pt.md)
 - [Sistema de navegação Alpha](03-alpha-rsdn20-pt.md)
+- [RDL e Morse por desvio de frequência](03-rdl-fsk-pt.md): mensagens navais enviadas pela mesma rede
 
 [^bipm-2025]: BIPM, Annual Report on Time Activities, "Time signals", information received February–March 2026, https://webtai.bipm.org/ftp/pub/tai/annual-reports/bipm-annual-report/TIMESIGNALS/timesignals_2025.pdf
 [^bipm-2017]: BIPM, Annual Report on Time Activities, "Time signals", 2017, https://webtai.bipm.org/ftp/pub/tai/annual-reports/bipm-annual-report/TIMESIGNALS/timesignals_2017.pdf

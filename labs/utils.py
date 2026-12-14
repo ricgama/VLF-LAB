@@ -744,16 +744,17 @@ def plot_spectrogram(
     ax2 = fig.add_subplot(gs[25:100, :])
     cmap = plt.get_cmap(colormap_vlf_standard())
 
+    # spec is (frequency, time): transpose so frequency runs along x and time down y
     extent = (freqs[0], freqs[-1], times[0], times[-1])
     im = ax2.imshow(
-        spec, cmap=cmap, extent=extent, aspect="auto", interpolation="nearest", origin="lower"
+        spec.T, cmap=cmap, extent=extent, aspect="auto", interpolation="nearest", origin="lower"
     )
 
     ax2.set_xlabel("Frequency (kHz)")
     ax2.set_ylabel("Time (minutes)")
     ax2.set_title("Waterfall Display")
 
-    plt.colorbar(im, ax=ax2, label="Power (dB)")
+    plt.colorbar(im, ax=[ax1, ax2], label="Power (dB)")
 
     if save:
         plt.savefig(f"{filename}.png", bbox_inches="tight", dpi=300)
@@ -856,8 +857,8 @@ def plot_spectrogram_highres(
     times = times[time_mask]
     spec = spec[time_mask, :]
 
-    # Transpose and flip for waterfall
-    spec = spec.T[::-1, :]
+    # rows are frequencies; origin="lower" puts the lowest frequency at the bottom
+    spec = spec.T
 
     # Create plot
     fig = plt.figure(figsize=figsize)
@@ -1205,3 +1206,104 @@ def extract_dcf77_bits_from_envelope(envelope, sample_rate=1000, threshold=None)
         bits = [_slot(low, start + k * sample_rate, 120, 180, sample_rate) for k in range(59)]
         minutes.append((float(start / sample_rate), [*bits, None]))
     return minutes
+
+
+# ==============================================================================
+# MORSE CODE AND FREQUENCY SHIFT KEYING
+# ==============================================================================
+
+#: International Morse code: letters and figures.
+MORSE_CODE = {
+    ".-": "A", "-...": "B", "-.-.": "C", "-..": "D", ".": "E", "..-.": "F", "--.": "G",
+    "....": "H", "..": "I", ".---": "J", "-.-": "K", ".-..": "L", "--": "M", "-.": "N",
+    "---": "O", ".--.": "P", "--.-": "Q", ".-.": "R", "...": "S", "-": "T", "..-": "U",
+    "...-": "V", ".--": "W", "-..-": "X", "-.--": "Y", "--..": "Z",
+    "-----": "0", ".----": "1", "..---": "2", "...--": "3", "....-": "4",
+    ".....": "5", "-....": "6", "--...": "7", "---..": "8", "----.": "9",
+}  # fmt: skip
+
+
+def fsk_marks(signal, sample_rate, mark, space, bandwidth=20.0, rate=1000):
+    """
+    Key up or key down of a frequency shift keyed (FSK) Morse transmission.
+
+    In FSK the transmitter never stops: it sends one frequency, ``mark``, while
+    the key is down and another, ``space``, while it is up. Comparing the
+    amplitude of the two frequencies tells which one is on.
+
+    Parameters
+    ----------
+    signal : array-like
+        Recording samples.
+    sample_rate : int
+        Sampling rate in Hz.
+    mark, space : float
+        The two frequencies in Hz.
+    bandwidth : float, optional
+        Low-pass cut-off of each envelope in Hz; keep it below half the shift.
+    rate : int, optional
+        Sampling rate of the result in Hz.
+
+    Returns
+    -------
+    numpy.ndarray of bool
+        True while the mark frequency is the stronger one.
+    """
+    up = carrier_envelope(signal, sample_rate, mark, bandwidth, rate)
+    down = carrier_envelope(signal, sample_rate, space, bandwidth, rate)
+    return up > down
+
+
+def _runs(keyed):
+    """Start, length and value of each run of equal values."""
+    keyed = np.asarray(keyed, dtype=bool)
+    edges = np.flatnonzero(np.diff(keyed.astype(int))) + 1
+    starts = np.r_[0, edges]
+    lengths = np.diff(np.r_[starts, len(keyed)])
+    return starts, lengths, keyed[starts]
+
+
+def decode_morse(keyed, rate=1000, dot=None):
+    """
+    Turn a key-down/key-up sequence into text.
+
+    A dash lasts three dots; the gap is one dot inside a letter, three dots
+    between letters and seven dots between words.
+
+    Parameters
+    ----------
+    keyed : array-like of bool
+        True while the key is down, sampled ``rate`` times per second.
+    rate : int, optional
+        Samples per second of ``keyed``.
+    dot : float, optional
+        Length of a dot in seconds. Estimated from the marks when not given.
+
+    Returns
+    -------
+    str
+        Decoded words separated by spaces; ``?`` marks a sign that is not Morse.
+    """
+    starts, lengths, values = _runs(keyed)
+    seconds = lengths / rate
+    if dot is None:
+        marks = seconds[values & (seconds > 0.02)]
+        dot = float(np.percentile(marks, 25)) if len(marks) else 0.1
+    words, letters, sign = [], [], ""
+    for value, length in zip(values, seconds, strict=True):
+        if value:
+            if length < 0.4 * dot:
+                continue  # a short noise burst
+            sign += "." if length < 2 * dot else "-"
+        elif length > 2 * dot:
+            if sign:
+                letters.append(MORSE_CODE.get(sign, "?"))
+                sign = ""
+            if length > 5 * dot and letters:
+                words.append("".join(letters))
+                letters = []
+    if sign:
+        letters.append(MORSE_CODE.get(sign, "?"))
+    if letters:
+        words.append("".join(letters))
+    return " ".join(words)

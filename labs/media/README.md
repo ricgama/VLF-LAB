@@ -33,6 +33,7 @@ Recordings are lossless excerpts (same sample rate and samples) of the originals
 | `lab03/saq_20151024.wav` | 03 | `SAQ24102015.wav` | 0:24–0:39 | SAQ and RDL, 24 October 2015 |
 | `lab03/saq_20190630.wav` | 03 | `SAQ30062019.wav` | 1:09–2:01 | SAQ, 30 June 2019 |
 | `lab03/rdl_20100630.wav` | 03 | `RDL30062010.wav` | 2:00–2:51 | RDL, 30 June 2010 |
+| `lab03/rdl_20110630.wav` | 03 | `RDL.wav` | 1:58–2:58 | RDL, FSK Morse on 21.1 kHz, 30 June 2011 |
 | `lab04/timesignals_20110202.wav` | 04 | `logfile1_02_02_2011.wav` | 2:23–4:28 | MSF, DCF77 and Beta, 2 February 2011 |
 | `lab04/msf_20170505.wav` | 04 | `Avelinha-5-5-2017-I.wav` | 0:00–1:41 | MSF and DCF77, Avelinha, 5 May 2017 |
 | `lab04/rjh69_20170828.wav` | 04 | `RJH6928082017_sample_I.wav` | 0:30–1:30 | RJH69 (Beta), 28 August 2017 |
@@ -51,6 +52,7 @@ The figures that use these files are built by the scripts in [`figures/`](../../
 | `lab04/timesignals_20110202.wav` | MSF, DCF77 | 2 February 2011 | Miradouro de São Cristóvão, Serra do Montemuro, Portugal | loop antenna and sound card | CC BY-SA 4.0 |
 | `lab04/msf_20170505.wav` | MSF, DCF77 | 5 May 2017 | Avelinha, Portugal | loop antenna and sound card | CC BY-SA 4.0 |
 | `lab04/beta_20170828_*`, `lab04/rjh69_20170828.wav` | RJH69 and other Beta stations | 28 August 2017 | Avelinha, Portugal | loop antenna and sound card | CC BY-SA 4.0 |
+| `lab03/rdl_20110630.wav` | RDL | 30 June 2011 | Miradouro de São Cristóvão, Serra do Montemuro, Portugal | loop antenna and sound card | CC BY-SA 4.0 |
 | `lab05/alpha_20110202.wav` | Alpha (RSDN-20) | 2 February 2011 | Miradouro de São Cristóvão, Serra do Montemuro, Portugal (antenna east–west) | loop antenna and sound card | CC BY-SA 4.0 |
 | `lab02/vlf_band_01.wav`, `shared/vlf_sample.wav` | VLF band | not recorded | Portugal | loop antenna and sound card | CC BY-SA 4.0 |
 | `lab03/saq_*`, `lab03/rdl_20100630.wav` | SAQ (Grimeton), RDL | see file name | Portugal | loop antenna and sound card | CC BY-SA 4.0 |
