@@ -6,69 +6,53 @@ okf_version: "0.3"
 generated:
   by: human:vlf-lab-team
   at: "2026-12-12T14:00:00Z"
-verified:
-  - by: human:vlf-lab-team
-    at: "2026-12-12T14:00:00Z"
 status: draft
 tags: [waveguide, ionosphere, solar-flare, sids, propagation, modes]
 sources:
-  - id: wait-1970
-    resource: https://doi.org/10.1016/b978-0-08-006636-3.50013-6
-    title: Characteristics of the Modes for V.L.F. Propagation
-    author: Wait, J.R., in Electromagnetic Waves in Stratified Media, 2nd ed. (Pergamon)
-    last_modified: "1970-01-01"
+  - id: thomson-2025
+    resource: https://doi.org/10.1029/2024JA033610
+    title: "Ionospheric D Region: Characteristics Near Dawn and Dusk"
+    author: Thomson, N.R., Clilverd, M.A., Rodger, C.J. (Journal of Geophysical Research Space Physics, 130, e2024JA033610)
+    last_modified: "2025-01-01"
     classification: source:official-publication
-  - id: budden-1985
-    resource: https://doi.org/10.1017/CBO9780511564321
-    title: The Propagation of Radio Waves
-    author: Budden, K.G.
-    last_modified: "1985-01-01"
+  - id: thomson-2007
+    resource: https://doi.org/10.1029/2007JA012271
+    title: Nighttime ionospheric D-region parameters from VLF phase and amplitude
+    author: Thomson, N.R., Clilverd, M.A., McRae, W.M. (Journal of Geophysical Research, 112, A07304)
+    last_modified: "2007-07-01"
     classification: source:official-publication
-  - id: hargreaves-1992
-    resource: https://doi.org/10.1017/CBO9780511628924
-    title: The Solar-Terrestrial Environment
-    author: Hargreaves, J.K.
-    last_modified: "1992-01-01"
-    classification: source:official-publication
-  - id: noaa-space-weather
-    resource: https://www.swpc.noaa.gov/
-    title: Space Weather Prediction Center
-    author: NOAA/SWPC
-    last_modified: "2026-12-01"
-    classification: source:official
-  - id: vlf-it
-    resource: http://vlf.it/
-    title: VLF.it — Amateur VLF Observations
-    author: vlf.it community
-    last_modified: "2026-11-15"
-    classification: source:community
 ---
 
 # 02-vlf-physics — VLF Propagation Physics
 
 Physics of Very Low Frequency wave propagation in the Earth-ionosphere waveguide.
 
-## Concepts
+## Pages
 
-| Concept | Type | Status | Description |
-|---------|------|--------|-------------|
-| `earth-ionosphere-waveguide.md` | Reference | draft | Waveguide boundaries, mode theory, cutoff frequencies |
-| `ionospheric-layers.md` | Reference | draft | D/E/F regions, electron density, collision frequency |
-| `mode-propagation.md` | Reference | draft | TM modes, attenuation, phase velocity, modal interference |
-| `solar-flare-effects.md` | Reference | draft | SIDs, D-region ionization, amplitude/phase perturbations |
-| `diurnal-variation.md` | Reference | draft | Day/night terminator, modal interference patterns |
-| `geomagnetic-effects.md` | Reference | draft | Magnetic field influence, anisotropy, whistlers |
-| `propagation-prediction.md` | Tutorial | draft | LWPC, MODES, practical prediction tools |
-| `sid-detection.md` | AttestedComputation | draft | Automated SID detection algorithm with validation |
+No page has been written in this section yet. Planned topics, following Lab 2:
+
+- The Earth-ionosphere waveguide
+- Day and night: why the signal changes at sunrise and sunset
+- Solar flares and sudden ionospheric disturbances
 
 ## Key Parameters
 
-| Symbol | Typical Value | Unit | Source |
-|--------|---------------|------|--------|
-| $h'$ (D-region height) | 70–90 | km | [^wait-1970] |
-| $\beta$ (sharpness) | 0.3–0.6 | km$^{-1}$ | [^budden-1985] |
-| $f_{\text{cutoff}}$ (1st mode) | ~1.7 | kHz | [^wait-1970] |
-| Solar flare SID amplitude | 1–20 | dB | [^noaa-space-weather] |
+VLF waves travel between the ground and the lowest edge of the ionosphere, the D region, at
+heights of about 70 km by day and about 85 km by night [^thomson-2025]. Radio scientists
+describe the D region with two "Wait" parameters: a height $H'$ and a sharpness $\beta$, a measure of the
+slope of the electron density in the lower D region [^thomson-2025].
+
+| Parameter | Mid-day | Night | Unit | Source |
+|-----------|---------|-------|------|--------|
+| Lower edge of the ionosphere | ~70 | ~85 | km | [^thomson-2025] |
+| Height $H'$ | ~70.5 | 85.1 ± 0.4 | km | [^thomson-2025] [^thomson-2007] |
+| Sharpness $\beta$ | ~0.43 | 0.63 ± 0.04 | km$^{-1}$ | [^thomson-2025] [^thomson-2007] |
+
+The mid-day values are for mid-latitudes; the night values are averages over several days for
+the mid-latitude D region near solar minimum [^thomson-2007].
+
+[^thomson-2025]: N. R. Thomson, M. A. Clilverd, C. J. Rodger, "Ionospheric D Region: Characteristics Near Dawn and Dusk", Journal of Geophysical Research: Space Physics 130 (2025), e2024JA033610, https://doi.org/10.1029/2024JA033610
+[^thomson-2007]: N. R. Thomson, M. A. Clilverd, W. M. McRae, "Nighttime ionospheric D-region parameters from VLF phase and amplitude", Journal of Geophysical Research 112 (2007), A07304, https://doi.org/10.1029/2007JA012271
 
 ## Navigation
 

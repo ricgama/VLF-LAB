@@ -6,9 +6,6 @@ okf_version: "0.3"
 generated:
   by: human:vlf-lab-team
   at: "2026-12-12T15:30:00Z"
-verified:
-  - by: human:vlf-lab-team
-    at: "2026-12-12T15:30:00Z"
 status: draft
 tags: [dcf77, time-signal, 77.5khz, ptb, germany, bcd, amplitude-modulation, cet, cest]
 sources:

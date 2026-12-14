@@ -58,12 +58,12 @@ As paletas de cores das figuras mantêm-se.
 
 ## 3. Wiki com fontes fiáveis
 
-- [ ] Remover ou substituir as citações inventadas (4 DOIs não existem, 2 apontam para obras sem relação)
-- [ ] Corrigir as ligações mortas
-- [ ] Remover as entradas `verified` que ninguém fez; passar essas páginas a `draft`
-- [ ] Remover as tabelas que descrevem funções ou ficheiros inexistentes
-- [ ] Confirmar na fonte cada número das páginas existentes
-- [ ] Mover as regras dos agentes de `.kilo/` para `wiki/AGENTS.md`
+- [x] Remover ou substituir as citações inventadas (4 DOIs não existem, 2 apontam para obras sem relação)
+- [x] Corrigir as ligações mortas
+- [x] Remover as entradas `verified` que ninguém fez; passar essas páginas a `draft`
+- [x] Remover as tabelas que descrevem funções ou ficheiros inexistentes
+- [x] Confirmar na fonte cada número das páginas existentes
+- [x] Mover as regras dos agentes de `.kilo/` para `wiki/AGENTS.md`
 
 ## 4. Estrutura da wiki (OKF) e conteúdo bilingue
 

@@ -6,9 +6,6 @@ okf_version: "0.3"
 generated:
   by: human:vlf-lab-team
   at: "2026-12-12T14:00:00Z"
-verified:
-  - by: human:vlf-lab-team
-    at: "2026-12-12T14:00:00Z"
 status: draft
 tags: [steam, pedagogy, citizen-science, curriculum, assessment, notebooks]
 sources:
@@ -18,42 +15,33 @@ sources:
     author: vlf-lab-team
     last_modified: "2026-12-12"
     classification: source:community
-  - id: ngss-standards
-    resource: https://www.nextgenscience.org/
-    title: Next Generation Science Standards
-    author: NGSS Lead States
-    last_modified: "2024-01-01"
-    classification: source:official
 ---
 
 # 06-education — VLF STEAM Education
 
 Pedagogical framework, curriculum alignment, and assessment for VLF in STEAM education.
 
-## Concepts
+## Pages
 
-| Concept | Type | Status | Description |
-|---------|------|--------|-------------|
-| `steam-framework.md` | Reference | draft | Science, Technology, Engineering, Arts, Mathematics integration |
-| `learning-objectives.md` | Reference | draft | Bloom's taxonomy, NGSS alignment, competency mapping |
-| `notebook-pedagogy.md` | Reference | draft | Computational notebooks as learning artifacts |
-| `lab-1-signal-basics.md` | Tutorial | draft | Sampling, FFT, spectrograms — hands-on |
-| `lab-2-vlf-physics.md` | Tutorial | draft | Waveguide, ionosphere, SIDs — data analysis |
-| `lab-3-communications.md` | Tutorial | draft | Signal ID, Morse, time signals — decoding |
-| `lab-4-hardware.md` | Playbook | draft | Build loop antenna, calibrate, observe |
-| `lab-5-citizen-science.md` | Tutorial | draft | Contribute to networks, data sharing, ethics |
-| `assessment-rubrics.md` | Reference | draft | Formative/summative, project-based, portfolio |
-| `accessibility.md` | Reference | draft | Low-cost hardware, multilingual, inclusive design |
+No page has been written in this section yet. The labs themselves are in
+`labs/notebooks/` (English in `en/`, Portuguese in `pt/`); they follow the lab template in
+`docs/lab-template.md`.
 
 ## STEAM Alignment Matrix
 
-| Discipline | VLF Connection | Notebook Lab |
-|------------|----------------|--------------|
-| **Science** | Ionospheric physics, solar-terrestrial interaction | Lab 2 |
-| **Technology** | SDR, soundcard acquisition, Python DSP | Lab 1, 4 |
-| **Engineering** | Antenna design, preamplifier, calibration | Lab 4 |
-| **Arts** | Spectrogram aesthetics, sonification, visualization | Lab 1, 5 |
-| **Mathematics** | Fourier analysis, statistics, signal modeling | Lab 1, 2 |
+| Discipline | VLF connection | Lab |
+|------------|----------------|-----|
+| **Science** | Radio waves between the ground and the ionosphere; changes from day to night | Lab 2, Lab 5 |
+| **Technology** | Sound card recordings, Python, spectrograms | Lab 1, Lab 3, Lab 4 |
+| **Engineering** | Transmitters, time codes, Morse keying, navigation systems | Lab 3, Lab 4, Lab 5 |
+| **Arts** | Spectrograms as images, signals turned into sound | Lab 1, Lab 3 |
+| **Mathematics** | Sampling, Fourier analysis, distances on a sphere, hyperbolas | Lab 1, Lab 2, Lab 5 |
+
+The labs: 1 Signal analysis, 2 Introduction to VLF, 3 Morse code and SAQ, 4 Time signal
+stations, 5 Alpha navigation. The ideas behind this table are in the project vision
+[^vlf-lab-vision].
+
+[^vlf-lab-vision]: VLF-LAB, "STEAM Educational Potential Exploration", [docs/vlf-lab-vision.md](../../docs/vlf-lab-vision.md)
 
 ## Navigation
 

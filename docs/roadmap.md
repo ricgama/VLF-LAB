@@ -57,12 +57,12 @@ Figure palettes stay as they are.
 
 ## 3. Wiki with reliable sources
 
-- [ ] Remove or replace the invented citations (4 DOIs do not exist, 2 point to unrelated works)
-- [ ] Fix dead links
-- [ ] Remove `verified` entries that no person made; set those pages to `draft`
-- [ ] Remove tables that describe functions or files that do not exist
-- [ ] Check every number in the existing pages against its source
-- [ ] Move agent rules from `.kilo/` to `wiki/AGENTS.md`
+- [x] Remove or replace the invented citations (4 DOIs do not exist, 2 point to unrelated works)
+- [x] Fix dead links
+- [x] Remove `verified` entries that no person made; set those pages to `draft`
+- [x] Remove tables that describe functions or files that do not exist
+- [x] Check every number in the existing pages against its source
+- [x] Move agent rules from `.kilo/` to `wiki/AGENTS.md`
 
 ## 4. Wiki structure (OKF) and bilingual content
 

@@ -6,10 +6,7 @@ okf_version: "0.3"
 generated:
   by: human:vlf-lab-team
   at: "2026-12-12T14:00:00Z"
-verified:
-  - by: human:vlf-lab-team
-    at: "2026-12-12T14:00:00Z"
-status: stable
+status: draft
 ---
 
 # Change Log
@@ -147,3 +144,31 @@ status: stable
 - `02-vlf-physics/index`: Wait now cites the VLF modes chapter of the 1970 edition; Budden and
   Hargreaves point to their Cambridge University Press DOIs.
 - This log: the Alpha IEEE source with a non-existent DOI removed.
+
+## 2026-12-14 - Reliable sources (roadmap 3)
+
+### Removed
+- `verified` entries with `human:vlf-lab-team` from ten pages: they were written by agents at
+  the same time as the pages, not by a person. `log.md` is `draft` again.
+- Tables listing pages, files and functions that do not exist (`01` to `06` indexes); planned
+  topics are now plain text.
+- Sources that were never opened or never cited: Wait, Budden, Hargreaves, NOAA SWPC and
+  vlf.it (`02-vlf-physics`); ITU Radio Regulations, ARRL Handbook, NIST and Natural Radio Lab
+  (`03-telecommunications`); ARRL Antenna Book and IEEE (`05-hardware`); NGSS (`06-education`).
+- `02-vlf-physics/index`: the first-mode cut-off frequency and the solar flare amplitude rows,
+  which no opened source supports.
+
+### Changed
+- `01-fundamentals/index`: the Nyquist frequency and bin spacing checked in Shannon (1949,
+  Theorem 1) and Smith (chapter 9.1), with footnote definitions.
+- `02-vlf-physics/index`: D-region heights and Wait parameters from Thomson, Clilverd and
+  Rodger (2025) and Thomson, Clilverd and McRae (2007).
+- `03-telecommunications/index`: DCF77, MSF, WWVB, JJY and BPC from the BIPM 2025 time-signal
+  report, marked as LF stations.
+- `04-signal-processing/index`: table of the functions that exist in `labs/utils.py` and the
+  tests that check them, with the NumPy and SciPy pages they use.
+- `06-education/index`: STEAM table matched to the five labs.
+
+### Added
+- `AGENTS.md`: rules for agents working on the wiki, moved from `.kilo/agent/wiki-agent.md`.
+

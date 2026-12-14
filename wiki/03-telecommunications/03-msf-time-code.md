@@ -6,9 +6,6 @@ okf_version: "0.3"
 generated:
   by: human:vlf-lab-team
   at: "2026-12-12T15:30:00Z"
-verified:
-  - by: human:vlf-lab-team
-    at: "2026-12-12T15:30:00Z"
 status: draft
 tags: [msf, time-signal, 60khz, npl, uk, bcd, dut1, amplitude-modulation]
 sources:
