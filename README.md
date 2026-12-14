@@ -7,6 +7,8 @@
 
 ![VLF-LAB](labs/media/shared/saq.png)
 
+Versão portuguesa: [README-pt.md](README-pt.md).
+
 **VLF-LAB** is a collection of Jupyter notebooks for **Very Low Frequency (VLF)** signal analysis and research, designed as an open educational resource introducing **mathematics, physics, and telecommunications** through hands-on radio signal analysis.
 
 ---
@@ -15,11 +17,11 @@
 
 VLF-LAB transforms the invisible world of low-frequency radio into a tangible, audible, and visualizable playground for **STEAM education** (Science, Technology, Engineering, Arts, Mathematics). Students work with real VLF recordings to explore:
 
-- **Mathematics**: Fourier analysis, sampling theory, wave superposition, spherical geometry
+- **Mathematics**: Fourier analysis, sampling theory, wave superposition, spherical geometry, angles and bearings
 - **Physics**: Electromagnetic propagation, ionospheric physics, waveguide modes, solar-terrestrial interactions
-- **Telecommunications**: Morse code (CW), time signals (DCF77, MSF), navigation systems (Alpha, Beta), military VLF
+- **Telecommunications**: Morse code (CW), time signals (DCF77, MSF), navigation systems (Alpha, Beta), military VLF, radio direction finding
+- **History**: the SAQ Alexanderson alternator, Watson-Watt and the first direction finders, HF/DF in the Second World War
 - **Engineering**: Receiver design, antenna theory, signal processing, spectrogram analysis
-- **Arts**: Spectrogram art (Aphex Twin style), audio visualization, Morse as rhythm
 
 ---
 
@@ -30,10 +32,15 @@ VLF-LAB transforms the invisible world of low-frequency radio into a tangible, a
 | **01** | Signal Analysis | Sampling, FFT, Spectrograms, Resolution trade-offs | Complete |
 | **02** | VLF Introduction | VLF band, Transmitters, Mapping, Distance/Azimuth | Complete |
 | **03** | Morse & SAQ | CW decoding, Alexanderson alternator, UNESCO heritage | Complete |
-| **04** | Time Stations | DCF77, MSF, Beta (Russian), Time encoding | In Development |
-| **05** | Alpha Navigation | Hyperbolic navigation, Russian Alpha system | In Development |
+| **04** | Time Stations | DCF77, MSF, Beta (Russian), Time encoding | Complete |
+| **05** | Alpha Navigation | Hyperbolic navigation, Russian Alpha system | Complete |
+| **06** | Radio Direction Finding | Crossed loops, Watson-Watt, spectrogram coloured by direction | Complete |
+| **07** | Solar Flares and SIDs | Day and night, sudden ionospheric disturbances, GOES X-rays | Planned |
+| **08** | Natural Radio | Sferics, tweeks, whistlers | Planned |
 
-Each lab is available in **Portuguese** (`labs/notebooks/pt/`) and **English** (`labs/notebooks/en/`).
+Each lab is available in **English** (`labs/notebooks/en/`) and **Portuguese** (`labs/notebooks/pt/`), cell by cell. Each starts with a question, learning goals, prerequisites and estimated time, gives a worked example before each exploration, and ends with "check your understanding" questions.
+
+The [`wiki/`](wiki/) holds the background pages (fundamentals, VLF physics, telecommunications, signal processing, hardware, education) and is written to become a PDF book.
 
 ---
 
@@ -91,20 +98,26 @@ jupyter lab
 ```
 VLF-LAB/
 ├── AGENTS.md                 # Agent/project guidelines
-├── README.md                 # This file
+├── README.md                 # This file (PT: README-pt.md)
+├── LICENSE                   # MIT (code)
+├── LICENSE-CONTENT.md        # CC BY-SA 4.0 (educational content)
 ├── pyproject.toml            # uv/pip project configuration
-├── .gitignore
 ├── docs/
 │   ├── vlf-lab-vision.md     # STEAM educational potential
-│   ├── vlf-resources.md      # Curated VLF references & links
+│   ├── vlf-resources.md      # VLF references, and the sources opened and checked
+│   ├── lab-template.md       # How a lab is organised (EN, PT)
 │   ├── roadmap.md            # Improvement checklist (EN)
 │   └── roadmap-pt.md         # Improvement checklist (PT)
+├── figures/                  # Scripts that build the wiki and notebook figures
+├── scripts/check.py          # Repository consistency checks
+├── tests/                    # pytest tests for utils.py and the checks
+├── wiki/                     # Background pages (OKF bundle, future PDF book)
 ├── labs/
-│   ├── utils.py              # Shared utilities (signal processing, mapping, viz)
+│   ├── utils.py              # Shared utilities (signal processing, mapping, decoding, direction finding)
 │   ├── media/                # Audio and images, one folder per lab (see its README)
 │   └── notebooks/
-│       ├── en/               # English notebooks (5 labs)
-│       └── pt/               # Portuguese notebooks (5 labs)
+│       ├── en/               # English notebooks (6 labs)
+│       └── pt/               # Portuguese notebooks (6 labs)
 ```
 
 ---
@@ -178,10 +191,13 @@ uv run lychee docs/*.md README.md
 
 The `labs/media/` directory contains real VLF recordings:
 
-- **Transmitter recordings**: SAQ (17.2 kHz), DCF77 (77.5 kHz), MSF (60 kHz), Alpha, Beta, military VLF
+- **Transmitter recordings**: SAQ (17.2 kHz), DCF77 (77.5 kHz), MSF (60 kHz), Alpha, Beta, RDL, military VLF
+- **Three-channel recording** (two crossed loops and a vertical antenna) from Todmorden, England, for direction finding
 - **Natural radio**: Sferics, whistlers (when available)
 - **Audio examples**: Morse code, DTMF, hidden spectrogram images
 - **Test signals**: Cow, crickets, housefly for spectral analysis practice
+
+Origin, place, receiver and licence of every file are listed in [`labs/media/README.md`](labs/media/README.md).
 
 ---
 
@@ -201,7 +217,16 @@ See the [Roadmap](docs/roadmap.md) for what to do next.
 
 ## License
 
-This project is licensed under the **MIT License** for code and **CC-BY-SA 4.0** for educational content (notebooks, documentation).
+This project is licensed under the **MIT License** for code ([LICENSE](LICENSE)) and **CC BY-SA 4.0** for educational content: notebooks, wiki, documentation and the figures made by `figures/` ([LICENSE-CONTENT.md](LICENSE-CONTENT.md)).
+
+The recordings and images in `labs/media/` are not all covered by it: material from other authors keeps its own terms, listed in [`labs/media/README.md`](labs/media/README.md).
+
+## Acknowledgements
+
+- The late **Paul Nicholson, G8LMD**, whose three-channel Todmorden recording of 20 February 2012 and explanations of direction finding are the basis of Lab06. He gave them to this project in 2012.
+- **Lionel Loudet**, whose SID monitoring station A118 publishes its data under CC BY-NC-SA 3.0.
+- The authors of the historical images in Lab06, from Wikimedia Commons (credited in each caption).
+- The VLF community at [vlf.it](http://www.vlf.it/), whose pages are cited throughout the labs.
 
 ---
 
