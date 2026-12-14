@@ -24,9 +24,15 @@ sources:
 Recordings used in the exercises, all made in Portugal with a sound card at 192 kHz,
 mono, 16 bit.
 
-## Receiving site
+## Receiving sites
 
-Avelinha, Portugal (40.883° N, 8.112° W).
+| Site | Position | Recordings |
+|------|----------|------------|
+| Miradouro de São Cristóvão, Serra do Montemuro, 1130 m | 41.052° N, 7.928° W | 2 February 2011 |
+| Avelinha, Portugal | 40.883° N, 8.112° W | 5 May 2017, 28 August 2017 |
+
+The two sites are 24 km apart, so the distances and directions below, measured from
+Avelinha, hold for both to within about 2%.
 
 ![Map of the site and transmitters](../assets/time-signals/station_map.png)
 

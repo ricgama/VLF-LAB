@@ -12,7 +12,8 @@ from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 MEDIA = ROOT / "labs" / "media" / "lab04"
-OUTPUT = ROOT / "wiki" / "assets" / "time-signals"
+ASSETS = ROOT / "wiki" / "assets"
+OUTPUT = ASSETS / "time-signals"
 LANGUAGES = ("en", "pt")
 
 NAVY = (0.098039, 0.098039, 0.439216)
@@ -69,9 +70,10 @@ def show_spectrogram(ax, times, freqs, power):
     )
 
 
-def save(fig, name, lang, suffix="png"):
-    OUTPUT.mkdir(parents=True, exist_ok=True)
-    path = OUTPUT / f"{name}_{lang}.{suffix}"
+def save(fig, name, lang, suffix="png", folder="time-signals"):
+    """Write wiki/assets/<folder>/<name>_<lang>.<suffix>."""
+    path = ASSETS / folder / f"{name}_{lang}.{suffix}"
+    path.parent.mkdir(parents=True, exist_ok=True)
     metadata = {"Date": None} if suffix == "svg" else None
     fig.savefig(path, bbox_inches="tight", dpi=200, metadata=metadata)
     plt.close(fig)

@@ -9,7 +9,7 @@ generated:
 verified:
   - by: human:vlf-lab-team
     at: "2026-12-12T15:30:00Z"
-status: stable
+status: draft
 tags: [msf, time-signal, 60khz, npl, uk, bcd, dut1, amplitude-modulation]
 sources:
   - id: npl-msf-spec
@@ -18,23 +18,17 @@ sources:
     author: National Physical Laboratory
     last_modified: "2019-03-01"
     classification: source:official
-  - id: itu-r-tf2487
-    resource: https://www.itu.int/dms_pub/itu-r/opb/rep/R-REP-TF.2487-2021-PDF-E.pdf
-    title: ITU-R TF.2487-0 - Protection criteria for standard frequency and time signal services
-    author: ITU Radiocommunication Bureau
-    last_modified: "2021-01-01"
+  - id: bipm-2025
+    resource: https://webtai.bipm.org/ftp/pub/tai/annual-reports/bipm-annual-report/TIMESIGNALS/timesignals_2025.pdf
+    title: BIPM Annual Report on Time Activities, Time signals (2025)
+    author: Bureau International des Poids et Mesures
+    last_modified: "2026-03-31"
     classification: source:official
-  - id: wikipedia-msf
-    resource: https://en.wikipedia.org/wiki/Time_from_NPL_(MSF)
-    title: Time from NPL (MSF) - Wikipedia
-    author: Wikipedia contributors
-    last_modified: "2026-10-24"
-    classification: source:community
 ---
 
 # MSF 60 kHz Time Signal Specification
 
-Technical specification for the UK's MSF standard frequency and time signal broadcast from Anthorn Radio Station (54°55'N, 3°15'W), operated by Babcock International under contract to NPL.
+MSF is the UK standard frequency and time signal. It is broadcast from Anthorn (54°55'N, 3°15'W) and disseminates the national standards of time and frequency maintained by the National Physical Laboratory (NPL) [^npl-msf-spec].
 
 ## Signal Characteristics
 
@@ -45,8 +39,9 @@ Technical specification for the UK's MSF standard frequency and time signal broa
 | Radiated power | 15 kW (effective monopole) | [^npl-msf-spec] |
 | Field strength | >10 mV/m at 100 km; >100 µV/m at 1000 km | [^npl-msf-spec] |
 | Modulation | 100% AM (on-off keying) | [^npl-msf-spec] |
-| Coverage | UK + northern/western Europe | [^npl-msf-spec] |
-| Time reference | UTC(NPL) | [^npl-msf-spec] |
+| Use | Widely used in northern and western Europe | [^npl-msf-spec] |
+| Time reference | UTC(NPL) | [^bipm-2025] |
+| Second marker accuracy | better than 1 ms | [^npl-msf-spec] |
 
 ## Modulation Scheme
 
@@ -59,9 +54,9 @@ Technical specification for the UK's MSF standard frequency and time signal broa
 
 If each second = ten 100 ms slots:
 - Minute marker: `1111100000`
-- Data seconds: `1AB0000000` (where A,B ∈ {0,1}) [^wikipedia-msf]
+- Data seconds: `1AB0000000` (where A,B ∈ {0,1}) [^npl-msf-spec]
 
-## Bit Allocation (60 bits per minute: 2 bits × 59 seconds + minute marker)
+## Bit Allocation (bits A and B of seconds 01–59)
 
 ### Minute Identifier (bits 52A-59A)
 ```
@@ -79,7 +74,7 @@ Encoded in unary (thermometer code) [^npl-msf-spec]:
 | +100 to +800 | 01B-08B (consecutive from 01B) |
 | -100 to -800 | 09B-16B (consecutive from 09B) |
 
-Example: DUT1 = +0.5s → bits 01B-05B = 1 [^wikipedia-msf].
+Example: DUT1 = +0.5 s → bits 01B-05B = 1 [^npl-msf-spec].
 
 ### Time & Date Code (BCD, bits 17A-51A) — UK civil time (UTC or UTC+1)
 
@@ -92,7 +87,7 @@ Example: DUT1 = +0.5s → bits 01B-05B = 1 [^wikipedia-msf].
 | 39A-44A | 20,10,8,4,2,1 | Hour | 00-23 |
 | 45A-51A | 40,20,10,8,4,2,1 | Minute | 00-59 |
 
-**Note**: Code transmitted in minute *preceding* the minute it describes [^npl-msf-spec].
+**Note**: the code describes the minute that *follows* the one in which it is transmitted, in UK clock time (UTC in winter, UTC+1 h in summer) [^npl-msf-spec].
 
 ### Parity Bits (odd parity)
 | Bit | Covers |
@@ -109,8 +104,9 @@ Example: DUT1 = +0.5s → bits 01B-05B = 1 [^wikipedia-msf].
 | 58B | Summer Time in effect (1 = BST, 0 = UTC) |
 
 ## Leap Second Handling
-- Positive leap second: zero bit inserted between seconds 16 and 17
-- Negative leap second: second 16 deleted (only occurs when DUT1 positive)
+A UTC minute can exceptionally have 61 seconds (positive leap second) or 59 seconds (negative leap
+second). In such a minute the time and date code is shifted by one second relative to the start of
+the minute [^npl-msf-spec].
 
 ## Decoding Algorithm (Pseudocode)
 
@@ -159,8 +155,19 @@ def decode_msf_bitstream(bit_a, bit_b):
     }
 ```
 
+## Maintenance
+
+The transmission is continuous except for maintenance: 10:00–14:00 UTC on the second Thursday of
+December and March, and 09:00–13:00 UTC on the second Thursday of June and September. A longer
+summer maintenance period is announced each year [^bipm-2025].
+
 ## Reception Notes
-- Best received with magnetic loop antenna or E-field probe
-- Local interference (switching PSUs, LED lighting) major issue
-- Signal strength varies diurnally (stronger at night)
-- Scheduled maintenance at Anthorn (see NPL website for dates) [^npl-msf-spec]
+
+- The antenna is substantially omnidirectional, so the field depends mainly on distance
+  [^npl-msf-spec].
+- Local interference from switching power supplies and LED lighting can hide the signal.
+- In Portugal MSF is received together with DCF77; see the
+  [decoding exercises](03-time-signal-decoding-exercises.md).
+
+[^npl-msf-spec]: National Physical Laboratory, "MSF 60 kHz Time and Date Code", 2019, https://www.npl.co.uk/getattachment/2afd4c3b-fc8d-486c-b2b9-fc9a5a66394c/msf-time-date-code-2019.pdf
+[^bipm-2025]: BIPM, Annual Report on Time Activities, "Time signals", 2025, https://webtai.bipm.org/ftp/pub/tai/annual-reports/bipm-annual-report/TIMESIGNALS/timesignals_2025.pdf

@@ -1,7 +1,7 @@
 # Figures
 
-Code that builds the figures in [`wiki/assets/time-signals/`](../wiki/assets/time-signals/),
-used by the Lab 4 notebooks, the wiki and the future PDF book.
+Code that builds the figures in [`wiki/assets/time-signals/`](../wiki/assets/time-signals/) and
+[`wiki/assets/alpha/`](../wiki/assets/alpha/), used by the Lab 4 and Lab 5 notebooks, the wiki and the future PDF book.
 
 ```bash
 uv run python figures/make_all.py
@@ -12,6 +12,7 @@ uv run python figures/make_all.py
 | `diagrams.py` | MSF and DCF77 code and signal diagrams (SVG) | none |
 | `recordings.py` | one-minute exercises and solutions, band overview, Beta figures | `labs/media/lab04/` |
 | `station_map.py` | map of the receiving site and transmitters | Natural Earth (downloaded by cartopy) |
+| `alpha.py` | Alpha band spectrum, two cycles of pulses, average 3.6 s cycle | `labs/media/lab05/` |
 | `style.py` | colour palette of the original figures, spectrogram, saving | |
 
 Figures with text exist in two files, `_en` and `_pt`. Edit the `TEXT` dictionaries and

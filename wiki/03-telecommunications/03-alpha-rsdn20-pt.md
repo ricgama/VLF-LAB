@@ -1,254 +1,132 @@
 ---
 type: Reference
-title: Sistema de Navegação Russo Alpha RSDN-20 VLF
-description: "Especificação técnica do sistema russo de navegação hiperbólica VLF Alpha (RSDN-20): frequências, sequências de transmissão, localizações dos transmissores, estrutura do sinal e análise de recepção"
+title: Sistema Russo de Navegação Alpha (RSDN-20)
+description: Como funcionam os sinais de navegação hiperbólica Alpha e como reconhecê-los numa gravação
 okf_version: "0.3"
 generated:
-  by: human:vlf-lab-team
-  at: "2026-12-13T18:00:00Z"
-verified:
-  - by: human:vlf-lab-team
-    at: "2026-12-13T18:00:00Z"
+  by: agent:claude-opus-5-5
+  at: "2026-12-13T23:00:00Z"
 status: draft
-tags: [alpha, rsdn-20, navegação, vlf, hiperbólica, rússia, medição-fase]
+tags: [alpha, rsdn-20, navigation, vlf, hyperbolic-navigation]
 sources:
-  - id: vlf-it-alpha
+  - id: jacobsen-alpha
     resource: http://www.vlf.it/alphatrond/alpha.htm
     title: The Russian VLF Navaid System, Alpha, RSDN-20
-    author: Trond Jacobsen, ALFLAB
+    author: Trond Jacobsen
     last_modified: "2000-07-07"
     classification: source:community
-  - id: wikipedia-alpha
-    resource: https://en.wikipedia.org/wiki/Alpha_(navigation)
-    title: Alpha (navigation system)
-    author: Wikipedia contributors
-    last_modified: "2024-11-15"
-    classification: source:community
-  - id: russian-alpha-ieee
-    resource: https://doi.org/10.1109/LAWP.2019.2920000
-    title: Russian Alpha Navigation System
-    author: Various
-    last_modified: "2019-06-01"
+  - id: gu-2020
+    resource: https://doi.org/10.1029/2020GL090165
+    title: Alpha Transmitter Signal Reflection and Triggered Emissions
+    author: W. Gu, L. Chen, Z. Xia, X. An, R. B. Horne (Geophysical Research Letters, 47, e2020GL090165)
+    last_modified: "2020-11-01"
     classification: source:official-publication
 x-translation-of: 03-alpha-rsdn20
-x-source-hash: "e9b5ae817cfe"
+x-source-hash: "467a3136f12e"
 ---
 
-# Sistema de Navegação Russo Alpha RSDN-20 VLF
+# Sistema Russo de Navegação Alpha (RSDN-20)
 
-**Alpha** (Russo: **RSDN-20** — *Радиосистема Дальней Навигации-20*) é um sistema de **radionavegação hiperbólica VLF** operado pela Rússia. É o equivalente russo do sistema **Omega** ocidental (desativado em 1997). O sistema transmite uma sequência repetitiva de 3.6 segundos a partir de múltiplas estações sincronizadas, permitindo fixação de posição via medições de diferença de fase.
+Num espetrograma de VLF entre 11,9 e 14,9 kHz há traços curtos que se repetem a cada
+3,6 segundos. São os sinais do **Alpha**, ou RSDN-20, um sistema russo de radionavegação
+em funcionamento desde 1968 [^jacobsen-alpha]. Esta página explica como funciona e como
+reconhecê-lo na nossa própria gravação.
 
-## Visão Geral do Sistema
+## Como funciona a navegação hiperbólica
 
-| Parâmetro | Valor |
-|-----------|-------|
-| **Nome do Sistema** | Alpha / RSDN-20 |
-| **Tipo** | Navegação hiperbólica VLF |
-| **Duração da Época** | 3.6 segundos (6 pulsos × 400 ms + 5 intervalos × 200 ms) |
-| **Período Fase Global** | 25.2 segundos (7 × 3.6 s épocas) |
-| **Duração Pulso** | 400 ms |
-| **Intervalo Inter-pulso** | 200 ms |
-| **Modulação** | Nenhuma (pulsos de portadora pura) |
-| **Estado** | Parcialmente operacional (em 2000) |
+Os emissores enviam impulsos exatamente sincronizados. Um recetor mede o atraso entre os
+impulsos de dois emissores, o que lhe dá a **diferença** entre as distâncias a cada um. Os
+pontos com a mesma diferença de distâncias formam uma hipérbole; um segundo par de
+emissores dá uma segunda hipérbole, e o recetor está onde elas se cruzam.
 
-*Fonte: [^vlf-it-alpha]*
+O atraso é medido como uma diferença de fase. Um ciclo de fase corresponde a um
+comprimento de onda, $\lambda = c/f$: cerca de 25 km em F1. Comparar duas frequências dá
+um comprimento de onda muito maior, $c/(F2-F1) \approx 403$ km, que diz ao recetor em que
+ciclo está [^jacobsen-alpha].
 
-## Rede de Transmissores
+## Frequências
 
-### Estações Ativas (dados 2000)
+Todas as frequências derivam de $F_0 = 1\,000\,000/1344 \approx 744{,}05$ Hz
+[^jacobsen-alpha]:
 
-| Estação | Localização | Coordenadas | ID | Notas |
-|---------|-------------|-------------|-----|-------|
-| **Novosibirsk** | Novosibirsk, Rússia | 55°45'22.0"N 84°26'52.4"E | Mestre | Estação mestre |
-| **Krasnodar** | Krasnodar, Rússia | 45°24'17.9"N 38°09'29.0"E | — | Costa Mar Negro |
-| **Khabarovsk** | El'ban (perto Khabarovsk), Rússia | 50°04'23.9"N 136°36'24.1"E | — | Extremo Oriente |
-| **Revda** | Revda (Península Kola), Rússia | 68°02'07.8"N 34°41'00.0"E | — | Adicionada ~1991 |
-| **Seyda** | Seyda (perto Chardzhou), Turquemenistão | 39°28'16.0"N 62°43'07.3"E | — | Adicionada ~1991, provavelmente inativa |
+| Nome | Valor (Hz) | Regra |
+|------|-----------:|------|
+| F1 | 11 904.762 | 16 × F0 |
+| F2 | 12 648.810 | 17 × F0 |
+| F3 | 14 880.952 | 20 × F0 |
+| F3p | 14 881.091 | F3 + 5/36 Hz |
+| F4 | 12 090.774 | 260/16 × F0 |
+| F5 | 12 044.271 | 259/16 × F0 |
 
-*Nota: Khabarovsk fica na aldeia El'ban, NÃO em Komsomolsk-na-Amur. Fonte: [^vlf-it-alpha]*
+## O ciclo de 3,6 segundos
 
-### Configuração Histórica 3 Estações (pré-1991)
-- Novosibirsk (Mestre)
-- Krasnodar
-- Komsomolsk-na-Amur (substituída depois por Khabarovsk)
-
-*Com apenas 3 estações, a disponibilidade do sistema era muito limitada — perda de uma estação tornava a navegação quase impossível. Fonte: [^vlf-it-alpha]*
-
-## Estrutura de Frequências
-
-### Frequências Primárias (matematicamente relacionadas a F0 = 744 1/21 Hz = 1 MHz / 1344)
-
-| Designação | Frequência | Fórmula | Uso |
-|------------|------------|---------|-----|
-| **F0** | 744.0476... Hz | 1 MHz / 1344 | Harmónica base |
-| **F1** | **11.904.76190 Hz** | 16 × F0 | Navegação |
-| **F2** | **12.648.80952 Hz** | 17 × F0 | Navegação |
-| **F3** | **14.880.95238 Hz** | 20 × F0 | Navegação |
-| **F3p** | **14.881.09127 Hz** | F3 + 5/36 Hz | Mestre (Novosibirsk) única |
-| **F4** | **12.090.77381 Hz** | (260/16) × F0 | Revda exclusiva |
-| **F5** | **12.044.27083 Hz** | (259/16) × F0 | Seyda exclusiva |
-
-*Todas as frequências primárias são múltiplos não-inteiros de 1/3.6 s = 0.2777... Hz. Fonte: [^vlf-it-alpha]*
-
-### Frequências Secundárias (raramente usadas, múltiplos de 781.25 Hz)
-
-| Designação | Frequência | Fórmula |
-|------------|------------|---------|
-| **F6** | 12.500.000 Hz | 16 × 781.25 Hz |
-| **F7** | 13.281.250 Hz | 17 × 781.25 Hz |
-| **F8** | 15.625.000 Hz | 20 × 781.25 Hz |
-| **Fx** | 12.700.000 Hz | Não listada, observada em Revda |
-
-*Fonte: [^vlf-it-alpha]*
-
-## Sequências de Transmissão
-
-### Sequência Antiga (Configuração 3 Estações)
-
-| Segmento | 1 | 2 | 3 | 4 | 5 | 6 |
-|----------|---|---|---|---|---|---|
-| **F3 (14.881 kHz)** | Novosibirsk | Novosibirsk | Krasnodar | Komsomolsk | | |
-| **F2 (12.649 kHz)** | | Komsomolsk | Krasnodar | Novosibirsk | | |
-| **F1 (11.905 kHz)** | Krasnodar | Komsomolsk | Novosibirsk | Novosibirsk | Novosibirsk | |
-
-*Fonte: [^vlf-it-alpha]*
-
-### Nova Sequência (Configuração 5 Estações, pós-1991)
-
-#### Por Frequência
-
-| Segmento | 1 | 2 | 3 | 4 | 5 | 6 |
-|----------|---|---|---|---|---|---|
-| **F3p (14.881091 kHz)** | Novosibirsk | Revda, Seyda | | | | |
-| **F3 (14.880952 kHz)** | Krasnodar | Khabarovsk | Novosibirsk | Seyda | Revda | |
-| **F2 (12.648809 kHz)** | Revda | Novosibirsk | Khabarovsk | Krasnodar | Seyda | |
-| **F4 (12.090773 kHz)** | Revda | | | | | |
-| **F5 (12.044270 kHz)** | | Seyda | | | | |
-| **F1 (11.904761 kHz)** | Novosibirsk | Seyda | Krasnodar | Khabarovsk | Revda | |
-
-#### Por Local Transmissor
+Cada ciclo tem seis segmentos de 0,6 s: um impulso de 0,4 s e 0,2 s de silêncio. Em cada
+segmento cada estação envia uma frequência ou nada [^jacobsen-alpha]:
 
 | Estação | 1 | 2 | 3 | 4 | 5 | 6 |
-|---------|---|---|---|---|---|---|
-| **Novosibirsk** | F1 | F2 | F3 | F3p | | |
-| **Krasnodar** | F3 | F1 | F2 | | | |
-| **Khabarovsk** | F3 | F2 | F1 | | | |
-| **Revda** | F2 | F4 | F3p | F1 | F3 | |
-| **Seyda** | F1 | F5 | F3p | F3 | F2 | |
+|---|---|---|---|---|---|---|
+| Novosibirsk | F1 | F2 | F3 | F3p | | |
+| Krasnodar | F3 | | F1 | F2 | | |
+| Khabarovsk | | F3 | F2 | F1 | | |
+| Revda | F2 | F4 | | F3p | F1 | F3 |
+| Seyda | | F1 | F5 | F3p | F3 | F2 |
 
-*Fonte: [^vlf-it-alpha]*
+Observações feitas a partir de satélites mostram o mesmo padrão: impulsos de 0,4 s que se
+repetem a cada 3,6 s, com F2 enviada 0,6 s depois de F1 por Novosibirsk [^gu-2020].
 
-## Estrutura do Sinal
+## Emissores
 
-### Temporização da Época (3.6 segundos)
+Posições indicadas por Jacobsen [^jacobsen-alpha], e distância ao nosso local de receção
+na Serra do Montemuro, Portugal:
 
-```
-Segmento 1: pulso 400 ms → intervalo 200 ms
-Segmento 2: pulso 400 ms → intervalo 200 ms
-Segmento 3: pulso 400 ms → intervalo 200 ms
-Segmento 4: pulso 400 ms → intervalo 200 ms
-Segmento 5: pulso 400 ms → intervalo 200 ms
-Segmento 6: pulso 400 ms → (fim da época)
-```
+| Estação | Latitude | Longitude | Distância |
+|---|---|---|---:|
+| Novosibirsk | 55° 45′ 22″ N | 84° 26′ 52″ E | 6484 km |
+| Krasnodar | 45° 24′ 18″ N | 38° 09′ 29″ E | 3714 km |
+| Khabarovsk (Elban) | 50° 04′ 24″ N | 136° 36′ 24″ E | 9309 km |
+| Revda | 68° 02′ 08″ N | 34° 41′ 00″ E | 3919 km |
+| Seyda | 39° 28′ 16″ N | 62° 43′ 07″ E | 5825 km |
 
-Transmissão ativa total: 6 × 400 ms = 2.4 s por época 3.6 s (ciclo de trabalho 67%)
+Em 2000 Jacobsen, na Noruega, recebia Krasnodar, Revda e Novosibirsk, e considerava que
+Seyda provavelmente não estava ativa [^jacobsen-alpha]. Um estudo de 2020 descreve o
+sistema com três estações: Krasnodar, Novosibirsk e Khabarovsk [^gu-2020].
 
-### Comportamento de Fase
+## O que mostra a nossa gravação
 
-- Fase da portadora **não** reinicia a cada época 3.6 s
-- Fase global repete a cada **25.2 segundos** (7 épocas)
-- Saltos de fase súbitos diários às **2100 UTC** (0000 hora Moscovo):
-  - F2: 360°/7 = 51.4°
-  - F3: 2×360°/7 = 102.9°
-  - F1: 3×360°/7 = 154.3°
-- Objetivo: Reiniciar fase a zero no início de cada dia (ciclos não-inteiros por 24h)
+Gravação de 2 de fevereiro de 2011, Miradouro de São Cristóvão, Serra do Montemuro, com a
+antena de quadro na direção este–oeste (`labs/media/lab05/alpha_20110202.wav`).
 
-*Fonte: [^vlf-it-alpha]*
+**As três frequências.** F1, F2 e F3 destacam-se claramente do ruído; F4 e F5, as
+frequências de Revda e de Seyda, não. As linhas exatamente em 12,0 e 15,0 kHz não são do
+Alpha.
 
-## Princípio de Navegação
+![Espetro médio de 11,6 a 15,2 kHz](../assets/alpha/alpha_band_pt.png)
 
-### Fixação de Posição Hiperbólica
+**Os impulsos.** Dois ciclos da gravação, ao estilo da primeira figura de Jacobsen. As
+linhas verticais são descargas atmosféricas.
 
-1. **Estação mestre** (Novosibirsk) transmite fase de referência
-2. **Estações escravas** transmitem fases sincronizadas
-3. Receptor mede **diferença de fase** entre mestre e escrava na frequência comum
-4. Diferença de fase → **linha de posição hiperbólica** (LOP)
-5. Duas estações escravas → interseção de duas hipérboles → posição 2D
+![Dois ciclos de impulsos Alpha](../assets/alpha/alpha_pulses_pt.png)
 
-### Grandezas Medidas
+**O ciclo médio.** A média dos ciclos de 3,6 s reduz o ruído e torna os impulsos mais
+nítidos. Os segmentos 1 a 4 têm impulsos, os segmentos 5 e 6 estão em silêncio.
 
-| Medição | Descrição |
-|---------|-----------|
-| **Fase frequência comum** | Fase de mestre/escrava na mesma frequência (ex: ambas em F1) |
-| **Fase frequência diferença** | Fase mestre em F1 menos escrava em F2 (ou similar) |
-| **Identificação faixa** | Resolver ambiguidade 2π usando múltiplas frequências |
+![Média dos ciclos de 3,6 s](../assets/alpha/alpha_epoch_pt.png)
 
-*Fonte: [^vlf-it-alpha] — Receptor soviético inicial PIRS-1R usava comutadores mecânicos e discriminadores de fase*
+Comparando com a tabela: o segmento 1 tem F1 e F3, o segmento 2 F2, o segmento 3 F1 e F3,
+o segmento 4 F2 e F3. É exatamente Novosibirsk (F1, F2, F3, F3p) mais Krasnodar (F3, –,
+F1, F2). Não há nenhum impulso de Khabarovsk, Revda ou Seyda. O Lab 5 faz esta comparação
+passo a passo.
 
-## Receção na Europa
+## Saltos de fase diários
 
-| Estação | Distância de Portugal | Qualidade Receção | Melhores Frequências |
-|---------|----------------------|-------------------|---------------------|
-| Novosibirsk (Mestre) | ~6.500 km | Fraca | F1, F2, F3 |
-| Krasnodar | ~4.200 km | Moderada | F1, F2, F3 |
-| Revda (Kola) | ~3.800 km | Boa | F1, F2, F3, F3p, F4 |
-| Khabarovsk | ~9.000 km | Muito fraca/nenhuma | — |
-| Seyda | ~5.500 km | Fraca/nenhuma | F1, F3, F5 |
-
-*Distâncias do observatório Avelinha (40.88°N, 8.11°W). Fonte: [^vlf-it-alpha], cálculos próprios*
-
-## Assinaturas em Espectrograma
-
-Características visuais chave em exibições waterfall:
-
-1. **Padrão 6 pulsos** — Seis pulsos 400 ms com intervalos 200 ms, repetindo a cada 3.6 s
-2. **Salto de frequência** — Cada segmento em frequência diferente (F1/F2/F3/F3p/F4/F5)
-3. **Multiplexação estações** — Múltiplas estações na mesma frequência em segmentos diferentes
-4. **Continuidade fase** — Fase evolui ao longo do ciclo 7 épocas (25.2 s)
-5. **Saltos fase diários** — Descontinuidades às 2100 UTC visíveis
-
-*Espectrogramas referência: [^vlf-it-alpha] Figuras 1, 2, 5*
-
-## Análise Gravação Local
-
-Arquivo VLF-LAB contém gravação adequada para análise Alpha:
-
-| Gravação | Data | Duração | Taxa Amostragem | Cobertura Alpha |
-|----------|------|---------|-----------------|-----------------|
-| `g6.wav` | 2011-02-02 | ~3.4 min | 192 kHz | 10–16 kHz (banda Alpha completa) |
-
-**Ficheiro**: `/media/gama/0634510C4A8ECCC0/VLF/Observações_new/g6/g6.wav` (78 MB)
-
-Produtos análise legados (scripts originais):
-- `g6.png` — Espectrograma completo 10–30 kHz
-- `g6nomes.png` — Anotado com etiquetas estações
-- `esp1.pdf` / `espmed1.pdf` — Espectro + waterfall (LaTeX/TikZ)
-
-## Atividades Análise
-
-### 1. Geração Espectrogramas
-Gerar waterfall plots visando banda 11.9–15.6 kHz a partir de `g6.wav`.
-
-### 2. Deteção Padrão Pulsos
-Identificar estrutura época 3.6 s, pulsos 400 ms, intervalos 200 ms.
-
-### 3. Identificação Estações
-Corresponder frequências/segmentos observados às tabelas sequência transmissão.
-
-### 4. Medição Fase
-Extrair fase portadora por segmento para cálculo LOP hiperbólico.
-
-### 5. Deteção Salto Fase Diário
-Monitorar descontinuidades fase às 2100 UTC.
+Todos os dias às 2100 UTC todas as estações mudam de fase no mesmo instante: 51,4° em F2,
+102,9° em F3 e 154,3° em F1. Um dia não tem um número inteiro de ciclos da portadora, e a
+mudança repõe a fase no mesmo valor de partida [^jacobsen-alpha].
 
 ## Conceitos Relacionados
 
-- [02-vlf-physics/omega-navigation.md](../02-vlf-physics/omega-navigation.md) — Sistema Omega ocidental (desativado 1997)
-- [03-telecommunications/03-beta-time-signals.md](../03-telecommunications/03-beta-time-signals.md) — Sinais horários Beta russos (sistema diferente)
-- [01-fundamentals/phase-measurement.md](../01-fundamentals/phase-measurement.md) — Princípios medição diferença fase
-- [04-signal-processing/coherent-integration.md](../04-signal-processing/coherent-integration.md) — Integração coerente sinais fracos
+- [Observações de sinais horários](03-time-signal-observations-pt.md)
+- [Sinais horários Beta](03-beta-time-signals-pt.md)
 
-## Navegação
-
-- **Pai**: [../index.md](../index.md)
-- **Log**: [../log.md](../log.md)
+[^jacobsen-alpha]: T. Jacobsen, "The Russian VLF Navaid System, Alpha, RSDN-20", 2000, http://www.vlf.it/alphatrond/alpha.htm
+[^gu-2020]: W. Gu et al., "Alpha Transmitter Signal Reflection and Triggered Emissions", Geophysical Research Letters 47 (2020), https://doi.org/10.1029/2020GL090165

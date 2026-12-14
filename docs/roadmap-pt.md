@@ -105,6 +105,32 @@ Ideias mantidas do levantamento anterior.
 - [ ] Lab07: rádio natural (sferics, tweeks, whistlers)
 - [ ] Versão que corre só no navegador (JupyterLite)
 - [ ] Uso de arquivos públicos de dados (DIAS, Stanford SID, NOAA GOES)
+- [ ] Lab02: diretividade da antena de quadro com as gravações E-O e N-S de 2 de fevereiro de 2011
+- [ ] Quatro orientações da antena (Avelinha, 25 de fevereiro de 2011) e sintonia com condensadores (13 de março de 2011)
+- [ ] Gravações do SAQ Grimeton (2010, 2011, 2018, 2019) para uma atividade de Morse e história
+- [ ] Gravação limpa de 60 kHz (Cujó, 27 de março de 2010) como exemplo de MSF sem ruído
+
+## 9. Aplicação web (frontend)
+
+Um site estático em `frontend/`, feito como o frontend do Wikion (Astro, sem backend, a wiki é
+só lida). O áudio é processado no navegador: nenhum ficheiro sai do computador do utilizador.
+
+- [ ] Fase 1, leitor da wiki: páginas EN/PT emparelhadas por `x-translation-of`, figuras,
+      notas e fontes, pesquisa, indicação do estado (rascunho, verificado por quem)
+- [ ] Fase 2, analisador de espetrogramas: abrir um ficheiro WAV (ler o cabeçalho, manter a
+      sua frequência de amostragem, até 192 kHz), escolher janela, sobreposição, tamanho da
+      FFT e gama de dB, cascata em movimento, selecionar uma caixa de tempo e frequência,
+      ampliar, ouvir a seleção, exportá-la em WAV ou PNG
+- [ ] Exportar as paletas dos labs (`colormap_vlf_standard`, `colormap_vlf_high_res`) para
+      JSON, para que a aplicação e os notebooks usem as mesmas cores
+- [ ] Fase 3, atividades: uma página por lab com a pergunta, a gravação e o analisador já
+      configurado; mais tarde os próprios notebooks no navegador (JupyterLite)
+- [ ] Fase 4, recetores online: lista de emissões VLF públicas, cada uma verificada por uma
+      pessoa (operador, local, licença, amostragem, codec), com cascata em direto
+- [ ] Gravar uma emissão em WAV no navegador (captura Web Audio), com hora e estação no nome
+      do ficheiro; a gravação agendada precisa de um pequeno serviço local, a decidir depois
+- [ ] Testes: contrato de dados com a wiki, e o analisador comparado com as figuras de
+      `figures/` para o mesmo ficheiro
 
 ## Projetos relacionados
 

@@ -18,7 +18,7 @@ sources:
     title: DCF77 time code
     author: Physikalisch-Technische Bundesanstalt
 x-translation-of: 03-time-signal-observations
-x-source-hash: "b723f8c4be2e"
+x-source-hash: "3de157831245"
 ---
 
 # Observações de Sinais Horários VLF
@@ -26,9 +26,15 @@ x-source-hash: "b723f8c4be2e"
 Gravações usadas nos exercícios, todas feitas em Portugal com uma placa de som a 192 kHz,
 mono, 16 bits.
 
-## Local de receção
+## Locais de receção
 
-Avelinha, Portugal (40,883° N, 8,112° O).
+| Local | Posição | Gravações |
+|------|----------|------------|
+| Miradouro de São Cristóvão, Serra do Montemuro, 1130 m | 41,052° N, 7,928° O | 2 de fevereiro de 2011 |
+| Avelinha, Portugal | 40,883° N, 8,112° O | 5 de maio de 2017, 28 de agosto de 2017 |
+
+Os dois locais distam 24 km entre si, por isso as distâncias e direções abaixo, medidas a
+partir de Avelinha, valem para ambos com um erro de cerca de 2%.
 
 ![Mapa do local e dos emissores](../assets/time-signals/station_map.png)
 

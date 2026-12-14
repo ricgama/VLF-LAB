@@ -5,5 +5,5 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 
-for script in ("diagrams.py", "recordings.py", "station_map.py"):
+for script in ("diagrams.py", "recordings.py", "station_map.py", "alpha.py"):
     runpy.run_path(str(HERE / script), run_name="__main__")

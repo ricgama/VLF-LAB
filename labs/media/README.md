@@ -48,10 +48,10 @@ The figures that use these files are built by the scripts in [`figures/`](../../
 
 | Files | Station | Date | Where | Receiver | Licence |
 |---|---|---|---|---|---|
-| `lab04/timesignals_20110202.wav` | MSF, DCF77 | 2 February 2011 | Avelinha, Portugal | loop antenna and sound card | CC BY-SA 4.0 |
+| `lab04/timesignals_20110202.wav` | MSF, DCF77 | 2 February 2011 | Miradouro de São Cristóvão, Serra do Montemuro, Portugal | loop antenna and sound card | CC BY-SA 4.0 |
 | `lab04/msf_20170505.wav` | MSF, DCF77 | 5 May 2017 | Avelinha, Portugal | loop antenna and sound card | CC BY-SA 4.0 |
 | `lab04/beta_20170828_*`, `lab04/rjh69_20170828.wav` | RJH69 and other Beta stations | 28 August 2017 | Avelinha, Portugal | loop antenna and sound card | CC BY-SA 4.0 |
-| `lab05/alpha_20110202.wav` | Alpha (RSDN-20) | 2 February 2011 | Portugal | loop antenna and sound card | CC BY-SA 4.0 |
+| `lab05/alpha_20110202.wav` | Alpha (RSDN-20) | 2 February 2011 | Miradouro de São Cristóvão, Serra do Montemuro, Portugal (antenna east–west) | loop antenna and sound card | CC BY-SA 4.0 |
 | `lab02/vlf_band_01.wav`, `shared/vlf_sample.wav` | VLF band | not recorded | Portugal | loop antenna and sound card | CC BY-SA 4.0 |
 | `lab03/saq_*`, `lab03/rdl_20100630.wav` | SAQ (Grimeton), RDL | see file name | Portugal | loop antenna and sound card | CC BY-SA 4.0 |
 | `lab03/morse_*.wav` | generated | not applicable | not applicable | not applicable | CC BY-SA 4.0 |

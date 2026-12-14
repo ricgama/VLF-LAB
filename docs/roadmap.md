@@ -104,6 +104,31 @@ Ideas kept from the earlier survey.
 - [ ] Lab07: natural radio (sferics, tweeks, whistlers)
 - [ ] Browser-only version (JupyterLite)
 - [ ] Use of public data archives (DIAS, Stanford SID, NOAA GOES)
+- [ ] Lab02: loop antenna directivity with the E-W and N-S recordings of 2 February 2011
+- [ ] Four antenna orientations (Avelinha, 25 February 2011) and capacitor tuning (13 March 2011)
+- [ ] SAQ Grimeton recordings (2010, 2011, 2018, 2019) for a Morse and history activity
+- [ ] Quiet 60 kHz recording (Cujó, 27 March 2010) as a clean MSF example
+
+## 9. Web app (frontend)
+
+A static site in `frontend/`, built like the Wikion frontend (Astro, no backend, the wiki is
+only read). Audio is processed in the browser: no file leaves the user's computer.
+
+- [ ] Phase 1, wiki reader: EN/PT pages paired by `x-translation-of`, figures, footnotes and
+      sources, search, status badge (draft, verified by whom)
+- [ ] Phase 2, spectrogram analyser: open a WAV file (read the header, keep its own sample
+      rate, up to 192 kHz), set window, overlap, FFT size and dB range, scrolling waterfall,
+      select a time and frequency box, zoom, listen to the selection, export it as WAV or PNG
+- [ ] Export the lab palettes (`colormap_vlf_standard`, `colormap_vlf_high_res`) to JSON so
+      the app and the notebooks draw the same colours
+- [ ] Phase 3, activities: one page per lab with the question, the recording and the
+      analyser already set up; later the notebooks themselves in the browser (JupyterLite)
+- [ ] Phase 4, online receivers: a list of public VLF streams, each checked by a person
+      (operator, place, licence, sample rate, codec), with a live waterfall
+- [ ] Recording a stream to WAV in the browser (Web Audio capture), with time and station
+      in the file name; scheduled recording needs a small local service, decided later
+- [ ] Tests: data contract against the wiki, and the analyser checked against
+      `figures/` output for the same file
 
 ## Related projects
 

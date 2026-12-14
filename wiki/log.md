@@ -106,3 +106,20 @@ status: stable
   earlier expected outputs, sample rates, durations and distances were wrong. Their
   `verified` entries were removed, so both pages are `draft` again.
 
+
+## 2026-12-13 - 03-telecommunications sources reviewed
+
+### Changed
+- `03-alpha-rsdn20` (EN/PT) rewritten around our recording of 2 February 2011, with the figures in
+  `assets/alpha/` built by `figures/alpha.py`; sources: Jacobsen (vlf.it) and Gu et al. 2020 (GRL).
+  The invented DOI and the wrong recording site were removed.
+- `03-beta-time-signals` (EN/PT): stations, schedules and pulses from the BIPM annual reports
+  (2017, 2025); the 2001 sequence from Jacobsen kept as history.
+- `03-msf-time-code`: sources NPL and BIPM only; the unsupported leap-second rule and operator name
+  removed; status back to draft. New `03-msf-time-code-pt`.
+- `03-dcf77-time-code`: sources PTB (two pages and PTTI 2011) and BIPM; the unverified 50 kW and
+  coverage claims removed; operator corrected to Media Broadcast GmbH; status back to draft.
+  New `03-dcf77-time-code-pt`.
+- `index`: invented DOI source removed, Beta call signs from BIPM, planned pages marked planned.
+- `03-time-signal-observations` (EN/PT): the 2011 recordings were made at Miradouro de São
+  Cristóvão, Serra do Montemuro, not at Avelinha.
