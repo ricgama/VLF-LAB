@@ -42,17 +42,17 @@ As paletas de cores das figuras mantêm-se.
 
 - [x] Definir um modelo de laboratório: pergunta, figura, gravação real, matemática, experimenta, para saber mais ([lab-template-pt.md](lab-template-pt.md))
 - [x] Indicar no início os objetivos, os pré-requisitos e o tempo estimado
-- [ ] Uma ideia por célula de código; passar a preparação para `utils.py`
+- [x] Uma ideia por célula de código; passar a preparação para `utils.py`
 - [x] Remover as funções duplicadas no Lab02 e usar as de `utils.py`
 - [x] Juntar num só local as coordenadas do observatório e dos emissores
 - [x] Explicar a análise de Fourier como "multiplicar por um seno de teste e somar" antes de usar a FFT
 - [x] Acrescentar controlos deslizantes: taxa de amostragem e aliasing, tamanho da janela nos espetrogramas
 - [x] Acrescentar perguntas de "verifica o que aprendeste", com respostas
-- [ ] Dar um exemplo resolvido antes de cada exploração
+- [x] Dar um exemplo resolvido antes de cada exploração
 - [x] Acrescentar texto alternativo às imagens
-- [ ] Lab01
-- [ ] Lab02
-- [ ] Lab03 (incluir um treinador de velocidade e tom de Morse)
+- [x] Lab01
+- [x] Lab02
+- [x] Lab03 (incluir um treinador de velocidade e tom de Morse)
 - [x] Lab04: terminar DCF77, MSF e Beta, com extração da envolvente e testes dos descodificadores
 - [x] Lab05: terminar o Alpha; mostrar no mapa as linhas de posição hiperbólicas
 
@@ -109,6 +109,10 @@ Ideias mantidas do levantamento anterior.
 - [ ] Quatro orientações da antena (Avelinha, 25 de fevereiro de 2011) e sintonia com condensadores (13 de março de 2011)
 - [ ] Gravações do SAQ Grimeton (2010, 2011, 2018, 2019) para uma atividade de Morse e história
 - [ ] Gravação limpa de 60 kHz (Cujó, 27 de março de 2010) como exemplo de MSF sem ruído
+- [ ] Segundo intercalar de 31 de dezembro de 2005 nos sinais horários (DCF77, HBG, MSF), à
+  semelhança dos textos de [Poul-Henning Kamp](https://phk.freebsd.dk/Leap/20051231_HBG/) e
+  [PA3FWM](https://pa3fwm.nl/signals/leapsecond-2005/). Nenhuma das páginas publica os ficheiros
+  WAV, só figuras: pedir as gravações aos autores e autorização para as usar
 
 ## 9. Aplicação web (frontend)
 

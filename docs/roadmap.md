@@ -41,17 +41,17 @@ Figure palettes stay as they are.
 
 - [x] Define one lab template: question, figure, real recording, maths, try it, going further ([lab-template.md](lab-template.md))
 - [x] State learning goals, prerequisites and estimated time at the top
-- [ ] One idea per code cell; move setup code into `utils.py`
+- [x] One idea per code cell; move setup code into `utils.py`
 - [x] Remove functions duplicated in Lab02 and use those in `utils.py`
 - [x] Put observatory and transmitter coordinates in one place
 - [x] Explain Fourier analysis as "multiply by a test sine and add" before using the FFT
 - [x] Add sliders: sampling rate and aliasing, window size in spectrograms
 - [x] Add "check your understanding" questions with answers
-- [ ] Give one worked example before each exploration
+- [x] Give one worked example before each exploration
 - [x] Add alternative text to images
-- [ ] Lab01
-- [ ] Lab02
-- [ ] Lab03 (include a Morse speed and pitch trainer)
+- [x] Lab01
+- [x] Lab02
+- [x] Lab03 (include a Morse speed and pitch trainer)
 - [x] Lab04: finish DCF77, MSF and Beta, with envelope extraction and tests for the decoders
 - [x] Lab05: finish Alpha; show hyperbolic lines of position on a map
 
@@ -108,6 +108,10 @@ Ideas kept from the earlier survey.
 - [ ] Four antenna orientations (Avelinha, 25 February 2011) and capacitor tuning (13 March 2011)
 - [ ] SAQ Grimeton recordings (2010, 2011, 2018, 2019) for a Morse and history activity
 - [ ] Quiet 60 kHz recording (Cujó, 27 March 2010) as a clean MSF example
+- [ ] Leap second of 31 December 2005 in the time signals (DCF77, HBG, MSF), like the
+  posts of [Poul-Henning Kamp](https://phk.freebsd.dk/Leap/20051231_HBG/) and
+  [PA3FWM](https://pa3fwm.nl/signals/leapsecond-2005/). Neither page publishes the WAV
+  files, only figures: ask the authors for the recordings and for permission to use them
 
 ## 9. Web app (frontend)
 

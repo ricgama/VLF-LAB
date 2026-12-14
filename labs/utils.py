@@ -496,6 +496,279 @@ def plot_sampling(freq=3, sample_rate=8, amplitude=2.0, lang="en"):
     plt.show()
 
 
+# ==============================================================================
+# SIGNALS: waves, waveforms, spectra and spectrograms used in Lab01 to Lab03
+# ==============================================================================
+
+PLOT_TEXT = {
+    "en": {
+        "time": "time (seconds)",
+        "amplitude": "amplitude",
+        "frequency": "frequency (Hz)",
+        "power": "spectral power (dB)",
+        "spectrogram": "Spectrogram",
+        "signal": "Signal",
+    },
+    "pt": {
+        "time": "tempo (segundos)",
+        "amplitude": "amplitude",
+        "frequency": "frequência (Hz)",
+        "power": "potência espetral (dB)",
+        "spectrogram": "Espetrograma",
+        "signal": "Sinal",
+    },
+}
+
+
+def sine_wave(freq, duration, sample_rate, amplitude=1.0, phase=0.0):
+    """
+    Samples of a sine wave ``amplitude * sin(2 pi freq t + phase)``.
+
+    Parameters
+    ----------
+    freq : float
+        Frequency in hertz.
+    duration : float
+        Length in seconds.
+    sample_rate : float
+        Samples per second.
+    amplitude : float, optional
+        Amplitude of the wave.
+    phase : float, optional
+        Phase constant in radians.
+
+    Returns
+    -------
+    t, wave : numpy.ndarray
+        Sample times in seconds and the wave at those times.
+
+    Examples
+    --------
+    >>> t, wave = sine_wave(3, 1, 8, amplitude=2)
+    >>> len(t)
+    8
+    """
+    t = np.linspace(0, duration, int(duration * sample_rate), endpoint=False)
+    return t, amplitude * np.sin(2 * np.pi * freq * t + phase)
+
+
+def plot_waveform(signal, sample_rate, title="", tmin=None, tmax=None, lang="en", figsize=(12, 6)):
+    """
+    Draw a signal against time, optionally only between ``tmin`` and ``tmax`` seconds.
+
+    Parameters
+    ----------
+    signal : array-like
+        Samples.
+    sample_rate : float
+        Samples per second.
+    title : str, optional
+        Figure title.
+    tmin, tmax : float, optional
+        Time window in seconds. Default: the whole signal.
+    lang : {"en", "pt"}, optional
+        Language of the axis labels.
+    figsize : tuple, optional
+        Figure size in inches.
+
+    Returns
+    -------
+    matplotlib.axes.Axes
+    """
+    text = PLOT_TEXT[lang]
+    signal = np.asarray(signal)
+    t = np.arange(len(signal)) / sample_rate
+    i1 = 0 if tmin is None else int(tmin * sample_rate)
+    i2 = len(signal) if tmax is None else int(tmax * sample_rate)
+    ax = setup_plot(title=title, xlabel=text["time"], ylabel=text["amplitude"], figsize=figsize)
+    ax.plot(t[i1:i2], signal[i1:i2])
+    plt.axis("tight")
+    return ax
+
+
+def amplitude_spectrum(signal, sample_rate):
+    """
+    Frequencies and amplitudes of a signal, from its Fourier transform.
+
+    The magnitude of ``numpy.fft.rfft`` is divided by the number of frequencies,
+    ``N // 2 + 1``, as in Lab01 and Lab02.
+
+    Parameters
+    ----------
+    signal : array-like
+        Samples.
+    sample_rate : float
+        Samples per second.
+
+    Returns
+    -------
+    freqs, amplitudes : numpy.ndarray
+        Frequencies from 0 to ``sample_rate / 2`` and their amplitudes.
+    """
+    signal = np.asarray(signal)
+    amplitudes = np.abs(np.fft.rfft(signal)) / (len(signal) // 2 + 1)
+    freqs = sample_rate / 2 * np.linspace(0, 1, len(signal) // 2 + 1)
+    return freqs, amplitudes
+
+
+def plot_spectrum(signal, sample_rate, title="FFT", db=False, lang="en", figsize=(12, 6)):
+    """
+    Draw the amplitude spectrum of a signal, in linear scale or in decibels.
+
+    Parameters
+    ----------
+    signal : array-like
+        Samples.
+    sample_rate : float
+        Samples per second.
+    title : str, optional
+        Figure title.
+    db : bool, optional
+        If True, draw ``20 log10(amplitude)``; a tiny constant avoids ``log10(0)``.
+    lang : {"en", "pt"}, optional
+        Language of the axis labels.
+    figsize : tuple, optional
+        Figure size in inches.
+
+    Returns
+    -------
+    freqs, amplitudes : numpy.ndarray
+        The plotted values (in dB if ``db`` is True).
+    """
+    text = PLOT_TEXT[lang]
+    freqs, amplitudes = amplitude_spectrum(signal, sample_rate)
+    if db:
+        amplitudes = 20 * np.log10(amplitudes + 1e-12)
+    ylabel = text["power"] if db else text["amplitude"]
+    ax = setup_plot(title=title, xlabel=text["frequency"], ylabel=ylabel, figsize=figsize)
+    ax.plot(freqs, amplitudes)
+    plt.axis("tight")
+    return freqs, amplitudes
+
+
+def plot_specgram(
+    signal, sample_rate, nfft=256, noverlap=None, title=None, lang="en", figsize=(12, 6), **kwargs
+):
+    """
+    Draw a spectrogram with ``matplotlib.pyplot.specgram`` in linear scale.
+
+    Parameters
+    ----------
+    signal : array-like
+        Samples.
+    sample_rate : float
+        Samples per second.
+    nfft : int, optional
+        Samples per window.
+    noverlap : int, optional
+        Samples shared by consecutive windows. Default: matplotlib's (``nfft // 2``).
+    title : str, optional
+        Figure title. Default: "Spectrogram" in the chosen language.
+    lang : {"en", "pt"}, optional
+        Language of the labels.
+    figsize : tuple, optional
+        Figure size in inches.
+    **kwargs
+        Passed to ``plt.specgram`` (for example ``scale="dB"`` or ``mode="magnitude"``).
+
+    Returns
+    -------
+    spec, freqs, times, image
+        As returned by ``plt.specgram``.
+    """
+    text = PLOT_TEXT[lang]
+    setup_plot(
+        title=text["spectrogram"] if title is None else title,
+        xlabel=text["time"],
+        ylabel=text["frequency"],
+        figsize=figsize,
+    )
+    options = {"Fs": sample_rate, "NFFT": nfft, "scale": "linear"}
+    if noverlap is not None:
+        options["noverlap"] = noverlap
+    options.update(kwargs)
+    return plt.specgram(signal, **options)
+
+
+def plot_signal_and_spectrogram(
+    signal, sample_rate, spec, freqs, times, lang="en", freq_step=10, time_step=10
+):
+    """
+    Draw a signal (top) and its spectrogram as an image (bottom), on the same time axis.
+
+    Parameters
+    ----------
+    signal : array-like
+        Samples.
+    sample_rate : float
+        Samples per second.
+    spec, freqs, times : numpy.ndarray
+        Spectrogram values (frequency x time), as returned by ``plot_specgram``.
+    lang : {"en", "pt"}, optional
+        Language of the labels.
+    freq_step, time_step : int, optional
+        Put a tick on every ``freq_step``-th frequency and ``time_step``-th time.
+    """
+    text = PLOT_TEXT[lang]
+    fig = plt.figure(figsize=(12, 8))
+    ax1 = fig.add_subplot(211)
+    ax1.set_title(text["signal"])
+    ax1.set_ylabel(text["amplitude"])
+    ax1.plot(np.arange(len(signal)) / sample_rate, signal)
+    ax1.autoscale(enable=True, axis="both", tight=True)
+    ax2 = fig.add_subplot(212)
+    ax2.imshow(
+        spec,
+        aspect="auto",
+        origin="lower",
+        extent=[times.min(), times.max(), freqs.min(), freqs.max()],
+    )
+    ax2.set_yticks(freqs[::freq_step])
+    ax2.set_xticks(times[::time_step])
+    ax2.set_title(text["spectrogram"])
+    ax2.set_ylabel(text["frequency"])
+    ax2.set_xlabel(text["time"])
+    ax2.autoscale(enable=True, axis="both", tight=True)
+    plt.show()
+
+
+def plot_spectrum_and_waterfall(spec_db, freqs, times, lang="en", freq_step=50, time_step=100):
+    """
+    Draw the mean spectrum (top) and a waterfall, time going up (bottom).
+
+    Parameters
+    ----------
+    spec_db : numpy.ndarray
+        Spectrogram in decibels (frequency x time).
+    freqs, times : numpy.ndarray
+        Frequencies and times of ``spec_db``.
+    lang : {"en", "pt"}, optional
+        Language of the labels.
+    freq_step, time_step : int, optional
+        Put a tick on every ``freq_step``-th frequency and ``time_step``-th time.
+    """
+    text = PLOT_TEXT[lang]
+    fig = plt.figure(figsize=(12, 8))
+    ax1 = fig.add_subplot(211)
+    ax1.set_ylabel(text["power"])
+    ax1.plot(freqs, spec_db.mean(axis=1))
+    ax1.autoscale(enable=True, axis="both", tight=True)
+    ax2 = fig.add_subplot(212)
+    ax2.imshow(
+        spec_db.T,
+        aspect="auto",
+        origin="lower",
+        extent=[freqs.min(), freqs.max(), times.min(), times.max()],
+    )
+    ax2.set_yticks(times[::time_step])
+    ax2.set_xticks(freqs[::freq_step])
+    ax2.set_title(text["spectrogram"])
+    ax2.set_ylabel(text["time"])
+    ax2.set_xlabel(text["frequency"])
+    ax2.autoscale(enable=True, axis="both", tight=True)
+    plt.show()
+
+
 def colormap_vlf_standard():
     """
     Create the standard VLF-LAB colormap for spectrograms.
@@ -1307,3 +1580,77 @@ def decode_morse(keyed, rate=1000, dot=None):
     if letters:
         words.append("".join(letters))
     return " ".join(words)
+
+
+def morse_keying(text, wpm=15, rate=1000):
+    """
+    Key-down/key-up sequence of a text in International Morse code.
+
+    Timing follows Recommendation ITU-R M.1677-1: a dash is three dots; the gap is
+    one dot inside a letter, three dots between letters and seven dots between words.
+    The speed uses the standard word PARIS, 50 dots long, so a dot lasts
+    ``60 / (50 * wpm) = 1.2 / wpm`` seconds.
+
+    Parameters
+    ----------
+    text : str
+        Letters, digits and spaces; other characters are skipped.
+    wpm : float, optional
+        Speed in words per minute.
+    rate : int, optional
+        Samples per second of the returned sequence.
+
+    Returns
+    -------
+    numpy.ndarray of bool
+        True while the key is down.
+
+    Examples
+    --------
+    >>> decode_morse(morse_keying("SOS", wpm=20))
+    'SOS'
+    """
+    code = {letter: sign for sign, letter in MORSE_CODE.items()}
+    dot = int(round(1.2 / wpm * rate))
+    units = []
+    for w, word in enumerate(text.upper().split()):
+        if w:
+            units.append((False, 7))
+        letters = [code[c] for c in word if c in code]
+        for i, sign in enumerate(letters):
+            if i:
+                units.append((False, 3))
+            for j, element in enumerate(sign):
+                if j:
+                    units.append((False, 1))
+                units.append((True, 1 if element == "." else 3))
+    units.append((False, 7))
+    return np.concatenate([np.full(n * dot, key) for key, n in units])
+
+
+def morse_audio(text, wpm=15, pitch=600.0, sample_rate=8000):
+    """
+    Morse code of a text as a tone that switches on and off (on-off keying, like SAQ).
+
+    Parameters
+    ----------
+    text : str
+        Message to send.
+    wpm : float, optional
+        Speed in words per minute (see ``morse_keying``).
+    pitch : float, optional
+        Frequency of the tone in hertz.
+    sample_rate : int, optional
+        Samples per second.
+
+    Returns
+    -------
+    numpy.ndarray
+        The sound, between -1 and 1.
+    """
+    keyed = morse_keying(text, wpm=wpm, rate=sample_rate)
+    t = np.arange(len(keyed)) / sample_rate
+    # 5 ms rise and fall, so that the clicks at each key change are soft
+    ramp = np.ones(max(1, int(0.005 * sample_rate))) / max(1, int(0.005 * sample_rate))
+    envelope = np.convolve(keyed.astype(float), ramp, mode="same")
+    return envelope * np.sin(2 * np.pi * pitch * t)
