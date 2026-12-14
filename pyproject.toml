@@ -1,0 +1,110 @@
+[project]
+name = "vlf-lab"
+version = "0.1.0"
+description = "VLF-LAB: Educational Jupyter notebooks for Very Low Frequency signal analysis"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "VLF-LAB Contributors", email = "vlf-lab@example.com"}
+]
+keywords = ["vlf", "radio", "signal-processing", "education", "jupyter", "stem", "steam"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Topic :: Scientific/Engineering :: Visualization",
+    "Topic :: Education",
+]
+
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+    "cartopy>=0.23",
+    "soundfile>=0.12",
+    "ipywidgets>=8.0",
+    "tqdm>=4.66",
+    "jupyter>=1.0",
+    "nbconvert>=7.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "ruff>=0.1",
+    "black>=23.0",
+    "mypy>=1.5",
+    "nbqa>=1.7",
+    "lychee>=0.2.2",
+]
+docs = [
+    "sphinx>=7.2",
+    "sphinx-rtd-theme>=1.3",
+    "myst-parser>=2.0",
+    "nbsphinx>=0.9",
+    "pdoc>=14.0",
+]
+
+[tool.uv]
+dev-dependencies = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "ruff>=0.1",
+    "black>=23.0",
+    "mypy>=1.5",
+    "nbqa>=1.7",
+    "lychee>=0.2.2",
+]
+
+# Notebooks project: nothing is packaged (labs/utils.py is imported by path).
+[tool.setuptools]
+packages = []
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B", "C4", "PTH", "T20"]
+ignore = ["E501", "B008"]
+per-file-ignores = { "labs/notebooks/**/*.ipynb" = ["ALL"], "docs/*.md" = ["ALL"], "scripts/*.py" = ["T20"], "figures/*.py" = ["T20"] }
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.black]
+line-length = 100
+target-version = ["py39"]
+skip-string-normalization = true
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+[tool.nbqa]
+addopts = ["--nbqa-mutate"]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
