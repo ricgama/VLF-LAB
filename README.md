@@ -208,7 +208,6 @@ This project is licensed under the **MIT License** for code and **CC-BY-SA 4.0**
 ## Contact
 
 - **Issues**: [GitHub Issues](https://github.com/ricgama/VLF-LAB/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/ricgama/VLF-LAB/discussions)
 
 ---
 

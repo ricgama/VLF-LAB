@@ -35,11 +35,11 @@
 ### VLF/LF Transmitter Lists
 | Resource | URL | Coverage |
 |----------|-----|----------|
-| **VLF.it Transmitters** | http://www.vlf.it/transmitter/transmitter.htm | Comprehensive global list with frequencies, locations, callsigns |
+| **VLF.it frequency guide** | http://www.vlf.it/trond2/list.html | ELF and VLF frequency guide by Trond Jacobsen |
 | **SAQ Grimeton** | https://alexander.n.se/ | UNESCO heritage transmitter, schedule, history |
 | **DCF77 (PTB)** | https://www.ptb.de/cms/en/ptb/fachabteilungen/abt4/fb-44/ag-442/dissemination-of-legal-time/dcf77.html | German time signal, encoding specification |
 | **MSF (NPL)** | https://www.npl.co.uk/time-frequency/ | UK time signal, MSF format specification |
-| **WWVB (NIST)** | https://www.nist.gov/pml/time-and-frequency-division/radio-station-wwvb | US time signal (60 kHz) |
+| **WWVB (NIST)** | https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwvb | US time signal (60 kHz) |
 | **Beta (Russian)** | http://www.vlf.it/russianvlf/russianvlf.htm | Russian time/navigation system RJH63/69/77/86/90 |
 | **Alpha (Russian)** | http://www.vlf.it/alphatrond/alpha.htm | Russian hyperbolic navigation system |
 
@@ -118,10 +118,8 @@
 ### SID Monitoring Networks
 | Network | URL | Coverage | Data Access |
 |---------|-----|----------|-------------|
-| **AAVSO SID Program** | https://www.aavso.org/solar-section | Global amateur | CSV downloads, API |
 | **Stanford SID** | https://sid.stanford.edu/ | Educational focus | School-based monitors |
 | **SUPERSID** | https://supersid.org/ | Distributed network | Real-time plots |
-| **VLF.it SID** | http://www.vlf.it/sid/sid.htm | European | Monthly reports |
 
 ### Lightning Detection Networks
 | Network | Method | Coverage | Data |

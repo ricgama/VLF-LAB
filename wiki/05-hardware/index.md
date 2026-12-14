@@ -18,24 +18,6 @@ sources:
     author: ARRL
     last_modified: "2023-01-01"
     classification: source:official-publication
-  - id: sdrplay-docs
-    resource: https://www.sdrplay.com/docs/
-    title: SDRplay Documentation
-    author: SDRplay Ltd.
-    last_modified: "2026-11-01"
-    classification: source:commercial
-  - id: vlf-it-hardware
-    resource: http://vlf.it/hardware.html
-    title: VLF.it Hardware Projects
-    author: vlf.it community
-    last_modified: "2026-11-15"
-    classification: source:community
-  - id: naturalradiolab-hardware
-    resource: https://naturalradiolab.com/hardware/
-    title: Natural Radio Lab Hardware
-    author: naturalradiolab.com community
-    last_modified: "2026-11-20"
-    classification: source:community
   - id: ieee-antenna-standards
     resource: https://standards.ieee.org/
     title: IEEE Antenna Standards
@@ -63,12 +45,9 @@ Practical receiver designs, antennas, preamplifiers, and soundcard-based SDR for
 
 ## Typical Specifications
 
-| Parameter | Loop Antenna | E-Field Probe | Source |
-|-----------|--------------|---------------|--------|
-| Frequency range | 3–30 kHz | 1–50 kHz | [^vlf-it-hardware] |
-| Effective height | 0.1–10 m | 0.01–0.1 m | [^arrl-antenna-book] |
-| Noise floor | -160 dBm/Hz | -140 dBm/Hz | [^naturalradiolab-hardware] |
-| Preamplifier gain | 40–60 dB | 20–40 dB | [^vlf-it-hardware] |
+To be written from checked sources, such as the articles on building radio receivers
+published in Gazeta de Física (Sociedade Portuguesa de Física). The table that was here
+cited web pages that do not exist, so it was removed.
 
 ## Navigation
 

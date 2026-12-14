@@ -13,34 +13,16 @@ status: draft
 tags: [steam, pedagogy, citizen-science, curriculum, assessment, notebooks]
 sources:
   - id: vlf-lab-vision
-    resource: https://github.com/vlf-lab/vlf-lab/blob/main/docs/vlf-lab-vision.md
+    resource: ../../docs/vlf-lab-vision.md
     title: VLF-LAB STEAM Vision
     author: vlf-lab-team
     last_modified: "2026-12-12"
     classification: source:community
-  - id: unesco-steam
-    resource: https://www.unesco.org/en/natural-sciences/stem-education
-    title: UNESCO STEM/STEAM Education
-    author: UNESCO
-    last_modified: "2024-01-01"
-    classification: source:official
   - id: ngss-standards
     resource: https://www.nextgenscience.org/
     title: Next Generation Science Standards
     author: NGSS Lead States
     last_modified: "2024-01-01"
-    classification: source:official
-  - id: nsF-citizen-science
-    resource: https://www.nsf.gov/citizen-science
-    title: NSF Citizen Science
-    author: National Science Foundation
-    last_modified: "2026-11-01"
-    classification: source:official
-  - id: jupyter-education
-    resource: https://jupyter.org/education
-    title: Jupyter for Education
-    author: Project Jupyter
-    last_modified: "2026-11-01"
     classification: source:official
 ---
 

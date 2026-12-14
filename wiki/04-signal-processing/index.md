@@ -25,16 +25,10 @@ sources:
     last_modified: "2026-11-01"
     classification: source:official-publication
   - id: vlf-lab-utils
-    resource: https://github.com/vlf-lab/vlf-lab/blob/main/labs/utils.py
+    resource: ../../labs/utils.py
     title: VLF-LAB Utility Functions
     author: vlf-lab-team
     last_modified: "2026-12-12"
-    classification: source:community
-  - id: vlf-it-software
-    resource: http://vlf.it/software.html
-    title: VLF.it Software Tools
-    author: vlf.it community
-    last_modified: "2026-11-15"
     classification: source:community
 ---
 
