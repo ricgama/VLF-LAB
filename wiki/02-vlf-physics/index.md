@@ -12,20 +12,20 @@ verified:
 status: draft
 tags: [waveguide, ionosphere, solar-flare, sids, propagation, modes]
 sources:
-  - id: wait-1962
-    resource: https://doi.org/10.1109/JRPROC.1962.288056
-    title: Electromagnetic Waves in Stratified Media
-    author: Wait, J.R.
-    last_modified: "1962-01-01"
+  - id: wait-1970
+    resource: https://doi.org/10.1016/b978-0-08-006636-3.50013-6
+    title: Characteristics of the Modes for V.L.F. Propagation
+    author: Wait, J.R., in Electromagnetic Waves in Stratified Media, 2nd ed. (Pergamon)
+    last_modified: "1970-01-01"
     classification: source:official-publication
   - id: budden-1985
-    resource: https://doi.org/10.1017/CBO9780511564112
+    resource: https://doi.org/10.1017/CBO9780511564321
     title: The Propagation of Radio Waves
     author: Budden, K.G.
     last_modified: "1985-01-01"
     classification: source:official-publication
   - id: hargreaves-1992
-    resource: https://doi.org/10.1016/C2013-0-10682-9
+    resource: https://doi.org/10.1017/CBO9780511628924
     title: The Solar-Terrestrial Environment
     author: Hargreaves, J.K.
     last_modified: "1992-01-01"
@@ -65,9 +65,9 @@ Physics of Very Low Frequency wave propagation in the Earth-ionosphere waveguide
 
 | Symbol | Typical Value | Unit | Source |
 |--------|---------------|------|--------|
-| $h'$ (D-region height) | 70–90 | km | [^wait-1962] |
+| $h'$ (D-region height) | 70–90 | km | [^wait-1970] |
 | $\beta$ (sharpness) | 0.3–0.6 | km$^{-1}$ | [^budden-1985] |
-| $f_{\text{cutoff}}$ (1st mode) | ~1.7 | kHz | [^wait-1962] |
+| $f_{\text{cutoff}}$ (1st mode) | ~1.7 | kHz | [^wait-1970] |
 | Solar flare SID amplitude | 1–20 | dB | [^noaa-space-weather] |
 
 ## Navigation

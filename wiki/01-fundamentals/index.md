@@ -12,23 +12,17 @@ verified:
 status: draft
 tags: [sampling, fourier, spectrograms, nyquist, dft, fft]
 sources:
-  - id: opheim-1971
-    resource: https://doi.org/10.1109/TCT.1971.1083309
-    title: Digital Filtering of Signals
-    author: Opheim, A.
-    last_modified: "1971-07-01"
+  - id: shannon-1949
+    resource: https://doi.org/10.1109/JRPROC.1949.232969
+    title: Communication in the Presence of Noise
+    author: Shannon, C.E. (Proceedings of the IRE, 37)
+    last_modified: "1949-01-01"
     classification: source:official-publication
   - id: smith-1997
     resource: https://www.dspguide.com/
     title: The Scientist and Engineer's Guide to Digital Signal Processing
     author: Smith, S.W.
     last_modified: "1997-01-01"
-    classification: source:official-publication
-  - id: oppenheim-schafer-2010
-    resource: https://doi.org/10.1016/C2009-0-61886-3
-    title: Discrete-Time Signal Processing (3rd ed.)
-    author: Oppenheim, A.V., Schafer, R.W.
-    last_modified: "2010-01-01"
     classification: source:official-publication
 ---
 
@@ -53,9 +47,8 @@ Core mathematical foundations for VLF signal analysis.
 
 | Symbol | Value | Unit | Source |
 |--------|-------|------|--------|
-| $f_{\text{Nyquist}}$ | $f_s / 2$ | Hz | [^opheim-1971] |
+| $f_{\text{Nyquist}}$ | $f_s / 2$ | Hz | [^shannon-1949] |
 | $\Delta f$ | $f_s / N$ | Hz/bin | [^smith-1997] |
-| $\Delta t \cdot \Delta f$ | $\geq 1/4\pi$ | — | [^oppenheim-schafer-2010] |
 
 ## Navigation
 

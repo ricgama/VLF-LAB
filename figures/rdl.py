@@ -228,7 +228,7 @@ def message_figure(signal, fs, lang, start=2.5, row=11.0, rows=4):
             vmin=np.percentile(power, 5),
             vmax=power.max(),
         )
-        ax.set_yticks([21000, 21100, 21200], ["21.0", "21.1", "21.2"])
+        ax.set_yticks([21.0, 21.1, 21.2])
     axes[-1].set_xlabel(text["time"])
     fig.supylabel(text["frequency"])
     axes[0].set_title(text["recorded"])

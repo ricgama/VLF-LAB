@@ -88,12 +88,11 @@ status: stable
 ### Sources
 - [^vlf-it-alpha] Trond Jacobsen, ALFLAB: "The Russian VLF Navaid System, Alpha, RSDN-20" (http://www.vlf.it/alphatrond/alpha.htm)
 - [^wikipedia-alpha] Wikipedia: "Alpha (navigation system)"
-- [^russian-alpha-ieee] IEEE: "Russian Alpha Navigation System" (DOI: 10.1109/LAWP.2019.2920000)
+- An IEEE source "Russian Alpha Navigation System" was listed here with a DOI that does not exist; removed on 2026-12-14.
 - VLF-LAB legacy archive: g6.wav (2011-02-02, Avelinha observatory)
 
 [^vlf-it-alpha]: http://www.vlf.it/alphatrond/alpha.htm
 [^wikipedia-alpha]: https://en.wikipedia.org/wiki/Alpha_(navigation)
-[^russian-alpha-ieee]: https://doi.org/10.1109/LAWP.2019.2920000
 
 ---
 
@@ -138,3 +137,13 @@ status: stable
   `figures/rdl.py`. No official or academic source was found; the page uses community
   sources (UDXF, Signal Identification Wiki, Wikipedia list, vlf.it, G4CNN).
 - `index`: RDL row and page entry. `03-beta-time-signals` (EN/PT): link to the RDL page.
+
+## 2026-12-14 - DOIs corrected
+
+### Fixed
+- `01-fundamentals/index`: the source "Digital Filtering of Signals" (DOI of another paper)
+  replaced by Shannon 1949 for the Nyquist frequency; Oppenheim and Schafer removed (no DOI),
+  with the time-frequency row that cited it.
+- `02-vlf-physics/index`: Wait now cites the VLF modes chapter of the 1970 edition; Budden and
+  Hargreaves point to their Cambridge University Press DOIs.
+- This log: the Alpha IEEE source with a non-existent DOI removed.
