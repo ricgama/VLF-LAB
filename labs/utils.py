@@ -25,6 +25,7 @@ MIT
 
 import math
 import warnings
+from itertools import pairwise
 
 import cartopy.crs as ccrs
 import cartopy.feature as cfeature
@@ -1236,7 +1237,7 @@ def decode_msf_bitstream(bit_a, bit_b):
 
     # BCD decode helper
     def bcd_decode(bits, weights):
-        return sum(b * w for b, w in zip(bits, weights))
+        return sum(b * w for b, w in zip(bits, weights, strict=False))
 
     # Time/date from A bits 17-51 (seconds 17-51)
     year = bcd_decode(bit_a[17:25], [80, 40, 20, 10, 8, 4, 2, 1])
@@ -1326,7 +1327,7 @@ def decode_dcf77_bitstream(bits):
 
     # BCD decode helper
     def bcd(b, w):
-        return sum(bi * wi for bi, wi in zip(b, w))
+        return sum(bi * wi for bi, wi in zip(b, w, strict=False))
 
     # Minutes (21-27), parity P1 (28)
     minute = bcd(bits[21:28], [1, 2, 4, 8, 10, 20, 40])
@@ -1474,7 +1475,7 @@ def extract_dcf77_bits_from_envelope(envelope, sample_rate=1000, threshold=None)
     low = _carrier_low(np.asarray(envelope), threshold)
     starts = [s for s, length in _low_runs(low) if length > 0.05 * sample_rate]
     minutes = []
-    for before, start in zip(starts, starts[1:]):
+    for before, start in pairwise(starts):
         # Second 59 has no pulse, so a minute starts after a 2 s gap
         if start - before < 1.6 * sample_rate or start + 59 * sample_rate > len(low):
             continue
