@@ -181,7 +181,7 @@ def check_notebooks(report: Report) -> list[Path]:
         if shapes[0][0] != shapes[1][0]:
             left, right = shapes[0][0], shapes[1][0]
             first = next(
-                (n for n, (a, b) in enumerate(zip(left, right), 1) if a != b),
+                (n for n, (a, b) in enumerate(zip(left, right, strict=False), 1) if a != b),
                 min(len(left), len(right)) + 1,
             )
             report.error(
