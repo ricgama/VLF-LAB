@@ -229,7 +229,8 @@ file are an older, unchecked list.
 | C. Parmigiani IZ2FER, "VLF@home", vlf.it, http://www.vlf.it/vlfathome/vlfathome.htm | Recording at home |
 | T. Jacobsen, "The Russian VLF Navaid System, Alpha, RSDN-20", vlf.it, http://www.vlf.it/alphatrond/alpha.htm | Alpha pattern and frequencies |
 | T. Jacobsen, "The Russian VLF time-signal stations, Beta", vlf.it, http://www.vlf.it/russianvlf/russianvlf.htm | Beta stations |
-| P.-H. Kamp, page on the leap second of 2005-12-31 (DCF77, HBG and Rugby), https://phk.freebsd.dk/Leap/20051231_HBG/ | Planned leap-second section; figures only, recordings requested from the author |
+| P.-H. Kamp, "2005-12-31 Leapsecond mistake by HBG", revision of 7 January 2006, https://phk.freebsd.dk/Leap/20051231_HBG/ | HBG inserting the leap second after its triple hour marker (Lab04 section 7) |
+| P.-H. Kamp, email to R. Gama, December 2026 (personal communication) | Recordings of the 2005 and 2008 leap seconds in Slagelse, Denmark: receiver, sample rate, time base, and permission to use them (Lab04 section 7) |
 | P. Nicholson, emails to R. Gama on radio direction finding, 16 February 2012 (personal communication) | Watson-Watt formula, Poynting vector method, Tsuruda–Hayashi NPE method, polarisation and multipath errors (Lab06) |
 | W. Büscher DL4YHF, "VLF loop antennas for Radio Direction Finding", https://www.qsl.net/dl4yhf/vlf_rdf/vlf_rdf_loop.html | Crossed ferrite loops, 180° ambiguity, alignment with DHO38 (Lab06) |
 | DL4YHF, "Colour Direction Finder (in Spectrum Lab)", https://www.qsl.net/dl4yhf/speclab/colourdf.htm | Crossed loops plus E-field antenna, calibration against known transmitters (Lab06) |
@@ -240,7 +241,7 @@ file are an older, unchecked list.
 | P. Nicholson, "Todmorden VLF", mirror of abelian.org kept by klubnl.pl, https://klubnl.pl/abelian.org/todmorden-vlf.html | The Todmorden receiver (2005 to June 2024): 20 m² loops, vertical E-field antenna, 192 kHz, GPS timing, calibration (Lab06) |
 | klubnl.pl, https://klubnl.pl/wpr/en/ | To analyse: possible further source; keeps the abelian.org mirror |
 | J. Rizzo KC3EEY, "Remembering and Honoring Paul Nicholson G8LMD", HamSCI Workshop 2026, https://hamsci.org/sites/default/files/article/Workshop_2026/Remembering%20and%20Honoring%20Paul%20Nicholson%20G8LMD%20Passionate%20VLF%20Enthusiast%20and%20Master%20HamSCI%202026%20Jonathan%20Rizzo%20KC3EEY%204.pdf | Paul Nicholson's VLF work (Todmorden receiver, vlfrx-tools, abelian.org) |
-| PA3FWM, page on the 2005 leap second (longwave time signals), https://pa3fwm.nl/signals/leapsecond-2005/ | Planned leap-second section; figures only, recordings requested from the author |
+| PA3FWM, "Longwave radio signals during a leap second", https://pa3fwm.nl/signals/leapsecond-2005/ | HBG's triple pulse at 23:59:60, MSF DUT1 sent as +0.4 s instead of +0.3 s (Lab04 section 7) |
 
 ### Data
 | Source | Licence | What we use it for |

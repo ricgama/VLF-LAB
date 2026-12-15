@@ -112,10 +112,13 @@ Ideas kept from the earlier survey.
 - [ ] Four antenna orientations (Avelinha, 25 February 2011) and capacitor tuning (13 March 2011)
 - [ ] SAQ Grimeton recordings (2010, 2011, 2018, 2019) for a Morse and history activity
 - [ ] Quiet 60 kHz recording (Cujó, 27 March 2010) as a clean MSF example
-- [ ] Leap second of 31 December 2005 in the time signals (DCF77, HBG, MSF), like the
+- [x] Leap second of 31 December 2005 in the time signals (DCF77, HBG, MSF), like the
   posts of [Poul-Henning Kamp](https://phk.freebsd.dk/Leap/20051231_HBG/) and
-  [PA3FWM](https://pa3fwm.nl/signals/leapsecond-2005/). Neither page publishes the WAV
-  files, only figures: ask the authors for the recordings and for permission to use them
+  [PA3FWM](https://pa3fwm.nl/signals/leapsecond-2005/): Lab04 section 7, with two minutes of
+  Kamp's recording from Slagelse, given by him to the project
+- [x] Leap second of 31 December 2008, also recorded by Kamp in Slagelse (1 million samples per
+  second): Lab04 section 7.4, with the whole 61-second minute, HBG right this time and MSF late
+  with DUT1
 - [ ] Analyse [klubnl.pl](https://klubnl.pl/wpr/en/) as a possible source
 
 ## 9. Web app (frontend)

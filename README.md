@@ -224,6 +224,7 @@ The recordings and images in `labs/media/` are not all covered by it: material f
 ## Acknowledgements
 
 - The late **Paul Nicholson, G8LMD**, whose three-channel Todmorden recording of 20 February 2012 and explanations of direction finding are the basis of Lab06. He gave them to this project in 2012.
+- **Poul-Henning Kamp**, whose recordings of the VLF and LF band in Slagelse, Denmark, during the leap seconds of 31 December 2005 and 31 December 2008 are used in Lab04. He gave them to this project in 2026.
 - **Lionel Loudet**, whose SID monitoring station A118 publishes its data under CC BY-NC-SA 3.0.
 - The authors of the historical images in Lab06, from Wikimedia Commons (credited in each caption).
 - The VLF community at [vlf.it](http://www.vlf.it/), whose pages are cited throughout the labs.
