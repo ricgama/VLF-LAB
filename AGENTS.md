@@ -43,6 +43,13 @@ receiver and amplifier electronics come second. The work to do is in `docs/roadm
   `index.md` and `log.md` files have no frontmatter.
 - **Sources**: never cite a source you have not opened. Never invent a DOI, URL or author.
 - **Human review**: only a person adds `human:` entries to `verified` or sets `status: stable`.
+- **Every concept or method comes with an illustration**: a diagram, plot or figure next to
+  the text that introduces it (in notebooks and wiki pages), in both languages. Diagram
+  scripts live in `figures/` and are listed in `figures/make_all.py`.
+- **Every new transmitter or receiving station comes with a map**: the first time a station
+  appears in a lab or wiki page, show a map with its location (and the stations it is used
+  with). Coordinates go in `TRANSMITTERS` / `RECEIVING_SITES` in `labs/utils.py`, with a
+  comment naming the opened source.
 - **Notebooks** are valid `.ipynb` JSON. Edit them with `nbformat`, never as free text.
 - **One agent at a time** on a working copy.
 

@@ -53,6 +53,9 @@ RECEIVING_SITES = {
     "Viseu": (40.6582338, -7.9123233),
     # Paul Nicholson's receiver, three-channel recording of 20 February 2012 (Lab06)
     "Todmorden": (53.703, -2.072),
+    # Poul-Henning Kamp's receiver, leap seconds of 2005 and 2008 (Lab04); his notes give
+    # only the town, so this is the town centre
+    "Slagelse": (55.4028, 11.3542),
 }
 
 #: VLF and LF transmitters used in the labs.
@@ -77,6 +80,9 @@ TRANSMITTERS = {
     "DCF77": (50.015411, 9.008307),
     # BIPM annual report on time signals (2025): 54°28'N 26°47'E
     "RJH69": (54.463611, 26.778889),
+    # Lab04 leap seconds; Prangins, Switzerland, 75 kHz, closed 1 January 2012.
+    # Wikipedia, "HBG (time signal)": 46°24'30"N 6°15'10"E
+    "HBG": (46.408356, 6.252769),
 }
 
 #: Alpha (RSDN-20) transmitters, from Jacobsen (2000), http://www.vlf.it/alphatrond/alpha.htm
