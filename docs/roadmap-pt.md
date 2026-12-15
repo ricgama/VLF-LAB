@@ -113,10 +113,13 @@ Ideias mantidas do levantamento anterior.
 - [ ] Quatro orientações da antena (Avelinha, 25 de fevereiro de 2011) e sintonia com condensadores (13 de março de 2011)
 - [ ] Gravações do SAQ Grimeton (2010, 2011, 2018, 2019) para uma atividade de Morse e história
 - [ ] Gravação limpa de 60 kHz (Cujó, 27 de março de 2010) como exemplo de MSF sem ruído
-- [ ] Segundo intercalar de 31 de dezembro de 2005 nos sinais horários (DCF77, HBG, MSF), à
+- [x] Segundo intercalar de 31 de dezembro de 2005 nos sinais horários (DCF77, HBG, MSF), à
   semelhança dos textos de [Poul-Henning Kamp](https://phk.freebsd.dk/Leap/20051231_HBG/) e
-  [PA3FWM](https://pa3fwm.nl/signals/leapsecond-2005/). Nenhuma das páginas publica os ficheiros
-  WAV, só figuras: pedir as gravações aos autores e autorização para as usar
+  [PA3FWM](https://pa3fwm.nl/signals/leapsecond-2005/): secção 7 do Lab04, com dois minutos da
+  gravação de Kamp em Slagelse, cedida por ele ao projeto
+- [x] Segundo intercalar de 31 de dezembro de 2008, também gravado por Kamp em Slagelse (1 milhão
+  de amostras por segundo): secção 7.4 do Lab04, com o minuto de 61 segundos inteiro, o HBG certo
+  desta vez e o MSF atrasado no DUT1
 - [ ] Analisar [klubnl.pl](https://klubnl.pl/wpr/en/) como possível fonte
 
 ## 9. Aplicação web (frontend)

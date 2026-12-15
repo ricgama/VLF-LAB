@@ -12,6 +12,8 @@ Lower case, words separated by `_`, no spaces. Recordings are named `<source>_<y
 
 Recordings are lossless excerpts (same sample rate and samples) of the originals. The originals are kept by the authors, outside the repository.
 
+One exception: `lab04/leap_second_20051231.wav` and `lab04/leap_second_20081231.wav` come from recordings at 5 million and 1 million samples per second. They are low-pass filtered to 92 kHz and resampled to 200 000 samples per second by [`scripts/make_leap_second_wav.py`](../../scripts/make_leap_second_wav.py).
+
 ## Files
 
 | File | Lab | Original | Excerpt | Content |
@@ -40,6 +42,8 @@ Recordings are lossless excerpts (same sample rate and samples) of the originals
 | `lab04/beta_20170828_morse.wav` | 04 | `28_08_2017_Avelinha.WAV` | 9:58–10:05 | RJH69 Morse identification, 25 kHz |
 | `lab04/beta_20170828_time.wav` | 04 | `28_08_2017_Avelinha.WAV` | 17:08–17:13 | Beta time pulses, 25 kHz |
 | `lab04/beta_20170828_schedule.npz` | 04 | `28_08_2017_Avelinha.WAV` | all (53 min), 2 s averages | Reduced data, 16–28 kHz |
+| `lab04/leap_second_20051231.wav` | 04 | `f0000474.dz2`, `f0000475.dz2` | all, 0–92 kHz at 200 kHz (see above) | MSF, HBG and DCF77 during the leap second, 23:59:09–00:01:08 UTC |
+| `lab04/leap_second_20081231.wav` | 04 | `f0000140.dz2` | 1:54–3:27, 0–92 kHz at 200 kHz (see above) | MSF, HBG and DCF77 during the leap second, 23:58:58–00:00:31 UTC |
 | `lab05/alpha_20110202.wav` | 05 | `g6.wav` | 0:00–1:00 | Alpha band, 2 February 2011 |
 | `lab06/rdf_todmorden_20120220.wav` | 06 | `rdf_Todmorden.wav` | 0:00–0:10 | Three channels (loop 82°, loop 10°, vertical E-field), 20 February 2012 12:30 UT |
 
@@ -53,6 +57,7 @@ The figures that use these files are built by the scripts in [`figures/`](../../
 | `lab04/timesignals_20110202.wav` | MSF, DCF77 | 2 February 2011 | Miradouro de São Cristóvão, Serra do Montemuro, Portugal | loop antenna and sound card | CC BY-SA 4.0 |
 | `lab04/msf_20170505.wav` | MSF, DCF77 | 5 May 2017 | Avelinha, Portugal | loop antenna and sound card | CC BY-SA 4.0 |
 | `lab04/beta_20170828_*`, `lab04/rjh69_20170828.wav` | RJH69 and other Beta stations | 28 August 2017 | Avelinha, Portugal | loop antenna and sound card | CC BY-SA 4.0 |
+| `lab04/leap_second_20051231.wav`, `lab04/leap_second_20081231.wav` | MSF, HBG, DCF77 | 31 December 2005 – 1 January 2006, 31 December 2008 – 1 January 2009 | Slagelse, Denmark | Poul-Henning Kamp's receiver: loop antenna and low-pass filter, 5 million (2005) or 1 million (2008) samples per second, rubidium time base | Recorded by Poul-Henning Kamp and given by him to VLF-LAB in 2026, with "any right to the files that is mine to give"; not covered by the repository licence |
 | `lab03/rdl_20110630.wav` | RDL | 30 June 2011 | Miradouro de São Cristóvão, Serra do Montemuro, Portugal | loop antenna and sound card | CC BY-SA 4.0 |
 | `lab05/alpha_20110202.wav` | Alpha (RSDN-20) | 2 February 2011 | Miradouro de São Cristóvão, Serra do Montemuro, Portugal (antenna east–west) | loop antenna and sound card | CC BY-SA 4.0 |
 | `lab06/rdf_todmorden_20120220.wav` | VLF band, 3–96 kHz | 20 February 2012 | Todmorden (Lumbutts), England, 53.703° N 2.072° W | Paul Nicholson's receiver: two 20 m² loops and a vertical E-field antenna, 192 kHz ([Todmorden VLF](https://klubnl.pl/abelian.org/todmorden-vlf.html)) | Recorded by the late Paul Nicholson, G8LMD, and given by him to VLF-LAB in 2012 for teaching; not covered by the repository licence |
