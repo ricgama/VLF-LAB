@@ -12,6 +12,7 @@ for script in (
     "station_maps.py",
     "alpha.py",
     "hyperbolic.py",
+    "loran.py",
     "rdl.py",
     "rdf.py",
 ):

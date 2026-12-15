@@ -225,7 +225,7 @@ As gravações e imagens em `labs/media/` não estão todas abrangidas por ela: 
 ## Agradecimentos
 
 - Ao falecido **Paul Nicholson, G8LMD**, cuja gravação de três canais feita em Todmorden a 20 de fevereiro de 2012 e cujas explicações sobre radiogoniometria são a base do Lab06. Cedeu-as a este projeto em 2012.
-- A **Poul-Henning Kamp**, cujas gravações da banda VLF e LF feitas em Slagelse, Dinamarca, durante os segundos intercalares de 31 de dezembro de 2005 e de 31 de dezembro de 2008 são usadas no Lab04. Cedeu-as a este projeto em 2026.
+- A **Poul-Henning Kamp**, cujas gravações da banda VLF e LF feitas em Slagelse, Dinamarca, durante os segundos intercalares de 31 de dezembro de 2005 e de 31 de dezembro de 2008 são usadas no Lab04 e, para o Loran-C, no Lab05. Cedeu-as a este projeto em 2026.
 - A **Lionel Loudet**, cuja estação de monitorização SID A118 publica os seus dados sob CC BY-NC-SA 3.0.
 - Aos autores das imagens históricas do Lab06, da Wikimedia Commons (indicados em cada legenda).
 - À comunidade VLF de [vlf.it](http://www.vlf.it/), cujas páginas são citadas ao longo dos laboratórios.
