@@ -79,7 +79,7 @@ def arrow(ax, start, end, color, width=2.0, style="-|>"):
 
 def compass(ax, lang, size=1.25):
     labels = ("N", "E", "S", "W" if lang == "en" else "O")
-    for azimuth, label in zip((0, 90, 180, 270), labels):
+    for azimuth, label in zip((0, 90, 180, 270), labels, strict=False):
         x, y = direction(azimuth) * size
         ax.text(x, y, label, ha="center", va="center", fontsize=12, color=GREY, weight="bold")
 
@@ -151,7 +151,7 @@ def sense(lang):
     fig, axes = plt.subplots(3, 2, figsize=(11, 6), sharex=True, sharey=True)
     for column, a in enumerate((60, 240)):
         gains = (np.cos(np.radians(a)), np.sin(np.radians(a)), 1.0)
-        for row, (gain, name) in enumerate(zip(gains, text["rows"])):
+        for row, (gain, name) in enumerate(zip(gains, text["rows"], strict=False)):
             ax = axes[row, column]
             color = (NAVY, RED, "black")[row]
             ax.plot(t, gain * carrier, color=color, linewidth=2)
@@ -172,7 +172,7 @@ def watson_watt(lang):
     phase = np.linspace(0, 2 * np.pi, 400)
     a = 60
     fig, axes = plt.subplots(1, 2, figsize=(11, 5.8))
-    for ax, delta, title in zip(axes, (0, 25), (text["in_step"], text["blurred"])):
+    for ax, delta, title in zip(axes, (0, 25), (text["in_step"], text["blurred"]), strict=False):
         flat(ax, 1.3)
         circle = np.linspace(0, 2 * np.pi, 200)
         ax.plot(np.cos(circle) * 1.1, np.sin(circle) * 1.1, color=GREY, linewidth=0.8)
@@ -180,7 +180,9 @@ def watson_watt(lang):
         h_ns = np.cos(np.radians(a)) * np.sin(phase)
         h_ew = np.sin(np.radians(a)) * np.sin(phase + np.radians(delta))
         ax.plot(h_ew, h_ns, color=RED, linewidth=2.5)
-        ax.plot(*zip(-direction(a) * 1.1, direction(a) * 1.1), color=NAVY, linestyle=":")
+        ax.plot(
+            *zip(-direction(a) * 1.1, direction(a) * 1.1, strict=False), color=NAVY, linestyle=":"
+        )
         ax.set_title(title, fontsize=10)
     fig.suptitle(text["ww_title"])
     save(fig, "rdf_watson_watt", lang, folder="rdf")
@@ -194,12 +196,16 @@ def tilt(lang):
     ax.plot(np.cos(circle), np.sin(circle), color=GREY, linewidth=0.6)
     compass(ax, lang, 1.17)
     for azimuth in (0, 90):
-        ax.plot(*zip(-direction(azimuth), direction(azimuth)), color=GREY, linestyle=":")
+        ax.plot(
+            *zip(-direction(azimuth), direction(azimuth), strict=False), color=GREY, linestyle=":"
+        )
     for azimuth, label, color, place in (
         (82, text["loop82"], RED, (0.35, 0.3)),
         (10, text["loop10"], NAVY, (0.2, 0.85)),
     ):
-        ax.plot(*zip(-direction(azimuth), direction(azimuth)), color=color, linewidth=3)
+        ax.plot(
+            *zip(-direction(azimuth), direction(azimuth), strict=False), color=color, linewidth=3
+        )
         ax.text(*place, label, color=color, fontsize=11)
     ax.set_title(text["tilt_title"], fontsize=10.5)
     save(fig, "rdf_tilt", lang, folder="rdf")

@@ -99,7 +99,7 @@ def difference(lang):
     d = receiver_distance(A) - receiver_distance(B)
     ax.contour(X, Y, distance(A) - distance(B), levels=[d], colors=RED, linewidths=2.2)
     for point in (A, B):
-        ax.plot(*zip(point, RECEIVER), color=NAVY, linewidth=1, linestyle="--")
+        ax.plot(*zip(point, RECEIVER, strict=False), color=NAVY, linewidth=1, linestyle="--")
     transmitter(ax, A, "A")
     transmitter(ax, B, "B")
     mark_receiver(ax, text)
