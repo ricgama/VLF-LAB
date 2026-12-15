@@ -119,6 +119,8 @@ Ideas kept from the earlier survey.
 - [x] Leap second of 31 December 2008, also recorded by Kamp in Slagelse (1 million samples per
   second): Lab04 section 7.4, with the whole 61-second minute, HBG right this time and MSF late
   with DUT1
+- [x] Loran-C (LF, 100 kHz, switched off in 2015) in Kamp's 2005 recording, as a historical example of
+  another hyperbolic system: Lab05 section 5, with the Lessay (6731) and Sylt (7499) chains
 - [ ] Analyse [klubnl.pl](https://klubnl.pl/wpr/en/) as a possible source
 
 ## 9. Web app (frontend)

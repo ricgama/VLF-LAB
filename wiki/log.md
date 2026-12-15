@@ -172,3 +172,22 @@ status: draft
 ### Added
 - `AGENTS.md`: rules for agents working on the wiki, moved from `.kilo/agent/wiki-agent.md`.
 
+## 2026-12-15 - Figures for Lab 4, Lab 5 and Lab 6
+
+### Added
+- `assets/alpha/`: `hyperbolic_difference`, `hyperbolic_fix`, `hyperbolic_lanes` and
+  `alpha_lanes_europe` (EN/PT), built by `figures/hyperbolic.py`, and `alpha_receivers_map`
+  (EN/PT), built by `figures/station_maps.py`. Used by Lab 5; not yet in a wiki page.
+- `assets/rdf/`: five diagrams of direction finding with crossed loops (EN/PT), built by
+  `figures/rdf.py`. Used by Lab 6.
+- `assets/time-signals/leap_second_map` (EN/PT), built by `figures/station_maps.py`: the
+  Slagelse receiver with DCF77, MSF and HBG. Used by Lab 4.
+- `AGENTS.md`: every concept or method has a figure, and every new station a map.
+
+## 2026-12-15 - Loran-C figures
+
+### Added
+- `assets/loran/`: `loran_sequence` (EN/PT), built by `figures/loran.py`, and `loran_map`
+  (EN/PT), built by `figures/station_maps.py`: the transmission sequence of a Loran-C chain
+  and the Lessay and Sylt chains with the receiver in Slagelse. Used by Lab 5, section 5;
+  not yet in a wiki page.

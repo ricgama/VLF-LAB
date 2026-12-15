@@ -221,6 +221,7 @@ file are an older, unchecked list.
 | ITU-R M.1677-1, "International Morse code", https://www.itu.int/rec/R-REC-M.1677-1-200910-I/ | Morse timing: dash = 3 dots, gaps of 1, 3 and 7 dots |
 | W. Gu et al., "Alpha Transmitter Signal Reflection and Triggered Emissions", *GRL* 47 (2020), https://doi.org/10.1029/2020GL090165 | Alpha transmitters (Lab05) |
 | A. Aibéo, N. André, R. Gama, "Construção de recetores rádio como introdução à Física das Telecomunicações", parts I and II, *Gazeta de Física* 37(1) and 37(2), SPF, https://www.spf.pt/magazines/GFIS/113/913 and https://www.spf.pt/magazines/GFIS/114/931 | Our receivers, military transmitters heard in Portugal |
+| W. E. Mazur, Jr., "Operational considerations for the use of Loran-C skywaves for time synchronization", NASA TM X-65515, Goddard Space Flight Center, April 1971, https://ntrs.nasa.gov/api/citations/19710015404/downloads/19710015404.pdf | Loran-C at 100 kHz: eight pulses 1 ms apart, master ninth pulse 2 ms later, emission delay, ground wave and sky wave delays by night and day (Lab05 section 5) |
 
 ### Community sources
 | Source | What we use it for |
@@ -230,7 +231,7 @@ file are an older, unchecked list.
 | T. Jacobsen, "The Russian VLF Navaid System, Alpha, RSDN-20", vlf.it, http://www.vlf.it/alphatrond/alpha.htm | Alpha pattern and frequencies |
 | T. Jacobsen, "The Russian VLF time-signal stations, Beta", vlf.it, http://www.vlf.it/russianvlf/russianvlf.htm | Beta stations |
 | P.-H. Kamp, "2005-12-31 Leapsecond mistake by HBG", revision of 7 January 2006, https://phk.freebsd.dk/Leap/20051231_HBG/ | HBG inserting the leap second after its triple hour marker (Lab04 section 7) |
-| P.-H. Kamp, email to R. Gama, December 2026 (personal communication) | Recordings of the 2005 and 2008 leap seconds in Slagelse, Denmark: receiver, sample rate, time base, and permission to use them (Lab04 section 7) |
+| P.-H. Kamp, email to R. Gama, December 2026 (personal communication) | Recordings of the 2005 and 2008 leap seconds in Slagelse, Denmark: receiver, sample rate, time base, and permission to use them (Lab04 section 7, Lab05 section 5) |
 | P. Nicholson, emails to R. Gama on radio direction finding, 16 February 2012 (personal communication) | Watson-Watt formula, Poynting vector method, Tsuruda–Hayashi NPE method, polarisation and multipath errors (Lab06) |
 | W. Büscher DL4YHF, "VLF loop antennas for Radio Direction Finding", https://www.qsl.net/dl4yhf/vlf_rdf/vlf_rdf_loop.html | Crossed ferrite loops, 180° ambiguity, alignment with DHO38 (Lab06) |
 | DL4YHF, "Colour Direction Finder (in Spectrum Lab)", https://www.qsl.net/dl4yhf/speclab/colourdf.htm | Crossed loops plus E-field antenna, calibration against known transmitters (Lab06) |
@@ -242,6 +243,9 @@ file are an older, unchecked list.
 | klubnl.pl, https://klubnl.pl/wpr/en/ | To analyse: possible further source; keeps the abelian.org mirror |
 | J. Rizzo KC3EEY, "Remembering and Honoring Paul Nicholson G8LMD", HamSCI Workshop 2026, https://hamsci.org/sites/default/files/article/Workshop_2026/Remembering%20and%20Honoring%20Paul%20Nicholson%20G8LMD%20Passionate%20VLF%20Enthusiast%20and%20Master%20HamSCI%202026%20Jonathan%20Rizzo%20KC3EEY%204.pdf | Paul Nicholson's VLF work (Todmorden receiver, vlfrx-tools, abelian.org) |
 | PA3FWM, "Longwave radio signals during a leap second", https://pa3fwm.nl/signals/leapsecond-2005/ | HBG's triple pulse at 23:59:60, MSF DUT1 sent as +0.4 s instead of +0.3 s (Lab04 section 7) |
+| PA3FWM (P.-T. de Boer), "LORAN-C shutdown, December 2015", 2016, https://pa3fwm.nl/signals/loran-2015 | The Lessay chain (6731) received in the Netherlands as it was switched off, time differences from the arrival of the pulses (Lab05 section 5) |
+| Wikipedia, "Loran-C", https://en.wikipedia.org/wiki/Loran-C | 90–110 kHz, European chains switched off at the end of 2015, experimental Rugby transmitter in chain 6731 until July 2007 (Lab05 section 5) |
+| European Loran-C Website, pages "Loran-C definitions", "GRI 6731" and "GRI 7499", copy of 25 November 2014 in the Internet Archive, https://web.archive.org/web/20141125170733/http://www.loran-europe.eu/viewpage.php?page_id=10 | Station coordinates, emission delays and powers of the Lessay and Sylt chains, master and secondary pulses (Lab05 section 5) |
 
 ### Data
 | Source | Licence | What we use it for |

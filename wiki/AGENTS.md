@@ -18,6 +18,8 @@ Explain with observations, figures and pre-calculus whenever possible.
 - Every concept is listed in its section's `index.md`, or it will be missing from the book.
 - Figures go in `assets/<topic>/`, built by a script in `figures/`, one file per language
   (`_en`, `_pt`). Keep the project colour palettes.
+- Every concept or method has a figure next to the text that explains it, and every
+  transmitter or receiving station has a map the first time it appears (root `AGENTS.md`).
 - Subdirectory `index.md` files and `log.md` have no frontmatter (OKF rule).
 
 ## Frontmatter of a concept

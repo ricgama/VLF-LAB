@@ -1,7 +1,8 @@
 # Figures
 
-Code that builds the figures in [`wiki/assets/time-signals/`](../wiki/assets/time-signals/) and
-[`wiki/assets/alpha/`](../wiki/assets/alpha/), used by the Lab 4 and Lab 5 notebooks, the wiki and the future PDF book.
+Code that builds the figures in [`wiki/assets/time-signals/`](../wiki/assets/time-signals/),
+[`wiki/assets/alpha/`](../wiki/assets/alpha/), [`wiki/assets/rdl/`](../wiki/assets/rdl/),
+[`wiki/assets/rdf/`](../wiki/assets/rdf/) and [`wiki/assets/loran/`](../wiki/assets/loran/), used by the Lab 3 to Lab 6 notebooks, the wiki and the future PDF book.
 
 ```bash
 uv run python figures/make_all.py
@@ -13,7 +14,11 @@ uv run python figures/make_all.py
 | `recordings.py` | one-minute exercises and solutions, band overview, Beta figures | `labs/media/lab04/` |
 | `station_map.py` | map of the receiving site and transmitters | Natural Earth (downloaded by cartopy) |
 | `alpha.py` | Alpha band spectrum, two cycles of pulses, average 3.6 s cycle, lines of position | `labs/media/lab05/` |
+| `station_maps.py` | location maps of new receivers and transmitters: Slagelse with DCF77, MSF and HBG; the Alpha receivers; the Loran-C chains | Natural Earth, `labs/utils.py` |
+| `hyperbolic.py` | hyperbolic navigation: difference of distance, fix, lanes; Alpha lanes over Europe | `labs/utils.py` |
+| `loran.py` | Loran-C transmission sequence: one group of pulses, one cycle of the Lessay chain | `labs/utils.py` |
 | `rdl.py` | Morse key and FSK diagram (SVG), the two RDL tones, the message in rows, decoding | `labs/media/lab03/` |
+| `rdf.py` | direction finding: a loop and its figure eight, crossed loops, front or back, Watson-Watt display, the Todmorden loops | none |
 | `style.py` | colour palette of the original figures, spectrogram, saving | |
 
 Figures with text exist in two files, `_en` and `_pt`. Edit the `TEXT` dictionaries and

@@ -12,7 +12,7 @@ Minúsculas, palavras separadas por `_`, sem espaços. As gravações chamam-se 
 
 As gravações são excertos sem perdas (mesma taxa de amostragem e mesmas amostras) dos originais. Os originais são guardados pelos autores, fora do repositório.
 
-Uma exceção: `lab04/leap_second_20051231.wav` e `lab04/leap_second_20081231.wav` vêm de gravações a 5 milhões e a 1 milhão de amostras por segundo. Foram filtradas até 92 kHz e reamostradas a 200 000 amostras por segundo por [`scripts/make_leap_second_wav.py`](../../scripts/make_leap_second_wav.py).
+Uma exceção: `lab04/leap_second_20051231.wav` e `lab04/leap_second_20081231.wav` vêm de gravações a 5 milhões e a 1 milhão de amostras por segundo. Foram filtradas até 92 kHz e reamostradas a 200 000 amostras por segundo por [`scripts/make_leap_second_wav.py`](../../scripts/make_leap_second_wav.py). `lab05/loran_c_20060101.wav` vem da mesma gravação de 2005, filtrada até 120 kHz e reamostrada a 250 000 amostras por segundo por [`scripts/make_loran_wav.py`](../../scripts/make_loran_wav.py), para guardar o Loran-C (90–110 kHz).
 
 ## Ficheiros
 
@@ -45,6 +45,7 @@ Uma exceção: `lab04/leap_second_20051231.wav` e `lab04/leap_second_20081231.wa
 | `lab04/leap_second_20051231.wav` | 04 | `f0000474.dz2`, `f0000475.dz2` | tudo, 0–92 kHz a 200 kHz (ver acima) | MSF, HBG e DCF77 durante o segundo intercalar, 23:59:09–00:01:08 UTC |
 | `lab04/leap_second_20081231.wav` | 04 | `f0000140.dz2` | 1:54–3:27, 0–92 kHz a 200 kHz (ver acima) | MSF, HBG e DCF77 durante o segundo intercalar, 23:58:58–00:00:31 UTC |
 | `lab05/alpha_20110202.wav` | 05 | `g6.wav` | 0:00–1:00 | Banda Alpha, 2 de fevereiro de 2011 |
+| `lab05/loran_c_20060101.wav` | 05 | `f0000475.dz2` | 0:00–0:30, 0–120 kHz a 250 kHz (ver acima) | Cadeias Loran-C 6731 e 7499, 00:00:09–00:00:39 UTC, 1 de janeiro de 2006 |
 | `lab06/rdf_todmorden_20120220.wav` | 06 | `rdf_Todmorden.wav` | 0:00–0:10 | Três canais (quadro 82°, quadro 10°, campo elétrico vertical), 20 de fevereiro de 2012 12:30 UT |
 
 
@@ -57,7 +58,7 @@ As figuras que usam estes ficheiros são geradas pelos scripts em [`figures/`](.
 | `lab04/timesignals_20110202.wav` | MSF, DCF77 | 2 de fevereiro de 2011 | Miradouro de São Cristóvão, Serra do Montemuro, Portugal | antena de quadro e placa de som | CC BY-SA 4.0 |
 | `lab04/msf_20170505.wav` | MSF, DCF77 | 5 de maio de 2017 | Avelinha, Portugal | antena de quadro e placa de som | CC BY-SA 4.0 |
 | `lab04/beta_20170828_*`, `lab04/rjh69_20170828.wav` | RJH69 e outras estações Beta | 28 de agosto de 2017 | Avelinha, Portugal | antena de quadro e placa de som | CC BY-SA 4.0 |
-| `lab04/leap_second_20051231.wav`, `lab04/leap_second_20081231.wav` | MSF, HBG, DCF77 | 31 de dezembro de 2005 – 1 de janeiro de 2006, 31 de dezembro de 2008 – 1 de janeiro de 2009 | Slagelse, Dinamarca | Recetor de Poul-Henning Kamp: antena de quadro e filtro passa-baixo, 5 milhões (2005) ou 1 milhão (2008) de amostras por segundo, base de tempo de rubídio | Gravadas por Poul-Henning Kamp e cedidas por ele ao VLF-LAB em 2026, com "any right to the files that is mine to give"; não está abrangida pela licença do repositório |
+| `lab04/leap_second_20051231.wav`, `lab04/leap_second_20081231.wav`, `lab05/loran_c_20060101.wav` | MSF, HBG, DCF77, Loran-C | 31 de dezembro de 2005 – 1 de janeiro de 2006, 31 de dezembro de 2008 – 1 de janeiro de 2009 | Slagelse, Dinamarca | Recetor de Poul-Henning Kamp: antena de quadro e filtro passa-baixo, 5 milhões (2005) ou 1 milhão (2008) de amostras por segundo, base de tempo de rubídio | Gravadas por Poul-Henning Kamp e cedidas por ele ao VLF-LAB em 2026, com "any right to the files that is mine to give"; não está abrangida pela licença do repositório |
 | `lab03/rdl_20110630.wav` | RDL | 30 de junho de 2011 | Miradouro de São Cristóvão, Serra do Montemuro, Portugal | antena de quadro e placa de som | CC BY-SA 4.0 |
 | `lab05/alpha_20110202.wav` | Alpha (RSDN-20) | 2 de fevereiro de 2011 | Miradouro de São Cristóvão, Serra do Montemuro, Portugal (antena este–oeste) | antena de quadro e placa de som | CC BY-SA 4.0 |
 | `lab06/rdf_todmorden_20120220.wav` | Banda VLF, 3–96 kHz | 20 de fevereiro de 2012 | Todmorden (Lumbutts), Inglaterra, 53,703° N 2,072° O | Recetor de Paul Nicholson: dois quadros de 20 m² e uma antena vertical de campo elétrico, 192 kHz ([Todmorden VLF](https://klubnl.pl/abelian.org/todmorden-vlf.html)) | Gravada pelo falecido Paul Nicholson, G8LMD, e cedida por ele ao VLF-LAB em 2012 para ensino; não está abrangida pela licença do repositório |
