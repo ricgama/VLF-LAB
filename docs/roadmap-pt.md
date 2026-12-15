@@ -120,6 +120,8 @@ Ideias mantidas do levantamento anterior.
 - [x] Segundo intercalar de 31 de dezembro de 2008, também gravado por Kamp em Slagelse (1 milhão
   de amostras por segundo): secção 7.4 do Lab04, com o minuto de 61 segundos inteiro, o HBG certo
   desta vez e o MSF atrasado no DUT1
+- [x] Loran-C (LF, 100 kHz, desligado em 2015) na gravação de Kamp de 2005, como exemplo histórico de
+  outro sistema hiperbólico: secção 5 do Lab05, com as cadeias de Lessay (6731) e de Sylt (7499)
 - [ ] Analisar [klubnl.pl](https://klubnl.pl/wpr/en/) como possível fonte
 
 ## 9. Aplicação web (frontend)

@@ -13,7 +13,13 @@ from pyproj import Geod
 from style import LANGUAGES, NAVY, RED, ROOT, plt, save
 
 sys.path.insert(0, str(ROOT / "labs"))
-from utils import ALPHA_STATIONS, RECEIVING_SITES, TRANSMITTERS  # noqa: E402
+from utils import (  # noqa: E402
+    ALPHA_STATIONS,
+    LORAN_CHAINS,
+    LORAN_STATIONS,
+    RECEIVING_SITES,
+    TRANSMITTERS,
+)
 
 LAND = "#d8f5d0"
 GEOD = Geod(ellps="WGS84")
@@ -24,12 +30,16 @@ TEXT = {
         "transmitter": "transmitter",
         "leap_title": "Slagelse (Denmark), where Poul-Henning Kamp recorded the leap seconds",
         "alpha_title": "Three receivers; each line joins one to an Alpha station heard in its recording",
+        "loran_title": "Two Loran-C chains (LF, closed in 2015) and the receiver in Slagelse",
+        "chain": "chain {gri}: master to secondaries",
     },
     "pt": {
         "receiver": "recetor",
         "transmitter": "emissor",
         "leap_title": "Slagelse (Dinamarca), onde Poul-Henning Kamp gravou os segundos intercalares",
         "alpha_title": "Três recetores; cada linha liga um a uma estação Alpha ouvida na sua gravação",
+        "loran_title": "Duas cadeias Loran-C (LF, desligadas em 2015) e o recetor em Slagelse",
+        "chain": "cadeia {gri}: da mestra às secundárias",
     },
 }
 
@@ -68,10 +78,10 @@ def base(extent, size):
     return fig, ax
 
 
-def legend(ax, text):
+def legend(ax, text, loc="lower left"):
     ax.plot([], [], "o", markerfacecolor="white", markeredgecolor="black", label=text["receiver"])
     ax.plot([], [], "^", color=RED, label=text["transmitter"])
-    ax.legend(loc="lower left", fontsize=10)
+    ax.legend(loc=loc, fontsize=10)
 
 
 def leap_seconds(lang):
@@ -113,7 +123,31 @@ def alpha_receivers(lang):
     save(fig, "alpha_receivers_map", lang, folder="alpha")
 
 
+def loran(lang):
+    """Lab 5, section 5: the Lessay (6731) and Sylt (7499) chains, and Slagelse."""
+    text = TEXT[lang]
+    fig, ax = base([-12, 22, 40, 64], (8, 8))
+    for (gri, chain), color, style in zip(
+        LORAN_CHAINS.items(), (RED, NAVY), ("-", "--"), strict=True
+    ):
+        master = LORAN_STATIONS[next(iter(chain))]
+        for name in list(chain)[1:]:
+            end = LORAN_STATIONS[name]
+            points = GEOD.npts(master[1], master[0], end[1], end[0], 50)
+            lons, lats = zip((master[1], master[0]), *points, (end[1], end[0]), strict=True)
+            ax.plot(lons, lats, color=color, linestyle=style, transform=ccrs.Geodetic())
+        ax.plot([], [], color=color, linestyle=style, label=text["chain"].format(gri=gri))
+    offsets = {"Sylt": (-3.2, 0.6), "Anthorn": (-4.6, 0.5), "Værlandet": (0.6, 0.4)}
+    for name, place in LORAN_STATIONS.items():
+        mark(ax, place, name, receiver=False, offset=offsets.get(name, (0.6, 0.4)))
+    mark(ax, RECEIVING_SITES["Slagelse"], "Slagelse", receiver=True)
+    legend(ax, text, loc="lower right")
+    ax.set_title(text["loran_title"], fontsize=11)
+    save(fig, "loran_map", lang, folder="loran")
+
+
 if __name__ == "__main__":
     for language in LANGUAGES:
         leap_seconds(language)
         alpha_receivers(language)
+        loran(language)

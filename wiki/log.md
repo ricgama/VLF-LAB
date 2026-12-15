@@ -183,3 +183,11 @@ status: draft
 - `assets/time-signals/leap_second_map` (EN/PT), built by `figures/station_maps.py`: the
   Slagelse receiver with DCF77, MSF and HBG. Used by Lab 4.
 - `AGENTS.md`: every concept or method has a figure, and every new station a map.
+
+## 2026-12-15 - Loran-C figures
+
+### Added
+- `assets/loran/`: `loran_sequence` (EN/PT), built by `figures/loran.py`, and `loran_map`
+  (EN/PT), built by `figures/station_maps.py`: the transmission sequence of a Loran-C chain
+  and the Lessay and Sylt chains with the receiver in Slagelse. Used by Lab 5, section 5;
+  not yet in a wiki page.

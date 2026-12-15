@@ -94,6 +94,29 @@ ALPHA_STATIONS = {
     "Seyda": (39.471111, 62.718694),
 }
 
+
+def _dms(degrees, minutes, seconds, sign=1):
+    return sign * (degrees + minutes / 60 + seconds / 3600)
+
+
+#: Loran-C stations of two European chains (LF, 100 kHz, all closed on 31 December 2015).
+#: European Loran-C Website, pages "GRI 6731" and "GRI 7499", copy of 25 November 2014 in
+#: the Internet Archive (http://www.loran-europe.eu/viewpage.php?page_id=10 and 11).
+LORAN_STATIONS = {
+    "Lessay": (_dms(49, 8, 55.224), _dms(1, 30, 17.029, -1)),
+    "Soustons": (_dms(43, 44, 23.099), _dms(1, 22, 49.584, -1)),
+    "Anthorn": (_dms(54, 54, 40.350), _dms(3, 17, 14.210, -1)),
+    "Sylt": (_dms(54, 48, 29.975), _dms(8, 17, 36.856)),
+    "Værlandet": (_dms(61, 17, 49.435), _dms(4, 41, 46.618)),
+}
+
+#: Same source: for each GRI (group repetition interval, in units of 10 microseconds), the
+#: master and its secondaries with their emission delays in microseconds.
+LORAN_CHAINS = {
+    6731: {"Lessay": 0, "Soustons": 13000, "Anthorn": 27300, "Sylt": 42100},
+    7499: {"Sylt": 0, "Lessay": 14100, "Værlandet": 29500},
+}
+
 # ==============================================================================
 # GEOGRAPHIC CALCULATIONS
 # ==============================================================================
@@ -1771,6 +1794,67 @@ def destination_point(origin, bearing, distance, radius=6371.0):
         np.sin(theta) * np.sin(d) * np.cos(lat1), np.cos(d) - np.sin(lat1) * np.sin(lat2)
     )
     return np.degrees(lat2), (np.degrees(lon2) + 540) % 360 - 180
+
+
+# ==============================================================================
+# PULSE GROUPS (Loran-C, Lab05)
+# ==============================================================================
+
+
+def fold_cycles(x, period):
+    """
+    Average a signal over pieces of ``period`` samples.
+
+    What repeats every ``period`` samples adds up in the same place; noise that
+    does not repeat partly cancels (by about the square root of the number of
+    pieces). The end of the signal that does not fill a whole piece is dropped.
+
+    Returns
+    -------
+    numpy.ndarray
+        One averaged piece, ``period`` samples long.
+    """
+    x = np.asarray(x, dtype=float)
+    cycles = len(x) // period
+    return x[: cycles * period].reshape(cycles, period).mean(axis=0)
+
+
+def find_pulse_group(folded, offsets, start=0, length=None, spread=3):
+    """
+    Start of the pulse group that best fits a pattern, in a folded cycle.
+
+    A Loran-C station sends a group of pulses at fixed offsets (eight pulses 1 ms
+    apart; the master adds a ninth 2 ms after the eighth). The score of a start
+    is the weakest of the pulses it would contain, so a group only scores high if
+    *every* pulse is there: a strong group one pulse away does not fit.
+
+    Parameters
+    ----------
+    folded : array
+        One cycle (for example from :func:`fold_cycles`); it wraps around.
+    offsets : sequence of int
+        Pulse positions after the start, in samples.
+    start, length : int, optional
+        Search only ``length`` samples from ``start`` (wrapping); default: all.
+    spread : int, optional
+        Each pulse may be up to this many samples early or late.
+
+    Returns
+    -------
+    tuple of (int, float)
+        The start, in samples, and its score.
+    """
+    folded = np.asarray(folded, dtype=float)
+    n = len(folded)
+    wide = np.max([np.roll(folded, k) for k in range(-spread, spread + 1)], axis=0)
+    score = np.min([np.roll(wide, -o) for o in offsets], axis=0)
+    where = (start + np.arange(n if length is None else length)) % n
+    best = where[np.argmax(score[where])]
+    # several starts within the spread tie: keep the one where the pulses add up most
+    near = (best + np.arange(-spread, spread + 1)) % n
+    exact = [folded[(k + np.asarray(offsets)) % n].sum() for k in near]
+    best = near[np.argmax(exact)]
+    return int(best), float(score[best])
 
 
 def colormap_direction():
