@@ -17,7 +17,8 @@ Explain with observations, figures and pre-calculus whenever possible.
   `x-translation-of: {nn}-{slug}` in its frontmatter.
 - Every concept is listed in its section's `index.md`, or it will be missing from the book.
 - Figures go in `assets/<topic>/`, built by a script in `figures/`, one file per language
-  (`_en`, `_pt`). Keep the project colour palettes.
+  (`_en`, `_pt`). Use the colours in "Colour palette" of
+  the root `AGENTS.md`.
 - Every concept or method has a figure next to the text that explains it, and every
   transmitter or receiving station has a map the first time it appears (root `AGENTS.md`).
 - Subdirectory `index.md` files and `log.md` have no frontmatter (OKF rule).
@@ -44,6 +45,12 @@ sources:
     classification: source:official | source:official-publication | source:community | source:commercial
 ---
 ```
+
+## Writing
+
+Follow "Writing rules" in the root `AGENTS.md`: one central idea per page, context-content-
+conclusion at every scale, a straight logical order, and an ending that answers the opening
+question and states the limits. Write the outline before the text.
 
 ## Sources
 

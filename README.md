@@ -1,11 +1,12 @@
-# VLF-LAB
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="labs/media/shared/banner_dark.svg">
+  <img alt="VLF-LAB" src="labs/media/shared/banner_light.svg">
+</picture>
 
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/ricgama/VLF-LAB/master)
 [![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json)](https://github.com/astral-sh/uv)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.11.5+](https://img.shields.io/badge/python-3.11.5+-blue.svg)](https://www.python.org/downloads/)
-
-![VLF-LAB](labs/media/shared/saq.png)
 
 Versão portuguesa: [README-pt.md](README-pt.md).
 

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 233" width="1300" height="233" role="img" aria-label="VLF-LAB">
+<rect x="63" y="24" width="185" height="185" rx="38" fill="#ffffff" stroke="#191970" stroke-width="8"/>
+<polyline points="91.0,108.0 92.3,108.0 93.6,108.0 94.9,108.0 96.2,108.0 97.5,107.9 98.7,107.7 100.0,107.4 101.3,106.6 102.6,105.3 103.9,103.0 105.2,99.4 106.5,94.6 107.8,88.6 109.1,82.2 110.3,76.4 111.6,72.3 112.9,70.8 114.2,72.3 115.5,76.4 116.8,82.2 118.1,88.6 119.4,94.6 120.7,99.4 122.0,103.0 123.2,105.3 124.5,106.6 125.8,107.4 127.1,107.7 128.4,107.9 129.7,108.0 131.0,108.0 132.3,108.0 133.6,107.9 134.9,107.8 136.2,107.6 137.4,107.0 138.7,105.8 140.0,103.6 141.3,99.9 142.6,94.2 143.9,86.4 145.2,76.8 146.5,66.4 147.8,57.0 149.1,50.4 150.3,48.0 151.6,50.4 152.9,57.0 154.2,66.4 155.5,76.8 156.8,86.4 158.1,94.2 159.4,99.9 160.7,103.6 161.9,105.8 163.2,107.0 164.5,107.6 165.8,107.8 167.1,107.9 168.4,108.0 169.7,108.0 171.0,108.0 172.3,108.0 173.6,108.0 174.9,108.0 176.1,108.0 177.4,108.0 178.7,107.9 180.0,107.8 181.3,107.5 182.6,107.0 183.9,106.0 185.2,104.3 186.5,101.8 187.8,98.3 189.0,93.9 190.3,89.3 191.6,85.1 192.9,82.1 194.2,81.0 195.5,82.1 196.8,85.1 198.1,89.3 199.4,93.9 200.6,98.3 201.9,101.8 203.2,104.3 204.5,106.0 205.8,107.0 207.1,107.5 208.4,107.8 209.7,107.9 211.0,108.0 212.3,108.0 213.6,108.0 214.8,108.0 216.1,108.0 217.4,108.0 218.7,108.0 220.0,108.0" fill="none" stroke="#191970" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="88" y="125.5" width="15" height="15" rx="7.5" fill="#191970"/>
+<rect x="118" y="125.5" width="15" height="15" rx="7.5" fill="#191970"/>
+<rect x="148" y="125.5" width="15" height="15" rx="7.5" fill="#191970"/>
+<rect x="178" y="125.5" width="45" height="15" rx="7.5" fill="#5d0c35"/>
+<rect x="88" y="151.5" width="15" height="15" rx="7.5" fill="#191970"/>
+<rect x="118" y="151.5" width="45" height="15" rx="7.5" fill="#5d0c35"/>
+<rect x="178" y="151.5" width="15" height="15" rx="7.5" fill="#191970"/>
+<rect x="208" y="151.5" width="15" height="15" rx="7.5" fill="#191970"/>
+<rect x="88" y="177.5" width="15" height="15" rx="7.5" fill="#191970"/>
+<rect x="118" y="177.5" width="15" height="15" rx="7.5" fill="#191970"/>
+<rect x="148" y="177.5" width="45" height="15" rx="7.5" fill="#5d0c35"/>
+<rect x="208" y="177.5" width="15" height="15" rx="7.5" fill="#191970"/>
+<path d="M0 0 L36 100 L72 0" transform="translate(381 67)" fill="none" stroke="#f0f0f1" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0 V100 H60" transform="translate(513 67)" fill="none" stroke="#f0f0f1" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M64 0 H0 V100 M0 50 H50" transform="translate(633 67)" fill="none" stroke="#f0f0f1" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 50 H54" transform="translate(757 67)" fill="none" stroke="#9b9bbe" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0 V100 H60" transform="translate(871 67)" fill="none" stroke="#f0f0f1" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 100 L36 0 L72 100 M13 64 H59" transform="translate(991 67)" fill="none" stroke="#f0f0f1" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 0 V100 H46 L64 84 V66 L46 50 L60 36 V16 L44 0 H0 M0 50 H46" transform="translate(1123 67)" fill="none" stroke="#f0f0f1" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

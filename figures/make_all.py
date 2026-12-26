@@ -6,6 +6,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 
 for script in (
+    "banner.py",
     "diagrams.py",
     "recordings.py",
     "station_map.py",
