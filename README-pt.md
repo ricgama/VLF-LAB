@@ -194,6 +194,7 @@ uv run lychee docs/*.md README.md
 A pasta `labs/media/` contém gravações VLF reais:
 
 - **Gravações de emissores**: SAQ (17,2 kHz), DCF77 (77,5 kHz), MSF (60 kHz), Alpha, Beta, RDL, VLF militar
+- **Um só quadro em quatro posições** (Avelinha, Portugal, 2011), para radiogoniometria com uma única antena
 - **Gravação de três canais** (duas antenas de quadro cruzadas e uma antena vertical) de Todmorden, Inglaterra, para radiogoniometria
 - **Rádio natural**: sferics, whistlers (quando disponíveis)
 - **Exemplos de áudio**: código Morse, DTMF, imagens escondidas em espetrogramas

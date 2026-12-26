@@ -109,7 +109,8 @@ Ideas kept from the earlier survey.
 - [ ] Browser-only version (JupyterLite)
 - [ ] Use of public data archives (DIAS, Stanford SID, NOAA GOES)
 - [ ] Lab02: loop antenna directivity with the E-W and N-S recordings of 2 February 2011
-- [ ] Four antenna orientations (Avelinha, 25 February 2011) and capacitor tuning (13 March 2011)
+- [x] Lab06: one loop turned to four positions (Avelinha, 25 February 2011)
+- [ ] Capacitor tuning of a loop (13 March 2011)
 - [ ] SAQ Grimeton recordings (2010, 2011, 2018, 2019) for a Morse and history activity
 - [ ] Quiet 60 kHz recording (Cujó, 27 March 2010) as a clean MSF example
 - [x] Leap second of 31 December 2005 in the time signals (DCF77, HBG, MSF), like the

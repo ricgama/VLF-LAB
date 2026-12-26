@@ -193,6 +193,7 @@ uv run lychee docs/*.md README.md
 The `labs/media/` directory contains real VLF recordings:
 
 - **Transmitter recordings**: SAQ (17.2 kHz), DCF77 (77.5 kHz), MSF (60 kHz), Alpha, Beta, RDL, military VLF
+- **One loop in four positions** (Avelinha, Portugal, 2011), for direction finding with a single antenna
 - **Three-channel recording** (two crossed loops and a vertical antenna) from Todmorden, England, for direction finding
 - **Natural radio**: Sferics, whistlers (when available)
 - **Audio examples**: Morse code, DTMF, hidden spectrogram images

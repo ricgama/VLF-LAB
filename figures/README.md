@@ -20,6 +20,7 @@ uv run python figures/make_all.py
 | `loran.py` | Loran-C transmission sequence: one group of pulses, one cycle of the Lessay chain | `labs/utils.py` |
 | `rdl.py` | Morse key and FSK diagram (SVG), the two RDL tones, the message in rows, decoding | `labs/media/lab03/` |
 | `rdf.py` | direction finding: a loop and its figure eight, crossed loops, front or back, Watson-Watt display, the Todmorden loops | none |
+| `four_positions.py` | one loop turned to four positions in Avelinha: the loop, map of the six transmitters, signal in each position, the two steps to a direction | `labs/media/lab06/`, Natural Earth |
 | `style.py` | colour palette of the original figures, spectrogram, saving | |
 
 Figures with text exist in two files, `_en` and `_pt`. Edit the `TEXT` dictionaries and

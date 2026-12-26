@@ -1539,6 +1539,81 @@ def mean_bearing(bearings):
     return np.degrees(np.arctan2(np.sin(angles).sum(), np.cos(angles).sum())) % 360
 
 
+def carrier_power(signal, sample_rate, freq, half_width=100):
+    """Power received from one transmitter, second by second, without the noise.
+
+    The power within ``half_width`` of the carrier is added up. The noise, estimated from
+    the frequencies 250 to 450 Hz away on both sides, is subtracted.
+
+    Args:
+        signal (array-like): Recording samples.
+        sample_rate (int): Samples per second.
+        freq (float): Carrier frequency in hertz.
+        half_width (float, optional): Half of the width of the signal in hertz.
+
+    Returns:
+        numpy.ndarray: One power per whole second, in arbitrary units. A signal weaker than
+            the noise can give a value below zero.
+    """
+    size = int(sample_rate)
+    pieces = np.asarray(signal)[: len(signal) // size * size].reshape(-1, size)
+    power = np.abs(np.fft.rfft(pieces * np.hanning(size), axis=1)) ** 2
+    away = np.abs(np.fft.rfftfreq(size, 1 / sample_rate) - freq)
+    inside = away <= half_width
+    noise = np.median(power[:, (away > 250) & (away < 450)], axis=1)
+    return power[:, inside].sum(axis=1) - inside.sum() * noise
+
+
+def four_position_bearing(p_ns, p_nesw, p_ew, p_nwse):
+    """Bearing of a transmitter from the power received by one loop in four positions.
+
+    A loop receives a fraction ``cos(A)`` of a wave at angle ``A`` from its axis, so
+    ``tan(A) = sqrt(p_ew / p_ns)``. This gives two mirror directions, ``A`` and ``180 - A``;
+    the diagonal position with more power tells which one is right.
+
+    Args:
+        p_ns (float or array): Power with the axis north-south.
+        p_nesw (float or array): Power with the axis north-east to south-west.
+        p_ew (float or array): Power with the axis east-west.
+        p_nwse (float or array): Power with the axis north-west to south-east.
+
+    Returns:
+        numpy.ndarray or float: Bearing in degrees, 0-180. The opposite direction is equally
+            possible.
+    """
+    angle = np.degrees(np.arctan2(np.sqrt(np.maximum(p_ew, 0)), np.sqrt(np.maximum(p_ns, 0))))
+    return np.where(np.asarray(p_nesw) >= p_nwse, angle, 180 - angle)[()] % 180
+
+
+def direction_map(origin, radius, ax=None, figsize=(8, 8)):
+    """Map centred on ``origin`` where directions from the centre are true.
+
+    In this azimuthal equidistant projection every great circle through the centre is a
+    straight line, and its angle from the top of the map is its azimuth.
+
+    Args:
+        origin (tuple of (float, float)): (latitude, longitude) of the centre in decimal degrees.
+        radius (float): Distance from the centre to the edge of the map in kilometres.
+        ax (cartopy.mpl.geoaxes.GeoAxes, optional): Axes to draw on, already in this projection.
+            Default: a new figure.
+        figsize (tuple, optional): Size of the new figure in inches.
+
+    Returns:
+        cartopy.mpl.geoaxes.GeoAxes: The map. Its x and y are metres east and north of the
+            centre.
+    """
+    if ax is None:
+        projection = ccrs.AzimuthalEquidistant(origin[1], origin[0])
+        ax = plt.figure(figsize=figsize).add_subplot(projection=projection)
+    size = radius * 1000
+    ax.set_extent((-size, size, -size, size), crs=ax.projection)
+    ax.add_feature(cfeature.LAND.with_scale("50m"), facecolor="#d8f5d0")
+    ax.add_feature(cfeature.COASTLINE.with_scale("50m"), edgecolor="0.5", linewidth=0.5)
+    ax.add_feature(cfeature.BORDERS.with_scale("50m"), edgecolor="0.6", linewidth=0.4)
+    ax.plot(0, 0, "o", markerfacecolor="white", markeredgecolor="black", markersize=9, zorder=5)
+    return ax
+
+
 def destination_point(origin, bearing, distance, radius=6371.0):
     """Point reached by travelling from ``origin`` along a great circle.
 

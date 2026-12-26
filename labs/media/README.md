@@ -47,6 +47,10 @@ One exception: `lab04/leap_second_20051231.wav` and `lab04/leap_second_20081231.
 | `lab04/leap_second_20081231.wav` | 04 | `f0000140.dz2` | 1:54–3:27, 0–92 kHz at 200 kHz (see above) | MSF, HBG and DCF77 during the leap second, 23:58:58–00:00:31 UTC |
 | `lab05/alpha_20110202.wav` | 05 | `g6.wav` | 0:00–1:00 | Alpha band, 2 February 2011 |
 | `lab05/loran_c_20060101.wav` | 05 | `f0000475.dz2` | 0:00–0:30, 0–120 kHz at 250 kHz (see above) | Loran-C chains 6731 and 7499, 00:00:09–00:00:39 UTC, 1 January 2006 |
+| `lab06/loop_ns_avelinha_20110225.wav` | 06 | `meuNS2.WAV` | 0:50–1:00 | One loop, axis north–south, 25 February 2011 |
+| `lab06/loop_nesw_avelinha_20110225.wav` | 06 | `meuNESO2.WAV` | 0:50–1:00 | One loop, axis north-east to south-west, 25 February 2011 |
+| `lab06/loop_ew_avelinha_20110225.wav` | 06 | `meuEO2.WAV` | 0:50–1:00 | One loop, axis east–west, 25 February 2011 |
+| `lab06/loop_nwse_avelinha_20110225.wav` | 06 | `meuNOSE2.WAV` | 0:50–1:00 | One loop, axis north-west to south-east, 25 February 2011 |
 | `lab06/rdf_todmorden_20120220.wav` | 06 | `rdf_Todmorden.wav` | 0:00–0:10 | Three channels (loop 82°, loop 10°, vertical E-field), 20 February 2012 12:30 UT |
 
 
@@ -62,6 +66,7 @@ The figures that use these files are built by the scripts in [`figures/`](../../
 | `lab04/leap_second_20051231.wav`, `lab04/leap_second_20081231.wav`, `lab05/loran_c_20060101.wav` | MSF, HBG, DCF77, Loran-C | 31 December 2005 – 1 January 2006, 31 December 2008 – 1 January 2009 | Slagelse, Denmark | Poul-Henning Kamp's receiver: loop antenna and low-pass filter, 5 million (2005) or 1 million (2008) samples per second, rubidium time base | Recorded by Poul-Henning Kamp and given by him to VLF-LAB in 2026, with "any right to the files that is mine to give"; not covered by the repository licence |
 | `lab03/rdl_20110630.wav` | RDL | 30 June 2011 | Miradouro de São Cristóvão, Serra do Montemuro, Portugal | loop antenna and sound card | CC BY-SA 4.0 |
 | `lab05/alpha_20110202.wav` | Alpha (RSDN-20) | 2 February 2011 | Miradouro de São Cristóvão, Serra do Montemuro, Portugal (antenna east–west) | loop antenna and sound card | CC BY-SA 4.0 |
+| `lab06/loop_*_avelinha_20110225.wav` | VLF band, 0–24 kHz | 25 February 2011 | Avelinha, Portugal | one simple loop turned to four positions, and sound card, 48 kHz | CC BY-SA 4.0 |
 | `lab06/rdf_todmorden_20120220.wav` | VLF band, 3–96 kHz | 20 February 2012 | Todmorden (Lumbutts), England, 53.703° N 2.072° W | Paul Nicholson's receiver: two 20 m² loops and a vertical E-field antenna, 192 kHz ([Todmorden VLF](https://klubnl.pl/abelian.org/todmorden-vlf.html)) | Recorded by the late Paul Nicholson, G8LMD, and given by him to VLF-LAB in 2012 for teaching; not covered by the repository licence |
 | `lab02/vlf_band_01.wav`, `shared/vlf_sample.wav` | VLF band | not recorded | Portugal | loop antenna and sound card | CC BY-SA 4.0 |
 | `lab03/saq_*`, `lab03/rdl_20100630.wav` | SAQ (Grimeton), RDL | see file name | Portugal | loop antenna and sound card | CC BY-SA 4.0 |

@@ -20,6 +20,7 @@ uv run python figures/make_all.py
 | `loran.py` | sequência de transmissão Loran-C: um grupo de impulsos, um ciclo da cadeia de Lessay | `labs/utils.py` |
 | `rdl.py` | diagrama da tecla de Morse e da FSK (SVG), os dois tons do RDL, a mensagem em linhas, descodificação | `labs/media/lab03/` |
 | `rdf.py` | radiogoniometria: um quadro e o seu diagrama em oito, quadros cruzados, frente ou trás, ecrã de Watson-Watt, os quadros de Todmorden | nenhum |
+| `four_positions.py` | um só quadro rodado para quatro posições na Avelinha: o quadro, mapa dos seis emissores, sinal em cada posição, os dois passos até à direção | `labs/media/lab06/`, Natural Earth |
 | `style.py` | paleta de cores das figuras originais, espetrograma, gravação | |
 
 As figuras com texto existem em dois ficheiros, `_en` e `_pt`. Altere os dicionários
