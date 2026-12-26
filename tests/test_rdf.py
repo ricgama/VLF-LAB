@@ -5,6 +5,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+import soundfile as sf
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "labs"))
 
@@ -93,3 +94,18 @@ def test_avelinha_recordings_point_to_the_transmitters():
         powers = [carrier_power(x, fs, freq).mean() for x, fs in signals]
         true = calculate_azimuth(RECEIVING_SITES["Avelinha"], TRANSMITTERS[name])
         assert four_position_bearing(*powers) == pytest.approx(true, abs=6)
+
+
+def test_todmorden_measures_gqd_at_the_frequency_of_hwu():
+    signal, fs = sf.read(
+        Path(__file__).parent.parent / "labs/media/lab06/rdf_todmorden_20120220.wav"
+    )
+    size = fs // 10
+    k = round(21_750 * size / fs)
+    pieces = signal[: len(signal) // size * size].reshape(-1, size, 3)
+    spectra = np.fft.rfft(pieces * np.hanning(size)[None, :, None], axis=1)[:, k]
+    h_ns, h_ew = loops_to_north_east(spectra[:, 1], spectra[:, 0], 10, 82)
+    measured = mean_bearing(watson_watt_bearing(h_ns, h_ew, spectra[:, 2]))
+    site = RECEIVING_SITES["Todmorden"]
+    assert abs(measured - calculate_azimuth(site, TRANSMITTERS["GQD"])) < 3
+    assert abs(measured - calculate_azimuth(site, TRANSMITTERS["HWU"])) > 150

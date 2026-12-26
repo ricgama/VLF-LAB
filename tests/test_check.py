@@ -3,6 +3,8 @@
 import importlib.util
 from pathlib import Path
 
+import nbformat
+
 ROOT = Path(__file__).parent.parent
 spec = importlib.util.spec_from_file_location("check", ROOT / "scripts" / "check.py")
 check = importlib.util.module_from_spec(spec)
@@ -63,3 +65,13 @@ def test_image_urls_are_found_in_markdown_and_notebook_json():
     )
     found = {url for pair in check.IMAGE_URL_RE.findall(text) for url in pair if url}
     assert found == {"https://example.org/map.png", "https://example.org/photo.jpg"}
+
+
+def test_error_inside_a_slider_is_reported(tmp_path):
+    code = "from ipywidgets import interactive\ninteractive(lambda x=1: 1 / 0, x=(0, 3))"
+    notebook = nbformat.v4.new_notebook(cells=[nbformat.v4.new_code_cell(code)])
+    report = check.Report()
+    file = tmp_path / "slider.ipynb"
+    nbformat.write(notebook, file)
+    check.execute_notebooks([file], report)
+    assert any("ZeroDivisionError" in error for error in report.errors)

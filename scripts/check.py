@@ -209,6 +209,10 @@ def execute_notebooks(paths: list[Path], report: Report) -> None:
             kernel_name="python3",
             resources={"metadata": {"path": str(path.parent)}},
         )
+        # Do not simulate the output area of the sliders: nbclient stops there until the
+        # timeout when the output is large (a sound), and it hides the errors of the slider
+        # functions. Without it, their output and errors stay in the cell.
+        client.comm_open_handlers.clear()
         try:
             client.execute()
         except Exception as exc:

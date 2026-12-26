@@ -3,6 +3,7 @@
 import sys
 from pathlib import Path
 
+import numpy as np
 import soundfile as sf
 
 ROOT = Path(__file__).parent.parent
@@ -55,3 +56,13 @@ def test_recording_decodes_to_the_same_minute_on_msf_and_dcf77():
     assert [int(v) for v in first_dcf["datetime"]] == [2011, 2, 2, 17, 28]
     assert first_msf["minute_id_ok"] and all(first_msf["parity"].values())
     assert all(first_dcf["parity"].values())
+
+
+def test_carrier_envelope_has_no_false_peak_at_the_start():
+    fs = 192_000
+    t = np.arange(fs) / fs
+    signal = 0.5 + 0.01 * np.sin(2 * np.pi * 60_000 * t)  # a constant level hides the start
+    envelope = carrier_envelope(signal, fs, 60_000)
+    middle = np.median(envelope)
+    assert abs(middle - 0.005) < 1e-4
+    assert envelope.max() < 1.3 * middle

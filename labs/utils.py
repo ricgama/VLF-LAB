@@ -62,6 +62,9 @@ TRANSMITTERS = {
     "ICV": (40.917, 9.733),
     "FTA": (48.550, 2.567),
     "HWU": (46.717, 1.250),
+    # 22.1 kHz, Skelton, England; coordinates from Wikipedia, "Skelton Transmitting Station".
+    # Lists disagree on the call sign (GQD, GZQ or GVT); we keep the one of the Lab02 table
+    "GQD": (54.732, -2.884),
     "DHO38": (53.083, 7.617),
     "NAA": (44.650, -67.283),
     "NML": (46.367, -98.333),
@@ -231,7 +234,17 @@ def distance_map(point, lat, lon, radius=6371.0):
     return radius * np.arccos(np.clip(cos_angle, -1.0, 1.0))
 
 
-def plot_transmitter_map(transmitter_dict, extent=None, figsize=(12, 8)):
+def _map_extent(lats, lons, margin=8):
+    """Limits (lon, lon, lat, lat) that hold all the points, with a margin in degrees."""
+    return [
+        max(np.min(lons) - margin, -180),
+        min(np.max(lons) + margin, 180),
+        max(np.min(lats) - margin, -90),
+        min(np.max(lats) + margin, 90),
+    ]
+
+
+def plot_transmitter_map(transmitter_dict, extent=None, figsize=(12, 8), labels_right=()):
     """Plot VLF/LF transmitter locations on a world map.
 
     Creates a Cartopy map with transmitter positions marked and labeled.
@@ -241,8 +254,10 @@ def plot_transmitter_map(transmitter_dict, extent=None, figsize=(12, 8)):
             longitude) tuples.
             Example: {'DHO38': (53.083, 7.617), 'SAQ': (57.113, 12.397)}
         extent (list of [min_lon, max_lon, min_lat, max_lat], optional): Map extent in PlateCarree
-            coordinates. Default covers Europe/North Atlantic.
+            coordinates. Default: an area that holds all the transmitters.
         figsize (tuple, optional): Figure size in inches (width, height). Default is (12, 8).
+        labels_right (sequence of str, optional): Transmitters with the label on the right, to
+            keep it away from a neighbour.
 
     Returns:
         matplotlib.figure.Figure: The created figure object.
@@ -252,16 +267,14 @@ def plot_transmitter_map(transmitter_dict, extent=None, figsize=(12, 8)):
         >>> fig = plot_transmitter_map(transmitters)
         >>> plt.show()
     """
+    lons = [coord[1] for coord in transmitter_dict.values()]
+    lats = [coord[0] for coord in transmitter_dict.values()]
     if extent is None:
-        extent = [-20, 30, 30, 75]  # Default: Europe/North Atlantic
+        extent = _map_extent(lats, lons)
 
     fig = plt.figure(figsize=figsize)
     ax = fig.add_subplot(1, 1, 1, projection=ccrs.PlateCarree())
     ax.set_extent(extent, ccrs.PlateCarree())
-
-    # Extract coordinates
-    lons = [coord[1] for coord in transmitter_dict.values()]
-    lats = [coord[0] for coord in transmitter_dict.values()]
 
     # Plot transmitters
     ax.scatter(lons, lats, c="red", s=50, zorder=5, transform=ccrs.PlateCarree())
@@ -274,7 +287,6 @@ def plot_transmitter_map(transmitter_dict, extent=None, figsize=(12, 8)):
 
     # Add labels with offset
     geodetic_transform = ccrs.Geodetic()._as_mpl_transform(ax)
-    text_transform = offset_copy(geodetic_transform, units="dots", x=-15)
 
     for name, (lat, lon) in transmitter_dict.items():
         ax.text(
@@ -282,8 +294,11 @@ def plot_transmitter_map(transmitter_dict, extent=None, figsize=(12, 8)):
             lat,
             name,
             verticalalignment="center",
-            horizontalalignment="right",
-            transform=text_transform,
+            horizontalalignment="left" if name in labels_right else "right",
+            transform=offset_copy(
+                geodetic_transform, units="dots", x=15 if name in labels_right else -15
+            ),
+            clip_on=True,  # no label for a transmitter outside the map
             bbox={"facecolor": "sandybrown", "alpha": 0.7, "boxstyle": "round", "pad": 0.3},
             fontsize=9,
             zorder=10,
@@ -300,7 +315,7 @@ def plot_great_circle_path(origin, destination, names=None, extent=None, figsize
         destination (tuple of (float, float)): (latitude, longitude) of the ending point.
         names (list of str, optional): Labels for the two points. Default is ['Point 1', 'Point 2'].
         extent (list of [min_lon, max_lon, min_lat, max_lat], optional): Map extent in PlateCarree
-            coordinates.
+            coordinates. Default: an area that holds the whole path.
         figsize (tuple, optional): Figure size in inches (width, height). Default is (12, 8).
 
     Returns:
@@ -314,11 +329,14 @@ def plot_great_circle_path(origin, destination, names=None, extent=None, figsize
     """
     if names is None:
         names = ["Point 1", "Point 2"]
-    if extent is None:
-        extent = [-20, 30, 30, 75]
-
     lat1, lon1 = origin
     lat2, lon2 = destination
+
+    # Many points along the great circle, so that it is drawn as a smooth curve
+    steps = np.linspace(0, great_circle_distance(origin, destination), 200)
+    path_lat, path_lon = destination_point(origin, calculate_azimuth(origin, destination), steps)
+    if extent is None:
+        extent = _map_extent(path_lat, path_lon)
 
     fig = plt.figure(figsize=figsize)
     ax = fig.add_subplot(1, 1, 1, projection=ccrs.PlateCarree())
@@ -333,7 +351,7 @@ def plot_great_circle_path(origin, destination, names=None, extent=None, figsize
     # Plot great circle path
     lons = [lon1, lon2]
     lats = [lat1, lat2]
-    ax.plot(lons, lats, c="red", linewidth=2, transform=ccrs.Geodetic(), zorder=5)
+    ax.plot(path_lon, path_lat, c="red", linewidth=2, transform=ccrs.PlateCarree(), zorder=5)
     ax.scatter(lons, lats, c="red", s=50, zorder=5, transform=ccrs.PlateCarree())
 
     # Add labels with offset
@@ -484,6 +502,9 @@ PLOT_TEXT = {
         "power": "spectral power (dB)",
         "spectrogram": "Spectrogram",
         "signal": "Signal",
+        "frequency_khz": "Frequency (kHz)",
+        "minutes": "Time (minutes)",
+        "level": "Power (dB)",
     },
     "pt": {
         "time": "tempo (segundos)",
@@ -492,6 +513,9 @@ PLOT_TEXT = {
         "power": "potência espetral (dB)",
         "spectrogram": "Espetrograma",
         "signal": "Sinal",
+        "frequency_khz": "Frequência (kHz)",
+        "minutes": "Tempo (minutos)",
+        "level": "Potência (dB)",
     },
 }
 
@@ -863,6 +887,8 @@ def plot_spectrogram(
     save=False,
     filename="spectrogram",
     figsize=(14, 6),
+    title=None,
+    lang="en",
 ):
     """Plot a VLF spectrogram (waterfall display) with average spectrum.
 
@@ -880,6 +906,8 @@ def plot_spectrogram(
         filename (str, optional): Base filename for saved figure (without extension). Default is
             'spectrogram'.
         figsize (tuple, optional): Figure size in inches. Default is (14, 6).
+        title (str, optional): Figure title. Default: "Spectrogram" in the chosen language.
+        lang ({"en", "pt"}, optional): Language of the labels.
 
     Returns:
         matplotlib.figure.Figure: The created figure object.
@@ -892,6 +920,8 @@ def plot_spectrogram(
     # Compute spectrogram
     freqs, times, spec = compute_spectrogram(data, sample_rate, nfft, overlap, fmin, fmax)
 
+    text = PLOT_TEXT[lang]
+
     # Average spectrum
     avg_spectrum = np.mean(spec, axis=1)
 
@@ -903,9 +933,10 @@ def plot_spectrogram(
     ax1 = fig.add_subplot(gs[0:24, :])
     ax1.plot(freqs, avg_spectrum, color=(0.098, 0.098, 0.439), linewidth=1)
     ax1.set_xlim(freqs[0], freqs[-1])
-    ax1.set_ylabel("Spectral Density (dB)")
+    ax1.set_ylabel("dB")
+    ax1.tick_params(labelbottom=False)  # same frequencies as the panel below
     ax1.grid(True, alpha=0.3)
-    ax1.set_title(f"Spectrogram: {filename}")
+    ax1.set_title(text["spectrogram"] if title is None else title)
 
     # Bottom panel: waterfall
     ax2 = fig.add_subplot(gs[25:100, :])
@@ -917,11 +948,10 @@ def plot_spectrogram(
         spec.T, cmap=cmap, extent=extent, aspect="auto", interpolation="nearest", origin="lower"
     )
 
-    ax2.set_xlabel("Frequency (kHz)")
-    ax2.set_ylabel("Time (minutes)")
-    ax2.set_title("Waterfall Display")
+    ax2.set_xlabel(text["frequency_khz"])
+    ax2.set_ylabel(text["minutes"])
 
-    plt.colorbar(im, ax=[ax1, ax2], label="Power (dB)")
+    plt.colorbar(im, ax=[ax1, ax2], label=text["level"])
 
     if save:
         plt.savefig(f"{filename}.png", bbox_inches="tight", dpi=300)
@@ -941,6 +971,8 @@ def plot_spectrogram_highres(
     save=False,
     filename="spectrogram_hires",
     figsize=(14, 6),
+    title=None,
+    lang="en",
 ):
     """Plot a high-resolution VLF spectrogram for narrowband analysis.
 
@@ -960,6 +992,8 @@ def plot_spectrogram_highres(
         save (bool, optional): If True, save figure to file. Default is False.
         filename (str, optional): Base filename for saved figure. Default is 'spectrogram_hires'.
         figsize (tuple, optional): Figure size in inches. Default is (14, 6).
+        title (str, optional): Figure title. Default: "Spectrogram" in the chosen language.
+        lang ({"en", "pt"}, optional): Language of the labels.
 
     Returns:
         matplotlib.figure.Figure: The created figure object.
@@ -1021,10 +1055,11 @@ def plot_spectrogram_highres(
         spec, cmap=cmap, extent=extent, aspect="auto", interpolation="nearest", origin="lower"
     )
 
-    plt.xlabel("Time (minutes)")
-    plt.ylabel("Frequency (kHz)")
-    plt.title(f"High-Res Spectrogram: {filename}")
-    plt.colorbar(label="Power (dB)")
+    text = PLOT_TEXT[lang]
+    plt.xlabel(text["minutes"])
+    plt.ylabel(text["frequency_khz"])
+    plt.title(text["spectrogram"] if title is None else title)
+    plt.colorbar(label=text["level"])
     plt.axis("tight")
 
     if save:
@@ -1249,9 +1284,13 @@ def carrier_envelope(signal, sample_rate, carrier, bandwidth=40.0, rate=1000):
     """
     signal = np.asarray(signal, dtype=float)
     mixed = signal * np.exp(-2j * np.pi * carrier * np.arange(len(signal)) / sample_rate)
+    # Silence around the recording: without it the filter starts from the first sample alone
+    # and makes a false peak at the start
+    pad = int(2 * sample_rate / bandwidth)
+    mixed = np.pad(mixed, pad)
     sos = butter(4, bandwidth, fs=sample_rate, output="sos")
     filtered = sosfiltfilt(sos, mixed.real) + 1j * sosfiltfilt(sos, mixed.imag)
-    return np.abs(filtered)[:: int(sample_rate) // rate]
+    return np.abs(filtered[pad : len(filtered) - pad])[:: int(sample_rate) // rate]
 
 
 def _carrier_low(envelope, threshold):
