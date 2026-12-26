@@ -19,7 +19,8 @@ Uma exceção: `lab04/leap_second_20051231.wav` e `lab04/leap_second_20081231.wa
 | Ficheiro | Lab | Original | Excerto | Conteúdo |
 |---|---|---|---|---|
 | `shared/vlf_sample.wav` | 01, 02 | `vlf_sample.wav` | tudo | Amostra de uma gravação de VLF |
-| `shared/saq.png` | README | `saq.png` | tudo | Imagem do projeto |
+| `shared/banner_light.svg`, `shared/banner_dark.svg` | README | gerados por `figures/banner.py` | tudo | Banner do projeto: um espetro por cima de V, L e F em código Morse |
+| `shared/saq.png` | não usado | `saq.png` | tudo | Antigo banner do projeto: espetro e espetrograma com o SAQ em 17,2 kHz |
 | `lab01/cow.wav` | 01 | `cow.wav` | tudo | Mugido de vaca |
 | `lab01/crickets.wav` | 01 | `crickets.wav` | tudo | Grilos |
 | `lab01/housefly.wav` | 01 | `housefly.wav` | tudo | Mosca |
@@ -65,6 +66,7 @@ As figuras que usam estes ficheiros são geradas pelos scripts em [`figures/`](.
 | `lab02/vlf_band_01.wav`, `shared/vlf_sample.wav` | banda VLF | não registada | Portugal | antena de quadro e placa de som | CC BY-SA 4.0 |
 | `lab03/saq_*`, `lab03/rdl_20100630.wav` | SAQ (Grimeton), RDL | ver nome do ficheiro | Portugal | antena de quadro e placa de som | CC BY-SA 4.0 |
 | `lab03/morse_*.wav` | gerados | não se aplica | não se aplica | não se aplica | CC BY-SA 4.0 |
+| `shared/banner_*.svg` | gerados por `figures/banner.py` | não se aplica | não se aplica | não se aplica | CC BY-SA 4.0 |
 | `lab01/dtmf_sequence.wav`, `lab01/hidden_image.wav` | gerados por `scripts/make_lab01_sounds.py` | não se aplica | não se aplica | não se aplica | CC BY-SA 4.0 |
 | `lab01/cow.wav`, `lab01/crickets.wav`, `lab01/housefly.wav`, `shared/saq.png` | não se aplica | desconhecida | desconhecido | desconhecido | **por confirmar** |
 

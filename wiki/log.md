@@ -191,3 +191,10 @@ status: draft
   (EN/PT), built by `figures/station_maps.py`: the transmission sequence of a Loran-C chain
   and the Lessay and Sylt chains with the receiver in Slagelse. Used by Lab 5, section 5;
   not yet in a wiki page.
+
+## 2026-12-26 - Writing rules
+
+### Added
+- `AGENTS.md`: figures use the colour palette defined in the root `AGENTS.md`.
+- `AGENTS.md`: section "Writing", which points to the new writing rules in the root
+  `AGENTS.md` (structure and logical order of ideas), adapted from Kording and Mensh (2016).

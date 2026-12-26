@@ -10,6 +10,7 @@ uv run python figures/make_all.py
 
 | Script | Figures | Data |
 |--------|---------|------|
+| `banner.py` | README banner, for light and dark backgrounds (SVG, in `labs/media/shared/`) | none |
 | `diagrams.py` | MSF and DCF77 code and signal diagrams (SVG) | none |
 | `recordings.py` | one-minute exercises and solutions, band overview, Beta figures | `labs/media/lab04/` |
 | `station_map.py` | map of the receiving site and transmitters | Natural Earth (downloaded by cartopy) |
