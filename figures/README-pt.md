@@ -1,7 +1,8 @@
 # Figuras
 
-Código que gera as figuras de [`wiki/assets/time-signals/`](../wiki/assets/time-signals/) e
-[`wiki/assets/alpha/`](../wiki/assets/alpha/), usadas nos notebooks dos Labs 4 e 5, na wiki e no futuro livro em PDF.
+Código que gera as figuras de [`wiki/assets/time-signals/`](../wiki/assets/time-signals/),
+[`wiki/assets/alpha/`](../wiki/assets/alpha/), [`wiki/assets/rdl/`](../wiki/assets/rdl/),
+[`wiki/assets/rdf/`](../wiki/assets/rdf/) e [`wiki/assets/loran/`](../wiki/assets/loran/), usadas nos notebooks dos Labs 3 a 6, na wiki e no futuro livro em PDF.
 
 ```bash
 uv run python figures/make_all.py
@@ -14,7 +15,11 @@ uv run python figures/make_all.py
 | `recordings.py` | exercícios e soluções de um minuto, visão geral da banda, figuras Beta | `labs/media/lab04/` |
 | `station_map.py` | mapa do local de receção e dos emissores | Natural Earth (descarregado pelo cartopy) |
 | `alpha.py` | espetro da banda Alpha, dois ciclos de impulsos, ciclo médio de 3,6 s, linhas de posição | `labs/media/lab05/` |
+| `station_maps.py` | mapas de localização dos novos recetores e emissores: Slagelse com DCF77, MSF e HBG; os recetores Alpha; as cadeias Loran-C | Natural Earth, `labs/utils.py` |
+| `hyperbolic.py` | navegação hiperbólica: diferença de distâncias, posição, faixas; faixas Alpha sobre a Europa | `labs/utils.py` |
+| `loran.py` | sequência de transmissão Loran-C: um grupo de impulsos, um ciclo da cadeia de Lessay | `labs/utils.py` |
 | `rdl.py` | diagrama da tecla de Morse e da FSK (SVG), os dois tons do RDL, a mensagem em linhas, descodificação | `labs/media/lab03/` |
+| `rdf.py` | radiogoniometria: um quadro e o seu diagrama em oito, quadros cruzados, frente ou trás, ecrã de Watson-Watt, os quadros de Todmorden | nenhum |
 | `style.py` | paleta de cores das figuras originais, espetrograma, gravação | |
 
 As figuras com texto existem em dois ficheiros, `_en` e `_pt`. Altere os dicionários

@@ -1,26 +1,21 @@
-"""
-VLF-LAB Utility Functions
+"""VLF-LAB utility functions.
 
 This module provides common utility functions for VLF signal analysis,
 including signal processing, visualization, and geographic calculations.
 
-Functions
----------
-- Geographic calculations: distance, azimuth, map plotting
-- Signal processing: spectrogram generation, FFT analysis
-- Visualization: graph setup, custom colormaps
+Functions:
+    - Geographic calculations: distance, azimuth, map plotting
+    - Signal processing: spectrogram generation, FFT analysis
+    - Visualization: graph setup, custom colormaps
 
-Dependencies
-------------
-- numpy, scipy, matplotlib, cartopy, soundfile, tqdm
+Dependencies:
+    - numpy, scipy, matplotlib, cartopy, soundfile, tqdm
 
-Author
-------
-VLF-LAB Project
+Author:
+    VLF-LAB Project
 
-License
--------
-MIT
+License:
+    MIT
 """
 
 import math
@@ -124,31 +119,25 @@ LORAN_CHAINS = {
 
 
 def great_circle_distance(origin, destination, radius=6371.0):
-    """
-    Calculate the great-circle distance between two points on Earth.
+    """Calculate the great-circle distance between two points on Earth.
 
     Uses the spherical law of cosines formula. Assumes a spherical Earth model.
 
-    Parameters
-    ----------
-    origin : tuple of (float, float)
-        (latitude, longitude) of the first point in decimal degrees.
-    destination : tuple of (float, float)
-        (latitude, longitude) of the second point in decimal degrees.
-    radius : float, optional
-        Earth radius in kilometers. Default is 6371 km (mean radius).
+    Args:
+        origin (tuple of (float, float)): (latitude, longitude) of the first point in decimal
+            degrees.
+        destination (tuple of (float, float)): (latitude, longitude) of the second point in decimal
+            degrees.
+        radius (float, optional): Earth radius in kilometers. Default is 6371 km (mean radius).
 
-    Returns
-    -------
-    float
-        Distance between the two points in kilometers.
+    Returns:
+        float: Distance between the two points in kilometers.
 
-    Examples
-    --------
-    >>> lisbon = (38.7223, -9.1393)
-    >>> porto = (41.1579, -8.6291)
-    >>> great_circle_distance(lisbon, porto)
-    274.32
+    Examples:
+        >>> lisbon = (38.7223, -9.1393)
+        >>> porto = (41.1579, -8.6291)
+        >>> great_circle_distance(lisbon, porto)
+        274.30
     """
     lat1, lon1 = origin
     lat2, lon2 = destination
@@ -173,36 +162,29 @@ def great_circle_distance(origin, destination, radius=6371.0):
 
 
 def calculate_azimuth(origin, destination):
-    """
-    Calculate the initial azimuth (bearing) from origin to destination.
+    """Calculate the initial azimuth (bearing) from origin to destination.
 
     Azimuth is the angle clockwise from true north to the great-circle path
     connecting the two points, measured at the origin point.
 
-    Parameters
-    ----------
-    origin : tuple of (float, float)
-        (latitude, longitude) of the starting point in decimal degrees.
-    destination : tuple of (float, float)
-        (latitude, longitude) of the target point in decimal degrees.
+    Args:
+        origin (tuple of (float, float)): (latitude, longitude) of the starting point in decimal
+            degrees.
+        destination (tuple of (float, float)): (latitude, longitude) of the target point in decimal
+            degrees.
 
-    Returns
-    -------
-    float
-        Azimuth in degrees (0-360), where 0° = North, 90° = East,
-        180° = South, 270° = West.
+    Returns:
+        float: Azimuth in degrees (0-360), where 0° = North, 90° = East, 180° = South, 270° = West.
 
-    Notes
-    -----
-    Uses the atan2 formula for azimuth calculation on a sphere.
-    The result is normalized to [0, 360) degrees.
+    Notes:
+        Uses the atan2 formula for azimuth calculation on a sphere.
+        The result is normalized to [0, 360) degrees.
 
-    Examples
-    --------
-    >>> lisbon = (38.7223, -9.1393)
-    >>> porto = (41.1579, -8.6291)
-    >>> calculate_azimuth(lisbon, porto)
-    350.2  # Approximately North-Northwest
+    Examples:
+        >>> lisbon = (38.7223, -9.1393)
+        >>> porto = (41.1579, -8.6291)
+        >>> calculate_azimuth(lisbon, porto)
+        8.96  # Slightly east of north
     """
     lat1, lon1 = origin
     lat2, lon2 = destination
@@ -232,22 +214,16 @@ def calculate_azimuth(origin, destination):
 
 
 def distance_map(point, lat, lon, radius=6371.0):
-    """
-    Great-circle distance from one point to every point of a grid.
+    """Great-circle distance from one point to every point of a grid.
 
-    Parameters
-    ----------
-    point : tuple of (float, float)
-        (latitude, longitude) in decimal degrees.
-    lat, lon : numpy.ndarray
-        Latitudes and longitudes of the grid in decimal degrees, same shape.
-    radius : float, optional
-        Earth radius in kilometers. Default is 6371 km.
+    Args:
+        point (tuple of (float, float)): (latitude, longitude) in decimal degrees.
+        lat (numpy.ndarray): Latitudes of the grid in decimal degrees.
+        lon (numpy.ndarray): Longitudes of the grid in decimal degrees, same shape as ``lat``.
+        radius (float, optional): Earth radius in kilometers. Default is 6371 km.
 
-    Returns
-    -------
-    numpy.ndarray
-        Distances in kilometers, with the shape of ``lat``.
+    Returns:
+        numpy.ndarray: Distances in kilometers, with the shape of ``lat``.
     """
     lat1, lon1 = np.radians(point)
     lat2, lon2 = np.radians(lat), np.radians(lon)
@@ -256,31 +232,25 @@ def distance_map(point, lat, lon, radius=6371.0):
 
 
 def plot_transmitter_map(transmitter_dict, extent=None, figsize=(12, 8)):
-    """
-    Plot VLF/LF transmitter locations on a world map.
+    """Plot VLF/LF transmitter locations on a world map.
 
     Creates a Cartopy map with transmitter positions marked and labeled.
 
-    Parameters
-    ----------
-    transmitter_dict : dict
-        Dictionary mapping transmitter names/callsigns to (latitude, longitude) tuples.
-        Example: {'DHO38': (53.083, 7.617), 'SAQ': (57.113, 12.397)}
-    extent : list of [min_lon, max_lon, min_lat, max_lat], optional
-        Map extent in PlateCarree coordinates. Default covers Europe/North Atlantic.
-    figsize : tuple, optional
-        Figure size in inches (width, height). Default is (12, 8).
+    Args:
+        transmitter_dict (dict): Dictionary mapping transmitter names/callsigns to (latitude,
+            longitude) tuples.
+            Example: {'DHO38': (53.083, 7.617), 'SAQ': (57.113, 12.397)}
+        extent (list of [min_lon, max_lon, min_lat, max_lat], optional): Map extent in PlateCarree
+            coordinates. Default covers Europe/North Atlantic.
+        figsize (tuple, optional): Figure size in inches (width, height). Default is (12, 8).
 
-    Returns
-    -------
-    matplotlib.figure.Figure
-        The created figure object.
+    Returns:
+        matplotlib.figure.Figure: The created figure object.
 
-    Examples
-    --------
-    >>> transmitters = {'SAQ': (57.113, 12.397), 'DHO38': (53.083, 7.617)}
-    >>> fig = plot_transmitter_map(transmitters)
-    >>> plt.show()
+    Examples:
+        >>> transmitters = {'SAQ': (57.113, 12.397), 'DHO38': (53.083, 7.617)}
+        >>> fig = plot_transmitter_map(transmitters)
+        >>> plt.show()
     """
     if extent is None:
         extent = [-20, 30, 30, 75]  # Default: Europe/North Atlantic
@@ -323,33 +293,24 @@ def plot_transmitter_map(transmitter_dict, extent=None, figsize=(12, 8)):
 
 
 def plot_great_circle_path(origin, destination, names=None, extent=None, figsize=(12, 8)):
-    """
-    Plot the great-circle path between two points on a map.
+    """Plot the great-circle path between two points on a map.
 
-    Parameters
-    ----------
-    origin : tuple of (float, float)
-        (latitude, longitude) of the starting point.
-    destination : tuple of (float, float)
-        (latitude, longitude) of the ending point.
-    names : list of str, optional
-        Labels for the two points. Default is ['Point 1', 'Point 2'].
-    extent : list of [min_lon, max_lon, min_lat, max_lat], optional
-        Map extent in PlateCarree coordinates.
-    figsize : tuple, optional
-        Figure size in inches (width, height). Default is (12, 8).
+    Args:
+        origin (tuple of (float, float)): (latitude, longitude) of the starting point.
+        destination (tuple of (float, float)): (latitude, longitude) of the ending point.
+        names (list of str, optional): Labels for the two points. Default is ['Point 1', 'Point 2'].
+        extent (list of [min_lon, max_lon, min_lat, max_lat], optional): Map extent in PlateCarree
+            coordinates.
+        figsize (tuple, optional): Figure size in inches (width, height). Default is (12, 8).
 
-    Returns
-    -------
-    matplotlib.figure.Figure
-        The created figure object.
+    Returns:
+        matplotlib.figure.Figure: The created figure object.
 
-    Examples
-    --------
-    >>> saq = (57.113, 12.397)
-    >>> viseu = (40.658, -7.912)
-    >>> fig = plot_great_circle_path(saq, viseu, names=['SAQ', 'Viseu'])
-    >>> plt.show()
+    Examples:
+        >>> saq = (57.113, 12.397)
+        >>> viseu = (40.658, -7.912)
+        >>> fig = plot_great_circle_path(saq, viseu, names=['SAQ', 'Viseu'])
+        >>> plt.show()
     """
     if names is None:
         names = ["Point 1", "Point 2"]
@@ -411,31 +372,22 @@ def plot_great_circle_path(origin, destination, names=None, extent=None, figsize
 
 
 def setup_plot(title="", xlabel="", ylabel="", ylim=None, figsize=None):
-    """
-    Create a standardized plot with common formatting.
+    """Create a standardized plot with common formatting.
 
-    Parameters
-    ----------
-    title : str, optional
-        Plot title. Default is empty string.
-    xlabel : str, optional
-        X-axis label. Default is empty string.
-    ylabel : str, optional
-        Y-axis label. Default is empty string.
-    ylim : float, optional
-        Symmetric y-axis limits [-ylim, ylim]. Default is None (auto).
-    figsize : tuple, optional
-        Figure size in inches (width, height). Default is None (matplotlib default).
+    Args:
+        title (str, optional): Plot title. Default is empty string.
+        xlabel (str, optional): X-axis label. Default is empty string.
+        ylabel (str, optional): Y-axis label. Default is empty string.
+        ylim (float, optional): Symmetric y-axis limits [-ylim, ylim]. Default is None (auto).
+        figsize (tuple, optional): Figure size in inches (width, height). Default is None
+            (matplotlib default).
 
-    Returns
-    -------
-    matplotlib.axes.Axes
-        The created axes object for further plotting.
+    Returns:
+        matplotlib.axes.Axes: The created axes object for further plotting.
 
-    Examples
-    --------
-    >>> ax = setup_plot('Signal', 'Time (s)', 'Amplitude', ylim=1.5, figsize=(12, 6))
-    >>> ax.plot(time, signal)
+    Examples:
+        >>> ax = setup_plot('Signal', 'Time (s)', 'Amplitude', ylim=1.5, figsize=(12, 6))
+        >>> ax.plot(time, signal)
     """
     fig = plt.figure()
     if figsize is not None:
@@ -451,19 +403,17 @@ def setup_plot(title="", xlabel="", ylabel="", ylim=None, figsize=None):
 
 
 def alias_frequency(freq, sample_rate):
-    """
-    Frequency that a sampled sine wave appears to have.
+    """Frequency that a sampled sine wave appears to have.
 
     A wave of frequency ``freq`` sampled ``sample_rate`` times per second gives the
     same samples as a wave whose frequency is ``freq`` minus the nearest multiple of
     ``sample_rate``. The result is between 0 and half of ``sample_rate``.
 
-    Examples
-    --------
-    >>> alias_frequency(8, 6)
-    2
-    >>> alias_frequency(3, 8)
-    3
+    Examples:
+        >>> alias_frequency(8, 6)
+        2
+        >>> alias_frequency(3, 8)
+        3
     """
     return abs(freq - sample_rate * round(freq / sample_rate))
 
@@ -485,22 +435,16 @@ SAMPLING_TEXT = {
 
 
 def plot_sampling(freq=3, sample_rate=8, amplitude=2.0, lang="en"):
-    """
-    Draw one second of a sine wave, its samples, and the wave the samples suggest.
+    """Draw one second of a sine wave, its samples, and the wave the samples suggest.
 
     Meant for an ``ipywidgets.interactive`` slider: when ``freq`` goes above half of
     ``sample_rate`` the dashed line no longer follows the original wave (aliasing).
 
-    Parameters
-    ----------
-    freq : float
-        Frequency of the wave in hertz.
-    sample_rate : int
-        Samples per second.
-    amplitude : float, optional
-        Amplitude of the wave.
-    lang : {"en", "pt"}, optional
-        Language of the labels.
+    Args:
+        freq (float): Frequency of the wave in hertz.
+        sample_rate (int): Samples per second.
+        amplitude (float, optional): Amplitude of the wave.
+        lang ({"en", "pt"}, optional): Language of the labels.
     """
     text = SAMPLING_TEXT[lang]
     t = np.linspace(0, 1, 2000, endpoint=False)
@@ -553,59 +497,41 @@ PLOT_TEXT = {
 
 
 def sine_wave(freq, duration, sample_rate, amplitude=1.0, phase=0.0):
-    """
-    Samples of a sine wave ``amplitude * sin(2 pi freq t + phase)``.
+    """Samples of a sine wave ``amplitude * sin(2 pi freq t + phase)``.
 
-    Parameters
-    ----------
-    freq : float
-        Frequency in hertz.
-    duration : float
-        Length in seconds.
-    sample_rate : float
-        Samples per second.
-    amplitude : float, optional
-        Amplitude of the wave.
-    phase : float, optional
-        Phase constant in radians.
+    Args:
+        freq (float): Frequency in hertz.
+        duration (float): Length in seconds.
+        sample_rate (float): Samples per second.
+        amplitude (float, optional): Amplitude of the wave.
+        phase (float, optional): Phase constant in radians.
 
-    Returns
-    -------
-    t, wave : numpy.ndarray
-        Sample times in seconds and the wave at those times.
+    Returns:
+        tuple of numpy.ndarray: ``(t, wave)``, sample times in seconds and the wave at those times.
 
-    Examples
-    --------
-    >>> t, wave = sine_wave(3, 1, 8, amplitude=2)
-    >>> len(t)
-    8
+    Examples:
+        >>> t, wave = sine_wave(3, 1, 8, amplitude=2)
+        >>> len(t)
+        8
     """
     t = np.linspace(0, duration, int(duration * sample_rate), endpoint=False)
     return t, amplitude * np.sin(2 * np.pi * freq * t + phase)
 
 
 def plot_waveform(signal, sample_rate, title="", tmin=None, tmax=None, lang="en", figsize=(12, 6)):
-    """
-    Draw a signal against time, optionally only between ``tmin`` and ``tmax`` seconds.
+    """Draw a signal against time, optionally only between ``tmin`` and ``tmax`` seconds.
 
-    Parameters
-    ----------
-    signal : array-like
-        Samples.
-    sample_rate : float
-        Samples per second.
-    title : str, optional
-        Figure title.
-    tmin, tmax : float, optional
-        Time window in seconds. Default: the whole signal.
-    lang : {"en", "pt"}, optional
-        Language of the axis labels.
-    figsize : tuple, optional
-        Figure size in inches.
+    Args:
+        signal (array-like): Samples.
+        sample_rate (float): Samples per second.
+        title (str, optional): Figure title.
+        tmin (float, optional): Start of the time window in seconds. Default: start of the signal.
+        tmax (float, optional): End of the time window in seconds. Default: end of the signal.
+        lang ({"en", "pt"}, optional): Language of the axis labels.
+        figsize (tuple, optional): Figure size in inches.
 
-    Returns
-    -------
-    matplotlib.axes.Axes
+    Returns:
+        matplotlib.axes.Axes: The axes with the plot.
     """
     text = PLOT_TEXT[lang]
     signal = np.asarray(signal)
@@ -619,23 +545,18 @@ def plot_waveform(signal, sample_rate, title="", tmin=None, tmax=None, lang="en"
 
 
 def amplitude_spectrum(signal, sample_rate):
-    """
-    Frequencies and amplitudes of a signal, from its Fourier transform.
+    """Frequencies and amplitudes of a signal, from its Fourier transform.
 
     The magnitude of ``numpy.fft.rfft`` is divided by the number of frequencies,
     ``N // 2 + 1``, as in Lab01 and Lab02.
 
-    Parameters
-    ----------
-    signal : array-like
-        Samples.
-    sample_rate : float
-        Samples per second.
+    Args:
+        signal (array-like): Samples.
+        sample_rate (float): Samples per second.
 
-    Returns
-    -------
-    freqs, amplitudes : numpy.ndarray
-        Frequencies from 0 to ``sample_rate / 2`` and their amplitudes.
+    Returns:
+        tuple of numpy.ndarray: ``(freqs, amplitudes)``, frequencies from 0 to ``sample_rate / 2``
+            and their amplitudes.
     """
     signal = np.asarray(signal)
     amplitudes = np.abs(np.fft.rfft(signal)) / (len(signal) // 2 + 1)
@@ -644,28 +565,20 @@ def amplitude_spectrum(signal, sample_rate):
 
 
 def plot_spectrum(signal, sample_rate, title="FFT", db=False, lang="en", figsize=(12, 6)):
-    """
-    Draw the amplitude spectrum of a signal, in linear scale or in decibels.
+    """Draw the amplitude spectrum of a signal, in linear scale or in decibels.
 
-    Parameters
-    ----------
-    signal : array-like
-        Samples.
-    sample_rate : float
-        Samples per second.
-    title : str, optional
-        Figure title.
-    db : bool, optional
-        If True, draw ``20 log10(amplitude)``; a tiny constant avoids ``log10(0)``.
-    lang : {"en", "pt"}, optional
-        Language of the axis labels.
-    figsize : tuple, optional
-        Figure size in inches.
+    Args:
+        signal (array-like): Samples.
+        sample_rate (float): Samples per second.
+        title (str, optional): Figure title.
+        db (bool, optional): If True, draw ``20 log10(amplitude)``; a tiny constant avoids
+            ``log10(0)``.
+        lang ({"en", "pt"}, optional): Language of the axis labels.
+        figsize (tuple, optional): Figure size in inches.
 
-    Returns
-    -------
-    freqs, amplitudes : numpy.ndarray
-        The plotted values (in dB if ``db`` is True).
+    Returns:
+        tuple of numpy.ndarray: ``(freqs, amplitudes)``, the plotted values (in dB if ``db`` is
+            True).
     """
     text = PLOT_TEXT[lang]
     freqs, amplitudes = amplitude_spectrum(signal, sample_rate)
@@ -681,32 +594,21 @@ def plot_spectrum(signal, sample_rate, title="FFT", db=False, lang="en", figsize
 def plot_specgram(
     signal, sample_rate, nfft=256, noverlap=None, title=None, lang="en", figsize=(12, 6), **kwargs
 ):
-    """
-    Draw a spectrogram with ``matplotlib.pyplot.specgram`` in linear scale.
+    """Draw a spectrogram with ``matplotlib.pyplot.specgram`` in linear scale.
 
-    Parameters
-    ----------
-    signal : array-like
-        Samples.
-    sample_rate : float
-        Samples per second.
-    nfft : int, optional
-        Samples per window.
-    noverlap : int, optional
-        Samples shared by consecutive windows. Default: matplotlib's (``nfft // 2``).
-    title : str, optional
-        Figure title. Default: "Spectrogram" in the chosen language.
-    lang : {"en", "pt"}, optional
-        Language of the labels.
-    figsize : tuple, optional
-        Figure size in inches.
-    **kwargs
-        Passed to ``plt.specgram`` (for example ``scale="dB"`` or ``mode="magnitude"``).
+    Args:
+        signal (array-like): Samples.
+        sample_rate (float): Samples per second.
+        nfft (int, optional): Samples per window.
+        noverlap (int, optional): Samples shared by consecutive windows. Default: matplotlib's
+            (``nfft // 2``).
+        title (str, optional): Figure title. Default: "Spectrogram" in the chosen language.
+        lang ({"en", "pt"}, optional): Language of the labels.
+        figsize (tuple, optional): Figure size in inches.
+        **kwargs: Passed to ``plt.specgram`` (for example ``scale="dB"`` or ``mode="magnitude"``).
 
-    Returns
-    -------
-    spec, freqs, times, image
-        As returned by ``plt.specgram``.
+    Returns:
+        tuple: ``(spec, freqs, times, image)``, as returned by ``plt.specgram``.
     """
     text = PLOT_TEXT[lang]
     setup_plot(
@@ -725,21 +627,17 @@ def plot_specgram(
 def plot_signal_and_spectrogram(
     signal, sample_rate, spec, freqs, times, lang="en", freq_step=10, time_step=10
 ):
-    """
-    Draw a signal (top) and its spectrogram as an image (bottom), on the same time axis.
+    """Draw a signal (top) and its spectrogram as an image (bottom), on the same time axis.
 
-    Parameters
-    ----------
-    signal : array-like
-        Samples.
-    sample_rate : float
-        Samples per second.
-    spec, freqs, times : numpy.ndarray
-        Spectrogram values (frequency x time), as returned by ``plot_specgram``.
-    lang : {"en", "pt"}, optional
-        Language of the labels.
-    freq_step, time_step : int, optional
-        Put a tick on every ``freq_step``-th frequency and ``time_step``-th time.
+    Args:
+        signal (array-like): Samples.
+        sample_rate (float): Samples per second.
+        spec (numpy.ndarray): Spectrogram values (frequency x time), from ``plot_specgram``.
+        freqs (numpy.ndarray): Frequencies of ``spec``, from ``plot_specgram``.
+        times (numpy.ndarray): Times of ``spec``, from ``plot_specgram``.
+        lang ({"en", "pt"}, optional): Language of the labels.
+        freq_step (int, optional): Put a tick on every ``freq_step``-th frequency.
+        time_step (int, optional): Put a tick on every ``time_step``-th time.
     """
     text = PLOT_TEXT[lang]
     fig = plt.figure(figsize=(12, 8))
@@ -765,19 +663,15 @@ def plot_signal_and_spectrogram(
 
 
 def plot_spectrum_and_waterfall(spec_db, freqs, times, lang="en", freq_step=50, time_step=100):
-    """
-    Draw the mean spectrum (top) and a waterfall, time going up (bottom).
+    """Draw the mean spectrum (top) and a waterfall, time going up (bottom).
 
-    Parameters
-    ----------
-    spec_db : numpy.ndarray
-        Spectrogram in decibels (frequency x time).
-    freqs, times : numpy.ndarray
-        Frequencies and times of ``spec_db``.
-    lang : {"en", "pt"}, optional
-        Language of the labels.
-    freq_step, time_step : int, optional
-        Put a tick on every ``freq_step``-th frequency and ``time_step``-th time.
+    Args:
+        spec_db (numpy.ndarray): Spectrogram in decibels (frequency x time).
+        freqs (numpy.ndarray): Frequencies of ``spec_db``.
+        times (numpy.ndarray): Times of ``spec_db``.
+        lang ({"en", "pt"}, optional): Language of the labels.
+        freq_step (int, optional): Put a tick on every ``freq_step``-th frequency.
+        time_step (int, optional): Put a tick on every ``time_step``-th time.
     """
     text = PLOT_TEXT[lang]
     fig = plt.figure(figsize=(12, 8))
@@ -802,21 +696,17 @@ def plot_spectrum_and_waterfall(spec_db, freqs, times, lang="en", freq_step=50, 
 
 
 def colormap_vlf_standard():
-    """
-    Create the standard VLF-LAB colormap for spectrograms.
+    """Create the standard VLF-LAB colormap for spectrograms.
 
     A custom colormap optimized for VLF spectrogram visualization,
     transitioning from white through blue to red.
 
-    Returns
-    -------
-    matplotlib.colors.LinearSegmentedColormap
-        The custom colormap object.
+    Returns:
+        matplotlib.colors.LinearSegmentedColormap: The custom colormap object.
 
-    Examples
-    --------
-    >>> cmap = colormap_vlf_standard()
-    >>> plt.imshow(data, cmap=cmap)
+    Examples:
+        >>> cmap = colormap_vlf_standard()
+        >>> plt.imshow(data, cmap=cmap)
     """
     cdict = {
         "red": (
@@ -845,16 +735,13 @@ def colormap_vlf_standard():
 
 
 def colormap_vlf_high_res():
-    """
-    Create the high-resolution VLF-LAB colormap for detailed spectrograms.
+    """Create the high-resolution VLF-LAB colormap for detailed spectrograms.
 
     Similar to the standard colormap but with sharper transitions
     for high-resolution waterfall displays.
 
-    Returns
-    -------
-    matplotlib.colors.LinearSegmentedColormap
-        The custom colormap object.
+    Returns:
+        matplotlib.colors.LinearSegmentedColormap: The custom colormap object.
     """
     cdict = {
         "red": (
@@ -890,41 +777,29 @@ def colormap_vlf_high_res():
 def compute_spectrogram(
     data, sample_rate, nfft=16384, overlap=0.5, fmin=12000, fmax=30000, window="hamming"
 ):
-    """
-    Compute spectrogram of a signal using overlapped FFT segments.
+    """Compute spectrogram of a signal using overlapped FFT segments.
 
     This is a low-level function that computes the spectrogram matrix
     without plotting. Use `plot_spectrogram()` for visualization.
 
-    Parameters
-    ----------
-    data : numpy.ndarray
-        1D array containing the time-domain signal samples.
-    sample_rate : float
-        Sampling rate in Hz.
-    nfft : int, optional
-        Number of FFT points (window size). Default is 16384.
-    overlap : float, optional
-        Overlap fraction between consecutive windows (0 to 1). Default is 0.5.
-    fmin : float, optional
-        Minimum frequency to include in output (Hz). Default is 12000.
-    fmax : float, optional
-        Maximum frequency to include in output (Hz). Default is 30000.
-    window : str or array, optional
-        Window function. Default is 'hamming'.
+    Args:
+        data (numpy.ndarray): 1D array containing the time-domain signal samples.
+        sample_rate (float): Sampling rate in Hz.
+        nfft (int, optional): Number of FFT points (window size). Default is 16384.
+        overlap (float, optional): Overlap fraction between consecutive windows (0 to 1). Default is
+            0.5.
+        fmin (float, optional): Minimum frequency to include in output (Hz). Default is 12000.
+        fmax (float, optional): Maximum frequency to include in output (Hz). Default is 30000.
+        window (str or array, optional): Window function. Default is 'hamming'.
 
-    Returns
-    -------
-    tuple
-        (frequencies, times, spectrogram) where:
-        - frequencies: 1D array of frequency bin centers (Hz)
-        - times: 1D array of time bin centers (seconds)
-        - spectrogram: 2D array of shape (n_freq, n_time) in dB
+    Returns:
+        tuple: (frequencies, times, spectrogram) where:
+            - frequencies: 1D array of frequency bin centers (kHz)
+            - times: 1D array of times (minutes), from the end of the signal to the start
+            - spectrogram: 2D array of shape (n_freq, n_time) in dB
 
-    Notes
-    -----
-    The spectrogram is returned in dB scale (20*log10 of magnitude).
-    The time axis is in minutes for VLF convention.
+    Notes:
+        The spectrogram is returned in dB scale (20*log10 of magnitude).
     """
     Fs = float(sample_rate)
     nperseg = nfft
@@ -989,43 +864,30 @@ def plot_spectrogram(
     filename="spectrogram",
     figsize=(14, 6),
 ):
-    """
-    Plot a VLF spectrogram (waterfall display) with average spectrum.
+    """Plot a VLF spectrogram (waterfall display) with average spectrum.
 
     Creates a two-panel figure: top panel shows average spectrum,
     bottom panel shows time-frequency waterfall.
 
-    Parameters
-    ----------
-    data : numpy.ndarray
-        1D array containing the time-domain signal samples.
-    sample_rate : float
-        Sampling rate in Hz.
-    nfft : int, optional
-        FFT size. Default is 16384.
-    overlap : float, optional
-        Window overlap fraction. Default is 0.5.
-    fmin : float, optional
-        Minimum frequency in Hz. Default is 12000.
-    fmax : float, optional
-        Maximum frequency in Hz. Default is 30000.
-    save : bool, optional
-        If True, save figure to file. Default is False.
-    filename : str, optional
-        Base filename for saved figure (without extension). Default is 'spectrogram'.
-    figsize : tuple, optional
-        Figure size in inches. Default is (14, 6).
+    Args:
+        data (numpy.ndarray): 1D array containing the time-domain signal samples.
+        sample_rate (float): Sampling rate in Hz.
+        nfft (int, optional): FFT size. Default is 16384.
+        overlap (float, optional): Window overlap fraction. Default is 0.5.
+        fmin (float, optional): Minimum frequency in Hz. Default is 12000.
+        fmax (float, optional): Maximum frequency in Hz. Default is 30000.
+        save (bool, optional): If True, save figure to file. Default is False.
+        filename (str, optional): Base filename for saved figure (without extension). Default is
+            'spectrogram'.
+        figsize (tuple, optional): Figure size in inches. Default is (14, 6).
 
-    Returns
-    -------
-    matplotlib.figure.Figure
-        The created figure object.
+    Returns:
+        matplotlib.figure.Figure: The created figure object.
 
-    Examples
-    --------
-    >>> signal, sr = sf.read('recording.wav')
-    >>> fig = plot_spectrogram(signal, sr, fmin=16000, fmax=22000)
-    >>> plt.show()
+    Examples:
+        >>> signal, sr = sf.read('recording.wav')
+        >>> fig = plot_spectrogram(signal, sr, fmin=16000, fmax=22000)
+        >>> plt.show()
     """
     # Compute spectrogram
     freqs, times, spec = compute_spectrogram(data, sample_rate, nfft, overlap, fmin, fmax)
@@ -1080,48 +942,33 @@ def plot_spectrogram_highres(
     filename="spectrogram_hires",
     figsize=(14, 6),
 ):
-    """
-    Plot a high-resolution VLF spectrogram for narrowband analysis.
+    """Plot a high-resolution VLF spectrogram for narrowband analysis.
 
     Optimized for detailed examination of specific frequency/time regions
     (e.g., Morse code decoding, narrowband transmitter analysis).
 
-    Parameters
-    ----------
-    data : numpy.ndarray
-        1D array containing the time-domain signal samples.
-    sample_rate : float
-        Sampling rate in Hz.
-    nfft : int, optional
-        FFT size. Default is 16384.
-    overlap : float, optional
-        Window overlap fraction. Default is 0.9 (high overlap for time resolution).
-    fmin : float, optional
-        Minimum frequency in Hz. Default is 17000.
-    fmax : float, optional
-        Maximum frequency in Hz. Default is 18600.
-    tmin : float, optional
-        Minimum time in minutes. Default is 0.
-    tmax : float, optional
-        Maximum time in minutes. Default is 1.
-    save : bool, optional
-        If True, save figure to file. Default is False.
-    filename : str, optional
-        Base filename for saved figure. Default is 'spectrogram_hires'.
-    figsize : tuple, optional
-        Figure size in inches. Default is (14, 6).
+    Args:
+        data (numpy.ndarray): 1D array containing the time-domain signal samples.
+        sample_rate (float): Sampling rate in Hz.
+        nfft (int, optional): FFT size. Default is 16384.
+        overlap (float, optional): Window overlap fraction. Default is 0.9 (high overlap for time
+            resolution).
+        fmin (float, optional): Minimum frequency in Hz. Default is 17000.
+        fmax (float, optional): Maximum frequency in Hz. Default is 18600.
+        tmin (float, optional): Minimum time in minutes. Default is 0.
+        tmax (float, optional): Maximum time in minutes. Default is 1.
+        save (bool, optional): If True, save figure to file. Default is False.
+        filename (str, optional): Base filename for saved figure. Default is 'spectrogram_hires'.
+        figsize (tuple, optional): Figure size in inches. Default is (14, 6).
 
-    Returns
-    -------
-    matplotlib.figure.Figure
-        The created figure object.
+    Returns:
+        matplotlib.figure.Figure: The created figure object.
 
-    Examples
-    --------
-    >>> signal, sr = sf.read('SAQ_recording.wav')
-    >>> fig = plot_spectrogram_highres(signal, sr, fmin=17000, fmax=17400,
-    ...                                 tmin=0.5, tmax=0.9)
-    >>> plt.show()
+    Examples:
+        >>> signal, sr = sf.read('SAQ_recording.wav')
+        >>> fig = plot_spectrogram_highres(signal, sr, fmin=17000, fmax=17400,
+        ...                                 tmin=0.5, tmax=0.9)
+        >>> plt.show()
     """
     Fs = float(sample_rate)
     nperseg = nfft
@@ -1192,39 +1039,32 @@ def plot_spectrogram_highres(
 
 
 def decode_msf_bitstream(bit_a, bit_b):
-    """
-    Decode MSF 60 kHz time code bitstream.
+    """Decode MSF 60 kHz time code bitstream.
 
     MSF uses on-off carrier modulation with two bits per second (A and B slots).
     Logic: carrier ON = 0, carrier OFF = 1.
 
-    Parameters
-    ----------
-    bit_a : array-like of int
-        60 bits for A slot (seconds 00-59). bit_a[0] and bit_a[59] are minute markers.
-    bit_b : array-like of int
-        60 bits for B slot (seconds 00-59).
+    Args:
+        bit_a (array-like of int): 60 bits for A slot (seconds 00-59). bit_a[0] and bit_a[59] are
+            minute markers.
+        bit_b (array-like of int): 60 bits for B slot (seconds 00-59).
 
-    Returns
-    -------
-    dict
-        Decoded time information with keys:
-        - 'datetime': (year, month, day, hour, minute) in UK civil time
-        - 'weekday': 0=Sunday .. 6=Saturday
-        - 'dut1_ms': DUT1 in milliseconds (UT1 - UTC)
-        - 'parity': dict with odd parity check results
-        - 'dst_warning': bool, DST change imminent
-        - 'dst_active': bool, summer time in effect
-        - 'minute_id_ok': bool, minute identifier (01111110) verified
+    Returns:
+        dict: Decoded time information with keys:
+            - 'datetime': (year, month, day, hour, minute) in UK civil time
+            - 'weekday': 0=Sunday .. 6=Saturday
+            - 'dut1_ms': DUT1 in milliseconds (UT1 - UTC)
+            - 'parity': dict with odd parity check results
+            - 'dst_warning': bool, DST change imminent
+            - 'dst_active': bool, summer time in effect
+            - 'minute_id_ok': bool, minute identifier (01111110) verified
 
-    Notes
-    -----
-    The time code refers to the minute *following* the transmission minute.
-    Source: NPL CTM001 MSF 60 kHz Time and Date Code (2019) [^npl-msf-spec].
+    Notes:
+        The time code refers to the minute *following* the transmission minute.
+        Source: NPL CTM001 MSF 60 kHz Time and Date Code (2019) [^npl-msf-spec].
 
-    References
-    ----------
-    [^npl-msf-spec]: https://www.npl.co.uk/getattachment/2afd4c3b-fc8d-486c-b2b9-fc9a5a66394c/msf-time-date-code-2019.pdf
+    References:
+        [^npl-msf-spec]: https://www.npl.co.uk/getattachment/2afd4c3b-fc8d-486c-b2b9-fc9a5a66394c/msf-time-date-code-2019.pdf
     """
     bit_a = np.asarray(bit_a, dtype=int)
     bit_b = np.asarray(bit_b, dtype=int)
@@ -1300,39 +1140,33 @@ def decode_msf_bitstream(bit_a, bit_b):
 
 
 def decode_dcf77_bitstream(bits):
-    """
-    Decode DCF77 77.5 kHz time code bitstream.
+    """Decode DCF77 77.5 kHz time code bitstream.
 
     DCF77 uses AM with carrier reduced to ~15% for 0.1s (logic 0) or 0.2s (logic 1).
     One bit per second. Second 59 has no pulse (sync marker).
 
-    Parameters
-    ----------
-    bits : array-like of int or None
-        60 elements for seconds 00-59. bits[59] should be None (no pulse).
-        Values: 0 or 1 for seconds 0-58.
+    Args:
+        bits (array-like of int or None): 60 elements for seconds 00-59. bits[59] should be None (no
+            pulse).
+            Values: 0 or 1 for seconds 0-58.
 
-    Returns
-    -------
-    dict
-        Decoded time information with keys:
-        - 'datetime': (year, month, day, hour, minute) in CET/CEST
-        - 'weekday': 1=Monday .. 7=Sunday (ISO 8601)
-        - 'utc_offset_hours': 1 (CET) or 2 (CEST)
-        - 'dst_announce': bool, DST change announced
-        - 'leap_announce': bool, leap second announced
-        - 'reserve_antenna': bool
-        - 'parity': dict with even parity check results
-        - 'sync_received': bool
+    Returns:
+        dict: Decoded time information with keys:
+            - 'datetime': (year, month, day, hour, minute) in CET/CEST
+            - 'weekday': 1=Monday .. 7=Sunday (ISO 8601)
+            - 'utc_offset_hours': 1 (CET) or 2 (CEST)
+            - 'dst_announce': bool, DST change announced
+            - 'leap_announce': bool, leap second announced
+            - 'reserve_antenna': bool
+            - 'parity': dict with even parity check results
+            - 'sync_received': bool
 
-    Notes
-    -----
-    The time code refers to the minute *following* the transmission minute.
-    Year is two digits (2000+). Source: PTB DCF77 specification [^ptb-dcf77-code].
+    Notes:
+        The time code refers to the minute *following* the transmission minute.
+        Year is two digits (2000+). Source: PTB DCF77 specification [^ptb-dcf77-code].
 
-    References
-    ----------
-    [^ptb-dcf77-code]: https://www.ptb.de/cms/en/ptb/fachabteilungen/abt4/fb-44/ag-442/dissemination-of-legal-time/dcf77/dcf77-time-code/
+    References:
+        [^ptb-dcf77-code]: https://www.ptb.de/cms/en/ptb/fachabteilungen/abt4/fb-44/ag-442/dissemination-of-legal-time/dcf77/dcf77-time-code/
     """
     bits = np.asarray([b if b is not None else -1 for b in bits], dtype=int)
 
@@ -1398,29 +1232,20 @@ def decode_dcf77_bitstream(bits):
 
 
 def carrier_envelope(signal, sample_rate, carrier, bandwidth=40.0, rate=1000):
-    """
-    Amplitude of one carrier over time.
+    """Amplitude of one carrier over time.
 
     The signal is multiplied by a complex wave at the carrier frequency, which
     moves the carrier to 0 Hz, and then low-pass filtered.
 
-    Parameters
-    ----------
-    signal : array-like
-        Recording samples.
-    sample_rate : int
-        Sampling rate in Hz.
-    carrier : float
-        Carrier frequency in Hz.
-    bandwidth : float, optional
-        Low-pass cut-off in Hz.
-    rate : int, optional
-        Sampling rate of the returned envelope in Hz.
+    Args:
+        signal (array-like): Recording samples.
+        sample_rate (int): Sampling rate in Hz.
+        carrier (float): Carrier frequency in Hz.
+        bandwidth (float, optional): Low-pass cut-off in Hz.
+        rate (int, optional): Sampling rate of the returned envelope in Hz.
 
-    Returns
-    -------
-    numpy.ndarray
-        Envelope sampled at ``rate``.
+    Returns:
+        numpy.ndarray: Envelope sampled at ``rate``.
     """
     signal = np.asarray(signal, dtype=float)
     mixed = signal * np.exp(-2j * np.pi * carrier * np.arange(len(signal)) / sample_rate)
@@ -1451,22 +1276,15 @@ def _slot(low, start, begin_ms, end_ms, rate):
 
 
 def extract_msf_bits_from_envelope(envelope, sample_rate=1000, threshold=None):
-    """
-    Extract the MSF A and B bits of every complete minute.
+    """Extract the MSF A and B bits of every complete minute.
 
-    Parameters
-    ----------
-    envelope : array-like
-        Carrier envelope, for example from ``carrier_envelope``.
-    sample_rate : int, optional
-        Sampling rate of the envelope in Hz.
-    threshold : float, optional
-        Carrier detection threshold. Estimated from the data if None.
+    Args:
+        envelope (array-like): Carrier envelope, for example from ``carrier_envelope``.
+        sample_rate (int, optional): Sampling rate of the envelope in Hz.
+        threshold (float, optional): Carrier detection threshold. Estimated from the data if None.
 
-    Returns
-    -------
-    list of tuple
-        One ``(start_seconds, bit_a, bit_b)`` per minute, in order.
+    Returns:
+        list of tuple: One ``(start_seconds, bit_a, bit_b)`` per minute, in order.
     """
     low = _carrier_low(np.asarray(envelope), threshold)
     minutes = []
@@ -1484,22 +1302,15 @@ def extract_msf_bits_from_envelope(envelope, sample_rate=1000, threshold=None):
 
 
 def extract_dcf77_bits_from_envelope(envelope, sample_rate=1000, threshold=None):
-    """
-    Extract the DCF77 bits of every complete minute.
+    """Extract the DCF77 bits of every complete minute.
 
-    Parameters
-    ----------
-    envelope : array-like
-        Carrier envelope, for example from ``carrier_envelope``.
-    sample_rate : int, optional
-        Sampling rate of the envelope in Hz.
-    threshold : float, optional
-        Carrier detection threshold. Estimated from the data if None.
+    Args:
+        envelope (array-like): Carrier envelope, for example from ``carrier_envelope``.
+        sample_rate (int, optional): Sampling rate of the envelope in Hz.
+        threshold (float, optional): Carrier detection threshold. Estimated from the data if None.
 
-    Returns
-    -------
-    list of tuple
-        One ``(start_seconds, bits)`` per minute, where ``bits[59]`` is None.
+    Returns:
+        list of tuple: One ``(start_seconds, bits)`` per minute, where ``bits[59]`` is None.
     """
     low = _carrier_low(np.asarray(envelope), threshold)
     starts = [s for s, length in _low_runs(low) if length > 0.05 * sample_rate]
@@ -1529,30 +1340,23 @@ MORSE_CODE = {
 
 
 def fsk_marks(signal, sample_rate, mark, space, bandwidth=20.0, rate=1000):
-    """
-    Key up or key down of a frequency shift keyed (FSK) Morse transmission.
+    """Key up or key down of a frequency shift keyed (FSK) Morse transmission.
 
     In FSK the transmitter never stops: it sends one frequency, ``mark``, while
     the key is down and another, ``space``, while it is up. Comparing the
     amplitude of the two frequencies tells which one is on.
 
-    Parameters
-    ----------
-    signal : array-like
-        Recording samples.
-    sample_rate : int
-        Sampling rate in Hz.
-    mark, space : float
-        The two frequencies in Hz.
-    bandwidth : float, optional
-        Low-pass cut-off of each envelope in Hz; keep it below half the shift.
-    rate : int, optional
-        Sampling rate of the result in Hz.
+    Args:
+        signal (array-like): Recording samples.
+        sample_rate (int): Sampling rate in Hz.
+        mark (float): Frequency sent while the key is down, in Hz.
+        space (float): Frequency sent while the key is up, in Hz.
+        bandwidth (float, optional): Low-pass cut-off of each envelope in Hz; keep it below half the
+            shift.
+        rate (int, optional): Sampling rate of the result in Hz.
 
-    Returns
-    -------
-    numpy.ndarray of bool
-        True while the mark frequency is the stronger one.
+    Returns:
+        numpy.ndarray of bool: True while the mark frequency is the stronger one.
     """
     up = carrier_envelope(signal, sample_rate, mark, bandwidth, rate)
     down = carrier_envelope(signal, sample_rate, space, bandwidth, rate)
@@ -1569,25 +1373,18 @@ def _runs(keyed):
 
 
 def decode_morse(keyed, rate=1000, dot=None):
-    """
-    Turn a key-down/key-up sequence into text.
+    """Turn a key-down/key-up sequence into text.
 
     A dash lasts three dots; the gap is one dot inside a letter, three dots
     between letters and seven dots between words.
 
-    Parameters
-    ----------
-    keyed : array-like of bool
-        True while the key is down, sampled ``rate`` times per second.
-    rate : int, optional
-        Samples per second of ``keyed``.
-    dot : float, optional
-        Length of a dot in seconds. Estimated from the marks when not given.
+    Args:
+        keyed (array-like of bool): True while the key is down, sampled ``rate`` times per second.
+        rate (int, optional): Samples per second of ``keyed``.
+        dot (float, optional): Length of a dot in seconds. Estimated from the marks when not given.
 
-    Returns
-    -------
-    str
-        Decoded words separated by spaces; ``?`` marks a sign that is not Morse.
+    Returns:
+        str: Decoded words separated by spaces; ``?`` marks a sign that is not Morse.
     """
     starts, lengths, values = _runs(keyed)
     seconds = lengths / rate
@@ -1615,32 +1412,24 @@ def decode_morse(keyed, rate=1000, dot=None):
 
 
 def morse_keying(text, wpm=15, rate=1000):
-    """
-    Key-down/key-up sequence of a text in International Morse code.
+    """Key-down/key-up sequence of a text in International Morse code.
 
     Timing follows Recommendation ITU-R M.1677-1: a dash is three dots; the gap is
     one dot inside a letter, three dots between letters and seven dots between words.
     The speed uses the standard word PARIS, 50 dots long, so a dot lasts
     ``60 / (50 * wpm) = 1.2 / wpm`` seconds.
 
-    Parameters
-    ----------
-    text : str
-        Letters, digits and spaces; other characters are skipped.
-    wpm : float, optional
-        Speed in words per minute.
-    rate : int, optional
-        Samples per second of the returned sequence.
+    Args:
+        text (str): Letters, digits and spaces; other characters are skipped.
+        wpm (float, optional): Speed in words per minute.
+        rate (int, optional): Samples per second of the returned sequence.
 
-    Returns
-    -------
-    numpy.ndarray of bool
-        True while the key is down.
+    Returns:
+        numpy.ndarray of bool: True while the key is down.
 
-    Examples
-    --------
-    >>> decode_morse(morse_keying("SOS", wpm=20))
-    'SOS'
+    Examples:
+        >>> decode_morse(morse_keying("SOS", wpm=20))
+        'SOS'
     """
     code = {letter: sign for sign, letter in MORSE_CODE.items()}
     dot = int(round(1.2 / wpm * rate))
@@ -1661,24 +1450,16 @@ def morse_keying(text, wpm=15, rate=1000):
 
 
 def morse_audio(text, wpm=15, pitch=600.0, sample_rate=8000):
-    """
-    Morse code of a text as a tone that switches on and off (on-off keying, like SAQ).
+    """Morse code of a text as a tone that switches on and off (on-off keying, like SAQ).
 
-    Parameters
-    ----------
-    text : str
-        Message to send.
-    wpm : float, optional
-        Speed in words per minute (see ``morse_keying``).
-    pitch : float, optional
-        Frequency of the tone in hertz.
-    sample_rate : int, optional
-        Samples per second.
+    Args:
+        text (str): Message to send.
+        wpm (float, optional): Speed in words per minute (see ``morse_keying``).
+        pitch (float, optional): Frequency of the tone in hertz.
+        sample_rate (int, optional): Samples per second.
 
-    Returns
-    -------
-    numpy.ndarray
-        The sound, between -1 and 1.
+    Returns:
+        numpy.ndarray: The sound, between -1 and 1.
     """
     keyed = morse_keying(text, wpm=wpm, rate=sample_rate)
     t = np.arange(len(keyed)) / sample_rate
@@ -1694,25 +1475,21 @@ def morse_audio(text, wpm=15, pitch=600.0, sample_rate=8000):
 
 
 def loops_to_north_east(h_a, h_b, azimuth_a, azimuth_b):
-    """
-    Turn the signals of two loops with any axes into north and east loop signals.
+    """Turn the signals of two loops with any axes into north and east loop signals.
 
     A small loop whose axis points to azimuth ``u`` receives a wave arriving from
     azimuth ``A`` with strength ``cos(A - u) = cos(A) cos(u) + sin(A) sin(u)``.
     Two loops give two such equations, solved here for the signals of an exact
     north-south loop and an exact east-west loop.
 
-    Parameters
-    ----------
-    h_a, h_b : complex or array of complex
-        Signals (for example FFT bins) of the two loops.
-    azimuth_a, azimuth_b : float
-        Effective azimuth of each loop axis, in degrees.
+    Args:
+        h_a (complex or array of complex): Signal (for example FFT bins) of the first loop.
+        h_b (complex or array of complex): Signal of the second loop.
+        azimuth_a (float): Effective azimuth of the axis of the first loop, in degrees.
+        azimuth_b (float): Effective azimuth of the axis of the second loop, in degrees.
 
-    Returns
-    -------
-    tuple
-        ``(h_ns, h_ew)``, the north-south and east-west loop signals.
+    Returns:
+        tuple: ``(h_ns, h_ew)``, the north-south and east-west loop signals.
     """
     a, b = np.radians(azimuth_a), np.radians(azimuth_b)
     matrix = np.array([[np.cos(a), np.sin(a)], [np.cos(b), np.sin(b)]])
@@ -1723,8 +1500,7 @@ def loops_to_north_east(h_a, h_b, azimuth_a, azimuth_b):
 
 
 def watson_watt_bearing(h_ns, h_ew, e_field=None):
-    """
-    Bearing of a signal received on crossed loops, by the Watson-Watt formula.
+    """Bearing of a signal received on crossed loops, by the Watson-Watt formula.
 
     ``tan(2B) = 2 |Hew| |Hns| cos(delta) / (|Hns|^2 - |Hew|^2)``, where ``delta``
     is the phase between the two loop signals (P. Nicholson, personal
@@ -1732,17 +1508,14 @@ def watson_watt_bearing(h_ns, h_ew, e_field=None):
     With the vertical electric field the ambiguity is removed: the loop signal
     synthesised on bearing ``B`` must be in phase with it, otherwise add 180.
 
-    Parameters
-    ----------
-    h_ns, h_ew : complex or array of complex
-        North-south and east-west loop signals (for example FFT bins).
-    e_field : complex or array of complex, optional
-        Vertical electric field signal at the same frequency.
+    Args:
+        h_ns (complex or array of complex): North-south loop signal (for example FFT bins).
+        h_ew (complex or array of complex): East-west loop signal.
+        e_field (complex or array of complex, optional): Vertical electric field signal at the same
+            frequency.
 
-    Returns
-    -------
-    numpy.ndarray or float
-        Bearing in degrees: 0-180 without ``e_field``, 0-360 with it.
+    Returns:
+        numpy.ndarray or float: Bearing in degrees: 0-180 without ``e_field``, 0-360 with it.
     """
     h_ns, h_ew = np.asarray(h_ns), np.asarray(h_ew)
     delta = np.angle(h_ns * np.conj(h_ew))
@@ -1757,8 +1530,7 @@ def watson_watt_bearing(h_ns, h_ew, e_field=None):
 
 
 def mean_bearing(bearings):
-    """
-    Average of bearings in degrees (0-360), taking care of the jump at 360.
+    """Average of bearings in degrees (0-360), taking care of the jump at 360.
 
     The mean of 350 and 10 degrees is 0, not 180: each bearing is turned into a
     unit arrow, the arrows are added, and the direction of the sum is returned.
@@ -1768,24 +1540,16 @@ def mean_bearing(bearings):
 
 
 def destination_point(origin, bearing, distance, radius=6371.0):
-    """
-    Point reached by travelling from ``origin`` along a great circle.
+    """Point reached by travelling from ``origin`` along a great circle.
 
-    Parameters
-    ----------
-    origin : tuple of (float, float)
-        (latitude, longitude) in decimal degrees.
-    bearing : float
-        Initial azimuth in degrees, clockwise from north.
-    distance : float or array
-        Distance travelled in kilometres.
-    radius : float, optional
-        Earth radius in kilometres.
+    Args:
+        origin (tuple of (float, float)): (latitude, longitude) in decimal degrees.
+        bearing (float): Initial azimuth in degrees, clockwise from north.
+        distance (float or array): Distance travelled in kilometres.
+        radius (float, optional): Earth radius in kilometres.
 
-    Returns
-    -------
-    tuple
-        ``(latitude, longitude)`` in decimal degrees.
+    Returns:
+        tuple: ``(latitude, longitude)`` in decimal degrees.
     """
     lat1, lon1 = np.radians(origin[0]), np.radians(origin[1])
     theta = np.radians(bearing)
@@ -1803,17 +1567,14 @@ def destination_point(origin, bearing, distance, radius=6371.0):
 
 
 def fold_cycles(x, period):
-    """
-    Average a signal over pieces of ``period`` samples.
+    """Average a signal over pieces of ``period`` samples.
 
     What repeats every ``period`` samples adds up in the same place; noise that
     does not repeat partly cancels (by about the square root of the number of
     pieces). The end of the signal that does not fill a whole piece is dropped.
 
-    Returns
-    -------
-    numpy.ndarray
-        One averaged piece, ``period`` samples long.
+    Returns:
+        numpy.ndarray: One averaged piece, ``period`` samples long.
     """
     x = np.asarray(x, dtype=float)
     cycles = len(x) // period
@@ -1821,29 +1582,22 @@ def fold_cycles(x, period):
 
 
 def find_pulse_group(folded, offsets, start=0, length=None, spread=3):
-    """
-    Start of the pulse group that best fits a pattern, in a folded cycle.
+    """Start of the pulse group that best fits a pattern, in a folded cycle.
 
     A Loran-C station sends a group of pulses at fixed offsets (eight pulses 1 ms
     apart; the master adds a ninth 2 ms after the eighth). The score of a start
     is the weakest of the pulses it would contain, so a group only scores high if
     *every* pulse is there: a strong group one pulse away does not fit.
 
-    Parameters
-    ----------
-    folded : array
-        One cycle (for example from :func:`fold_cycles`); it wraps around.
-    offsets : sequence of int
-        Pulse positions after the start, in samples.
-    start, length : int, optional
-        Search only ``length`` samples from ``start`` (wrapping); default: all.
-    spread : int, optional
-        Each pulse may be up to this many samples early or late.
+    Args:
+        folded (array): One cycle (for example from :func:`fold_cycles`); it wraps around.
+        offsets (sequence of int): Pulse positions after the start, in samples.
+        start (int, optional): First sample of the search.
+        length (int, optional): Number of samples to search from ``start`` (wrapping). Default: all.
+        spread (int, optional): Each pulse may be up to this many samples early or late.
 
-    Returns
-    -------
-    tuple of (int, float)
-        The start, in samples, and its score.
+    Returns:
+        tuple of (int, float): The start, in samples, and its score.
     """
     folded = np.asarray(folded, dtype=float)
     n = len(folded)
@@ -1859,8 +1613,7 @@ def find_pulse_group(folded, offsets, start=0, length=None, spread=3):
 
 
 def colormap_direction():
-    """
-    Circular palette for directions of arrival (Lab06).
+    """Circular palette for directions of arrival (Lab06).
 
     A bearing is an angle: 359 degrees is next to 0 degrees, so the palette must
     end with the colour it starts with. This is matplotlib's ``hsv`` colour
@@ -1873,32 +1626,23 @@ def colormap_direction():
 def plot_direction_spectrogram(
     bearing, level, duration, fmin, fmax, title="", lang="en", figsize=(14, 6)
 ):
-    """
-    Spectrogram coloured by direction of arrival, with a compass colour wheel.
+    """Spectrogram coloured by direction of arrival, with a compass colour wheel.
 
     The colour of each point is its bearing and its brightness is its level,
     so signals from different directions have different colours.
 
-    Parameters
-    ----------
-    bearing : 2-D array
-        Bearing in degrees (0-360), one row per time piece, one column per bin.
-    level : 2-D array
-        Level in dB, same shape as ``bearing``.
-    duration : float
-        Time covered by the rows, in seconds.
-    fmin, fmax : float
-        Frequency of the first and last column, in Hz.
-    title : str, optional
-        Figure title.
-    lang : str, optional
-        ``"en"`` or ``"pt"`` for the axis labels.
-    figsize : tuple, optional
-        Figure size in inches.
+    Args:
+        bearing (2-D array): Bearing in degrees (0-360), one row per time piece, one column per bin.
+        level (2-D array): Level in dB, same shape as ``bearing``.
+        duration (float): Time covered by the rows, in seconds.
+        fmin (float): Frequency of the first column, in Hz.
+        fmax (float): Frequency of the last column, in Hz.
+        title (str, optional): Figure title.
+        lang (str, optional): ``"en"`` or ``"pt"`` for the axis labels.
+        figsize (tuple, optional): Figure size in inches.
 
-    Returns
-    -------
-    matplotlib.figure.Figure
+    Returns:
+        matplotlib.figure.Figure: The figure.
     """
     lo, hi = np.percentile(level, 40), np.percentile(level, 99.7)
     brightness = np.clip((level - lo) / (hi - lo), 0, 1)
