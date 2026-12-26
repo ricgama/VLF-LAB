@@ -110,7 +110,8 @@ Ideias mantidas do levantamento anterior.
 - [ ] Versão que corre só no navegador (JupyterLite)
 - [ ] Uso de arquivos públicos de dados (DIAS, Stanford SID, NOAA GOES)
 - [ ] Lab02: diretividade da antena de quadro com as gravações E-O e N-S de 2 de fevereiro de 2011
-- [ ] Quatro orientações da antena (Avelinha, 25 de fevereiro de 2011) e sintonia com condensadores (13 de março de 2011)
+- [x] Lab06: um só quadro rodado para quatro posições (Avelinha, 25 de fevereiro de 2011)
+- [ ] Sintonia de um quadro com condensadores (13 de março de 2011)
 - [ ] Gravações do SAQ Grimeton (2010, 2011, 2018, 2019) para uma atividade de Morse e história
 - [ ] Gravação limpa de 60 kHz (Cujó, 27 de março de 2010) como exemplo de MSF sem ruído
 - [x] Segundo intercalar de 31 de dezembro de 2005 nos sinais horários (DCF77, HBG, MSF), à

@@ -16,5 +16,6 @@ for script in (
     "loran.py",
     "rdl.py",
     "rdf.py",
+    "four_positions.py",
 ):
     runpy.run_path(str(HERE / script), run_name="__main__")

@@ -198,3 +198,11 @@ status: draft
 - `AGENTS.md`: figures use the colour palette defined in the root `AGENTS.md`.
 - `AGENTS.md`: section "Writing", which points to the new writing rules in the root
   `AGENTS.md` (structure and logical order of ideas), adapted from Kording and Mensh (2016).
+
+## 2026-12-26 - One loop, four positions
+
+### Added
+- `assets/rdf/`: `rdf_four_setup`, `rdf_four_map`, `rdf_four_positions` and `rdf_four_steps`
+  (EN/PT), built by `figures/four_positions.py`: direction finding with a single loop turned
+  to four positions (Avelinha, 25 February 2011). Used by Lab 6, section 2; not yet in a
+  wiki page.
