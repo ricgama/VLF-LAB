@@ -58,20 +58,15 @@ RECORDINGS = {
 
 
 def delta_decode(data: bytes, start: int = 0) -> tuple[np.ndarray, int]:
-    """
-    Decode the delta coding of the Kamp recordings.
+    """Decode the delta coding of the Kamp recordings.
 
-    Parameters
-    ----------
-    data : bytes
-        Uncompressed bytes.
-    start : int, optional
-        Running sum at the start of ``data``.
+    Args:
+        data (bytes): Uncompressed bytes.
+        start (int, optional): Running sum at the start of ``data``.
 
-    Returns
-    -------
-    tuple of numpy.ndarray and int
-        The 12-bit samples, and the running sum at the end, for the next block.
+    Returns:
+        tuple of numpy.ndarray and int: The 12-bit samples, and the running sum at the end, for the
+            next block.
     """
     steps = np.frombuffer(data, np.int8).astype(np.int32)
     total = np.cumsum(steps) + start

@@ -130,8 +130,7 @@ compared with before the task (add `--online` when sources or links changed).
 - All Python code must pass `ruff check` with zero errors
 - All Python code must be formatted with `ruff format`
 - Docstrings follow the [Google style](https://google.github.io/styleguide/pyguide.html#38-comments-and-docstrings)
-  (`Args:`, `Returns:`, `Raises:`, `Examples:`). Older docstrings in NumPy style are converted
-  when their function is edited
+  (`Args:`, `Returns:`, `Raises:`, `Examples:`).
 - Type hints encouraged for new functions
 - Run `uv run pytest` for unit tests (when available)
 
