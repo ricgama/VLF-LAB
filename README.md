@@ -83,7 +83,7 @@ source .venv/bin/activate  # Linux/macOS
 # .venv\Scripts\activate   # Windows
 
 # Install dependencies
-pip install -e .[dev,docs]
+pip install -e .[dev]
 
 # Install Jupyter kernel
 python -m ipykernel install --name vlf_lab --user
@@ -132,7 +132,7 @@ VLF-LAB/
 uv sync --all-extras
 
 # With pip
-pip install -e .[dev,docs]
+pip install -e .[dev]
 ```
 
 ### Code Quality
