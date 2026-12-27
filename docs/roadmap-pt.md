@@ -11,6 +11,17 @@ secundária. Versão inglesa: [roadmap.md](roadmap.md).
 Marcar cada caixa nos dois ficheiros. Estado das verificações automáticas:
 `uv run python scripts/check.py --execute --online`.
 
+## Próxima sessão
+
+Por esta ordem:
+
+- [ ] Rever o Lab06 (EN e PT) com as regras de escrita, como nos Labs 01 a 05: pergunta de abertura,
+      títulos que contam a história e um final "O que aprendemos?" com os limites
+- [ ] Wiki: corrigir os 14 erros que o `scripts/check.py` indica e criar as páginas portuguesas em
+      falta (secção 4)
+- [ ] Segurança: alerta 99 do Dependabot (Pillow, moderado, `ImageMath`). A 27 de dezembro de 2026
+      ainda não havia versão corrigida; ver se usamos `ImageMath` e atualizar o Pillow quando sair
+
 ## 0. Terreno seguro
 
 - [x] Recuperar os dois notebooks do Lab05 (JSON inválido após uma execução de um agente)
