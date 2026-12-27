@@ -11,6 +11,7 @@ for script in (
     "recordings.py",
     "station_map.py",
     "station_maps.py",
+    "vlf_intro.py",
     "alpha.py",
     "hyperbolic.py",
     "loran.py",

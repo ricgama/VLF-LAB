@@ -1,8 +1,8 @@
 # Figuras
 
 Código que gera as figuras de [`wiki/assets/time-signals/`](../wiki/assets/time-signals/),
-[`wiki/assets/alpha/`](../wiki/assets/alpha/), [`wiki/assets/rdl/`](../wiki/assets/rdl/),
-[`wiki/assets/rdf/`](../wiki/assets/rdf/) e [`wiki/assets/loran/`](../wiki/assets/loran/), usadas nos notebooks dos Labs 3 a 6, na wiki e no futuro livro em PDF.
+[`wiki/assets/vlf/`](../wiki/assets/vlf/), [`wiki/assets/alpha/`](../wiki/assets/alpha/), [`wiki/assets/rdl/`](../wiki/assets/rdl/),
+[`wiki/assets/rdf/`](../wiki/assets/rdf/) e [`wiki/assets/loran/`](../wiki/assets/loran/), usadas nos notebooks dos Labs 2 a 6, na wiki e no futuro livro em PDF.
 
 ```bash
 uv run python figures/make_all.py
@@ -14,6 +14,7 @@ uv run python figures/make_all.py
 | `diagrams.py` | diagramas dos códigos e sinais MSF e DCF77 (SVG) | nenhum |
 | `recordings.py` | exercícios e soluções de um minuto, visão geral da banda, figuras Beta | `labs/media/lab04/` |
 | `station_map.py` | mapa do local de receção e dos emissores | Natural Earth (descarregado pelo cartopy) |
+| `vlf_intro.py` | uma onda entre o solo e a ionosfera, de dia e de noite; distância e azimute do DHO38 num mapa centrado em Viseu | Natural Earth, `labs/utils.py` |
 | `alpha.py` | espetro da banda Alpha, dois ciclos de impulsos, ciclo médio de 3,6 s, linhas de posição | `labs/media/lab05/` |
 | `station_maps.py` | mapas de localização dos novos recetores e emissores: Slagelse com DCF77, MSF e HBG; os recetores Alpha; as cadeias Loran-C | Natural Earth, `labs/utils.py` |
 | `hyperbolic.py` | navegação hiperbólica: diferença de distâncias, posição, faixas; faixas Alpha sobre a Europa | `labs/utils.py` |

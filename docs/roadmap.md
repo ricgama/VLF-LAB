@@ -148,6 +148,12 @@ Ideas kept from the earlier survey.
 - [ ] Capacitor tuning of a loop (13 March 2011): compare the three recordings (0, 3 and 5)
 - [ ] Lab03: SAQ Grimeton over the years (2010–2019), a Morse and history activity: why is it
       heard in some years and not in others? Add the reports of 24 December 2026 from the USA
+- [ ] Lab03: SAQ warms up. In the full recording of 24 October 2010 its frequency drifts during the
+      first minutes, because the transmitter is a rotating machine; measure it and draw the curve
+- [ ] Lab03: higher is not better. Compare the noise in the SAQ recordings of Serra da Estrela
+      (4 July 2010, 1930 m) and Serra da Arada (24 October 2010, 800 m), with a map of both places
+- [ ] Lab03: how the people of Grimeton received the station (the farmers and their cows): find a
+      source to cite first
 - [ ] Quiet 60 kHz recording (Cujó, 27 March 2010) as a clean MSF example
 - [x] Leap second of 31 December 2005 in the time signals (DCF77, HBG, MSF), like the
   posts of [Poul-Henning Kamp](https://phk.freebsd.dk/Leap/20051231_HBG/) and

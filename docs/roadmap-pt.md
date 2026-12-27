@@ -152,6 +152,13 @@ Ideias mantidas do levantamento anterior.
       (0, 3 e 5)
 - [ ] Lab03: o SAQ Grimeton ao longo dos anos (2010–2019), uma atividade de Morse e história:
       porque se ouve nuns anos e não noutros? Juntar os relatos de 24 de dezembro de 2026 dos EUA
+- [ ] Lab03: o SAQ a aquecer. Na gravação completa de 24 de outubro de 2010 a frequência varia nos
+      primeiros minutos, porque o emissor é uma máquina rotativa; medi-la e desenhar a curva
+- [ ] Lab03: mais alto não é melhor. Comparar o ruído nas gravações do SAQ na Serra da Estrela
+      (4 de julho de 2010, 1930 m) e na Serra da Arada (24 de outubro de 2010, 800 m), com um mapa
+      dos dois locais
+- [ ] Lab03: como a população de Grimeton recebeu a estação (os agricultores e as vacas): encontrar
+      primeiro uma fonte para citar
 - [ ] Gravação limpa de 60 kHz (Cujó, 27 de março de 2010) como exemplo de MSF sem ruído
 - [x] Segundo intercalar de 31 de dezembro de 2005 nos sinais horários (DCF77, HBG, MSF), à
   semelhança dos textos de [Poul-Henning Kamp](https://phk.freebsd.dk/Leap/20051231_HBG/) e

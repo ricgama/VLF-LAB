@@ -33,9 +33,8 @@ Uma exceção: `lab04/leap_second_20051231.wav` e `lab04/leap_second_20081231.wa
 | `lab03/morse_03.wav` | 03 | `MORSE_03.wav` | tudo | Exercício de Morse gerado |
 | `lab03/morse_04.wav` | 03 | `MORSE_04.wav` | tudo | Exercício de Morse gerado |
 | `lab03/saq_20101024.wav` | 03 | `SAQ24102010.wav` | 0:30–0:57 | SAQ, 24 de outubro de 2010 |
-| `lab03/saq_20151024.wav` | 03 | `SAQ24102015.wav` | 0:24–0:39 | SAQ e RDL, 24 de outubro de 2015 |
+| `lab03/saq_20151024.wav` | 01, 03 | `SAQ24102015.wav` | 0:24–0:39 | SAQ e RDL, 24 de outubro de 2015 |
 | `lab03/saq_20190630.wav` | 03 | `SAQ30062019.wav` | 1:09–2:01 | SAQ, 30 de junho de 2019 |
-| `lab03/rdl_20100630.wav` | 03 | `RDL30062010.wav` | 2:00–2:51 | RDL, 30 de junho de 2010 |
 | `lab03/rdl_20110630.wav` | 03 | `RDL.wav` | 1:58–2:58 | RDL, Morse FSK em 21,1 kHz, 30 de junho de 2011 |
 | `lab04/timesignals_20110202.wav` | 04 | `logfile1_02_02_2011.wav` | 2:23–4:28 | MSF, DCF77 e Beta, 2 de fevereiro de 2011 |
 | `lab04/msf_20170505.wav` | 04 | `Avelinha-5-5-2017-I.wav` | 0:00–1:41 | MSF e DCF77, Avelinha, 5 de maio de 2017 |
@@ -69,7 +68,7 @@ As figuras que usam estes ficheiros são geradas pelos scripts em [`figures/`](.
 | `lab06/loop_*_avelinha_20110225.wav` | Banda VLF, 0–24 kHz | 25 de fevereiro de 2011 | Avelinha, Portugal | um só quadro simples rodado para quatro posições, e placa de som, 48 kHz | CC BY-SA 4.0 |
 | `lab06/rdf_todmorden_20120220.wav` | Banda VLF, 3–96 kHz | 20 de fevereiro de 2012 | Todmorden (Lumbutts), Inglaterra, 53,703° N 2,072° O | Recetor de Paul Nicholson: dois quadros de 20 m² e uma antena vertical de campo elétrico, 192 kHz ([Todmorden VLF](https://klubnl.pl/abelian.org/todmorden-vlf.html)) | Gravada pelo falecido Paul Nicholson, G8LMD, e cedida por ele ao VLF-LAB em 2012 para ensino; não está abrangida pela licença do repositório |
 | `lab02/vlf_band_01.wav`, `shared/vlf_sample.wav` | banda VLF | não registada | Portugal | antena de quadro e placa de som | CC BY-SA 4.0 |
-| `lab03/saq_*`, `lab03/rdl_20100630.wav` | SAQ (Grimeton), RDL | ver nome do ficheiro | Portugal | antena de quadro e placa de som | CC BY-SA 4.0 |
+| `lab03/saq_*` | SAQ (Grimeton) | ver nome do ficheiro | Portugal | antena de quadro e placa de som | CC BY-SA 4.0 |
 | `lab03/morse_*.wav` | gerados | não se aplica | não se aplica | não se aplica | CC BY-SA 4.0 |
 | `shared/banner_*.svg` | gerados por `figures/banner.py` | não se aplica | não se aplica | não se aplica | CC BY-SA 4.0 |
 | `lab01/dtmf_sequence.wav`, `lab01/hidden_image.wav` | gerados por `scripts/make_lab01_sounds.py` | não se aplica | não se aplica | não se aplica | CC BY-SA 4.0 |

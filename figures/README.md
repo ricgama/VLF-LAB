@@ -1,8 +1,8 @@
 # Figures
 
 Code that builds the figures in [`wiki/assets/time-signals/`](../wiki/assets/time-signals/),
-[`wiki/assets/alpha/`](../wiki/assets/alpha/), [`wiki/assets/rdl/`](../wiki/assets/rdl/),
-[`wiki/assets/rdf/`](../wiki/assets/rdf/) and [`wiki/assets/loran/`](../wiki/assets/loran/), used by the Lab 3 to Lab 6 notebooks, the wiki and the future PDF book.
+[`wiki/assets/vlf/`](../wiki/assets/vlf/), [`wiki/assets/alpha/`](../wiki/assets/alpha/), [`wiki/assets/rdl/`](../wiki/assets/rdl/),
+[`wiki/assets/rdf/`](../wiki/assets/rdf/) and [`wiki/assets/loran/`](../wiki/assets/loran/), used by the Lab 2 to Lab 6 notebooks, the wiki and the future PDF book.
 
 ```bash
 uv run python figures/make_all.py
@@ -14,6 +14,7 @@ uv run python figures/make_all.py
 | `diagrams.py` | MSF and DCF77 code and signal diagrams (SVG) | none |
 | `recordings.py` | one-minute exercises and solutions, band overview, Beta figures | `labs/media/lab04/` |
 | `station_map.py` | map of the receiving site and transmitters | Natural Earth (downloaded by cartopy) |
+| `vlf_intro.py` | a wave between the ground and the ionosphere, by day and by night; distance and azimuth of DHO38 on a map centred on Viseu | Natural Earth, `labs/utils.py` |
 | `alpha.py` | Alpha band spectrum, two cycles of pulses, average 3.6 s cycle, lines of position | `labs/media/lab05/` |
 | `station_maps.py` | location maps of new receivers and transmitters: Slagelse with DCF77, MSF and HBG; the Alpha receivers; the Loran-C chains | Natural Earth, `labs/utils.py` |
 | `hyperbolic.py` | hyperbolic navigation: difference of distance, fix, lanes; Alpha lanes over Europe | `labs/utils.py` |
