@@ -10,6 +10,17 @@ secondary one. Portuguese version: [roadmap-pt.md](roadmap-pt.md).
 Tick a box in both files. Progress on the automatic checks:
 `uv run python scripts/check.py --execute --online`.
 
+## Next session
+
+In this order:
+
+- [ ] Review Lab06 (EN and PT) with the writing rules, as done for Labs 01 to 05: opening question,
+      headings that tell the story, and an ending "What have we learned?" with the limits
+- [ ] Wiki: correct the 14 errors that `scripts/check.py` reports and create the missing Portuguese
+      pages (section 4)
+- [ ] Security: Dependabot alert 99 (Pillow, moderate, `ImageMath`). On 27 December 2026 there was no
+      corrected version; check whether we use `ImageMath` and update Pillow when one is released
+
 ## 0. Safe ground
 
 - [x] Recover the two Lab05 notebooks (invalid JSON after an agent run)
