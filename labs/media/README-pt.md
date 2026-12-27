@@ -35,7 +35,6 @@ Uma exceção: `lab04/leap_second_20051231.wav` e `lab04/leap_second_20081231.wa
 | `lab03/saq_20101024.wav` | 03 | `SAQ24102010.wav` | 0:30–0:57 | SAQ, 24 de outubro de 2010 |
 | `lab03/saq_20151024.wav` | 01, 03 | `SAQ24102015.wav` | 0:24–0:39 | SAQ e RDL, 24 de outubro de 2015 |
 | `lab03/saq_20190630.wav` | 03 | `SAQ30062019.wav` | 1:09–2:01 | SAQ, 30 de junho de 2019 |
-| `lab03/rdl_20100630.wav` | não usado | `RDL30062010.wav` | 2:00–2:51 | A mesma gravação que `rdl_20110630.wav`; a data do nome está errada |
 | `lab03/rdl_20110630.wav` | 03 | `RDL.wav` | 1:58–2:58 | RDL, Morse FSK em 21,1 kHz, 30 de junho de 2011 |
 | `lab04/timesignals_20110202.wav` | 04 | `logfile1_02_02_2011.wav` | 2:23–4:28 | MSF, DCF77 e Beta, 2 de fevereiro de 2011 |
 | `lab04/msf_20170505.wav` | 04 | `Avelinha-5-5-2017-I.wav` | 0:00–1:41 | MSF e DCF77, Avelinha, 5 de maio de 2017 |
@@ -64,7 +63,7 @@ As figuras que usam estes ficheiros são geradas pelos scripts em [`figures/`](.
 | `lab04/msf_20170505.wav` | MSF, DCF77 | 5 de maio de 2017 | Avelinha, Portugal | antena de quadro e placa de som | CC BY-SA 4.0 |
 | `lab04/beta_20170828_*`, `lab04/rjh69_20170828.wav` | RJH69 e outras estações Beta | 28 de agosto de 2017 | Avelinha, Portugal | antena de quadro e placa de som | CC BY-SA 4.0 |
 | `lab04/leap_second_20051231.wav`, `lab04/leap_second_20081231.wav`, `lab05/loran_c_20060101.wav` | MSF, HBG, DCF77, Loran-C | 31 de dezembro de 2005 – 1 de janeiro de 2006, 31 de dezembro de 2008 – 1 de janeiro de 2009 | Slagelse, Dinamarca | Recetor de Poul-Henning Kamp: antena de quadro e filtro passa-baixo, 5 milhões (2005) ou 1 milhão (2008) de amostras por segundo, base de tempo de rubídio | Gravadas por Poul-Henning Kamp e cedidas por ele ao VLF-LAB em 2026, com "any right to the files that is mine to give"; não está abrangida pela licença do repositório |
-| `lab03/rdl_20110630.wav`, `lab03/rdl_20100630.wav` | RDL | 30 de junho de 2011 | Miradouro de São Cristóvão, Serra do Montemuro, Portugal | antena de quadro e placa de som | CC BY-SA 4.0 |
+| `lab03/rdl_20110630.wav` | RDL | 30 de junho de 2011 | Miradouro de São Cristóvão, Serra do Montemuro, Portugal | antena de quadro e placa de som | CC BY-SA 4.0 |
 | `lab05/alpha_20110202.wav` | Alpha (RSDN-20) | 2 de fevereiro de 2011 | Miradouro de São Cristóvão, Serra do Montemuro, Portugal (antena este–oeste) | antena de quadro e placa de som | CC BY-SA 4.0 |
 | `lab06/loop_*_avelinha_20110225.wav` | Banda VLF, 0–24 kHz | 25 de fevereiro de 2011 | Avelinha, Portugal | um só quadro simples rodado para quatro posições, e placa de som, 48 kHz | CC BY-SA 4.0 |
 | `lab06/rdf_todmorden_20120220.wav` | Banda VLF, 3–96 kHz | 20 de fevereiro de 2012 | Todmorden (Lumbutts), Inglaterra, 53,703° N 2,072° O | Recetor de Paul Nicholson: dois quadros de 20 m² e uma antena vertical de campo elétrico, 192 kHz ([Todmorden VLF](https://klubnl.pl/abelian.org/todmorden-vlf.html)) | Gravada pelo falecido Paul Nicholson, G8LMD, e cedida por ele ao VLF-LAB em 2012 para ensino; não está abrangida pela licença do repositório |

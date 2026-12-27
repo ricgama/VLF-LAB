@@ -35,7 +35,6 @@ One exception: `lab04/leap_second_20051231.wav` and `lab04/leap_second_20081231.
 | `lab03/saq_20101024.wav` | 03 | `SAQ24102010.wav` | 0:30–0:57 | SAQ, 24 October 2010 |
 | `lab03/saq_20151024.wav` | 01, 03 | `SAQ24102015.wav` | 0:24–0:39 | SAQ and RDL, 24 October 2015 |
 | `lab03/saq_20190630.wav` | 03 | `SAQ30062019.wav` | 1:09–2:01 | SAQ, 30 June 2019 |
-| `lab03/rdl_20100630.wav` | not used | `RDL30062010.wav` | 2:00–2:51 | Same recording as `rdl_20110630.wav`; the date in the name is wrong |
 | `lab03/rdl_20110630.wav` | 03 | `RDL.wav` | 1:58–2:58 | RDL, FSK Morse on 21.1 kHz, 30 June 2011 |
 | `lab04/timesignals_20110202.wav` | 04 | `logfile1_02_02_2011.wav` | 2:23–4:28 | MSF, DCF77 and Beta, 2 February 2011 |
 | `lab04/msf_20170505.wav` | 04 | `Avelinha-5-5-2017-I.wav` | 0:00–1:41 | MSF and DCF77, Avelinha, 5 May 2017 |
@@ -64,7 +63,7 @@ The figures that use these files are built by the scripts in [`figures/`](../../
 | `lab04/msf_20170505.wav` | MSF, DCF77 | 5 May 2017 | Avelinha, Portugal | loop antenna and sound card | CC BY-SA 4.0 |
 | `lab04/beta_20170828_*`, `lab04/rjh69_20170828.wav` | RJH69 and other Beta stations | 28 August 2017 | Avelinha, Portugal | loop antenna and sound card | CC BY-SA 4.0 |
 | `lab04/leap_second_20051231.wav`, `lab04/leap_second_20081231.wav`, `lab05/loran_c_20060101.wav` | MSF, HBG, DCF77, Loran-C | 31 December 2005 – 1 January 2006, 31 December 2008 – 1 January 2009 | Slagelse, Denmark | Poul-Henning Kamp's receiver: loop antenna and low-pass filter, 5 million (2005) or 1 million (2008) samples per second, rubidium time base | Recorded by Poul-Henning Kamp and given by him to VLF-LAB in 2026, with "any right to the files that is mine to give"; not covered by the repository licence |
-| `lab03/rdl_20110630.wav`, `lab03/rdl_20100630.wav` | RDL | 30 June 2011 | Miradouro de São Cristóvão, Serra do Montemuro, Portugal | loop antenna and sound card | CC BY-SA 4.0 |
+| `lab03/rdl_20110630.wav` | RDL | 30 June 2011 | Miradouro de São Cristóvão, Serra do Montemuro, Portugal | loop antenna and sound card | CC BY-SA 4.0 |
 | `lab05/alpha_20110202.wav` | Alpha (RSDN-20) | 2 February 2011 | Miradouro de São Cristóvão, Serra do Montemuro, Portugal (antenna east–west) | loop antenna and sound card | CC BY-SA 4.0 |
 | `lab06/loop_*_avelinha_20110225.wav` | VLF band, 0–24 kHz | 25 February 2011 | Avelinha, Portugal | one simple loop turned to four positions, and sound card, 48 kHz | CC BY-SA 4.0 |
 | `lab06/rdf_todmorden_20120220.wav` | VLF band, 3–96 kHz | 20 February 2012 | Todmorden (Lumbutts), England, 53.703° N 2.072° W | Paul Nicholson's receiver: two 20 m² loops and a vertical E-field antenna, 192 kHz ([Todmorden VLF](https://klubnl.pl/abelian.org/todmorden-vlf.html)) | Recorded by the late Paul Nicholson, G8LMD, and given by him to VLF-LAB in 2012 for teaching; not covered by the repository licence |
