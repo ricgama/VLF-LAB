@@ -75,3 +75,9 @@ def test_error_inside_a_slider_is_reported(tmp_path):
     nbformat.write(notebook, file)
     check.execute_notebooks([file], report)
     assert any("ZeroDivisionError" in error for error in report.errors)
+
+
+def test_trim_url_removes_the_punctuation_of_the_sentence():
+    assert check.trim_url("http://a.org/b.html).") == "http://a.org/b.html"
+    assert check.trim_url("https://a.org/c.jpg).*") == "https://a.org/c.jpg"
+    assert check.trim_url("https://a.org/x_(y)") == "https://a.org/x_(y)"

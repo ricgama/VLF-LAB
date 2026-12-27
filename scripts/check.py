@@ -454,6 +454,13 @@ def check_doi(doi: str, cited_title: str, path: Path, report: Report) -> None:
 IMAGE_URL_RE = re.compile(r'!\[[^\]]*\]\((https?://[^)\s]+)\)|<img[^>]+src=\\?"(https?://[^"\\]+)')
 
 
+def trim_url(url: str) -> str:
+    """Remove the punctuation of the sentence around an address, as in ``(see [x](url)).``."""
+    while url[-1] in ".,;:*" or (url[-1] == ")" and url.count("(") < url.count(")")):
+        url = url[:-1]
+    return url
+
+
 def check_online(report: Report) -> None:
     found: dict[str, tuple[Path, str]] = {}
     images: set[str] = set()
@@ -471,9 +478,7 @@ def check_online(report: Report) -> None:
                 pass
         images.update(url for pair in IMAGE_URL_RE.findall(text) for url in pair if url)
         for url in re.findall(r"https?://[^\s\"'<>\]`\\]+", text):
-            url = url.rstrip(".,;:")
-            while url.endswith(")") and url.count("(") < url.count(")"):
-                url = url[:-1]
+            url = trim_url(url)
             if url not in found or titles.get(url):
                 found[url] = (path, titles.get(url, ""))
 

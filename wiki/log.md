@@ -206,3 +206,10 @@ status: draft
   (EN/PT), built by `figures/four_positions.py`: direction finding with a single loop turned
   to four positions (Avelinha, 25 February 2011). Used by Lab 6, section 2; not yet in a
   wiki page.
+
+## 2026-12-27 - VLF introduction figures
+
+### Added
+- `assets/vlf/`: `vlf_waveguide` (the wave between the ground and the ionosphere, by day and
+  by night) and `vlf_azimuth` (distance and azimuth of DHO38 on a map centred on Viseu)
+  (EN/PT), built by `figures/vlf_intro.py`. Used by Lab 2; not yet in a wiki page.
